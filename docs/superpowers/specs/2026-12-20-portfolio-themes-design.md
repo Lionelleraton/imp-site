@@ -52,7 +52,7 @@ Montagne et Faune sont regroupés en un seul thème à la demande de Lionel.
 | Ordre | Thème | URL | Photos |
 |---|---|---|---|
 | 01 | Biathlon · Coupe du monde | `/portfolio/biathlon-coupe-du-monde` | 48 |
-| 02 | Biathlon · Équipe de France | `/portfolio/biathlon-equipe-de-france` | 20 |
+| 02 | Biathlon · Training camp | `/portfolio/biathlon-training-camp` | 20 |
 | 03 | Trail & Running | `/portfolio/trail-running` | 18 |
 | 04 | Marques | `/portfolio/marques` | 42, en 4 séries |
 | 05 | Événementiel | `/portfolio/evenementiel` | 7 |
@@ -173,7 +173,7 @@ La répartition photo par photo est en annexe (numéros de la planche contact).
 
 - **Biathlon · Coupe du monde (48)** : 050 à 061, 063 à 066, 068, 076, 080 à 086,
   088, 089, 092 à 094, 097 à 112, 114, 118.
-- **Biathlon · Équipe de France (20)** : 009 à 024, 070 à 073.
+- **Biathlon · Training camp (20)** : 009 à 024, 070 à 073.
 - **Trail & Running (18)** : 000 à 004, 040 à 048, 144, 146, 147, 148.
 - **Marques (42)** :
   - Mynéral : 025 à 039.

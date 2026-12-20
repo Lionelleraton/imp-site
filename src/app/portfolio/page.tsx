@@ -63,7 +63,7 @@ export default function PortfolioPage() {
         <div className="mt-6 grid gap-4 text-[16.5px] leading-[1.7] text-[#5E655D] lg:grid-cols-2 lg:gap-10">
           <p>
             Six séries de photos prises sur le terrain, au plus près de l&apos;action : la Coupe
-            du monde de biathlon, l&apos;équipe de France, le trail, les shootings de marque,
+            du monde de biathlon, les training camps, le trail, les shootings de marque,
             l&apos;événementiel et la montagne.
           </p>
           <p>

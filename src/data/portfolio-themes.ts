@@ -41,10 +41,10 @@ const COPY: Record<string, { title: string; description: string; seoSubject: str
       "La Coupe du monde du Grand-Bornand au plus près des athlètes : vitesse, tir, public et podiums.",
     seoSubject: "biathlon, Coupe du monde",
   },
-  "biathlon-equipe-de-france": {
-    title: "Biathlon · Équipe de France",
-    description: "Stages et sélections de l'équipe de France à Bessans, entraînements au tir.",
-    seoSubject: "biathlon, équipe de France",
+  "biathlon-training-camp": {
+    title: "Biathlon · Training camp",
+    description: "Stages d'entraînement de l'équipe de France à Bessans, séances de tir.",
+    seoSubject: "biathlon, training camp",
   },
   "trail-running": {
     title: "Trail & Running",

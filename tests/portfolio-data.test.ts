@@ -10,7 +10,7 @@ import {
 
 const SLUGS = [
   "biathlon-coupe-du-monde",
-  "biathlon-equipe-de-france",
+  "biathlon-training-camp",
   "trail-running",
   "marques",
   "evenementiel",
@@ -22,6 +22,13 @@ test("has six themes in order", () => {
     PORTFOLIO_THEMES.map((t) => t.slug),
     SLUGS,
   );
+});
+
+test("the second theme is the biathlon training camp", () => {
+  const theme = PORTFOLIO_THEMES[1];
+  assert.equal(theme.title, "Biathlon · Training camp");
+  assert.ok(theme.photos.every((p) => p.src.startsWith("/portfolio/biathlon-training-camp/")));
+  assert.ok(theme.photos.every((p) => p.alt.startsWith("Biathlon · Training camp, photo ")));
 });
 
 test("photo counts match the spec", () => {
@@ -78,7 +85,7 @@ test("no forbidden characters in visible copy", () => {
 });
 
 test("getNextTheme loops", () => {
-  assert.equal(getNextTheme("biathlon-coupe-du-monde").slug, "biathlon-equipe-de-france");
+  assert.equal(getNextTheme("biathlon-coupe-du-monde").slug, "biathlon-training-camp");
   assert.equal(getNextTheme("montagne-faune").slug, "biathlon-coupe-du-monde");
 });
 
