@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { PortfolioTheme } from "@/data/portfolio-themes";
+import PortfolioViewer from "../PortfolioViewer";
 
 type Props = {
   theme: PortfolioTheme;
@@ -16,6 +17,14 @@ type Props = {
  */
 export default function ThemeGallery({ theme, monoClass }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  const getSourceElement = useCallback(
+    (i: number) =>
+      rootRef.current?.querySelector<HTMLElement>(`[data-photo-index="${i}"]`) ?? null,
+    [],
+  );
+  const close = useCallback(() => setOpenIndex(null), []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -66,6 +75,7 @@ export default function ThemeGallery({ theme, monoClass }: Props) {
                   type="button"
                   data-photo-index={index}
                   aria-label={`Agrandir : ${photo.alt}`}
+                  onClick={() => setOpenIndex(index)}
                   className="pf-photo group/tile mb-2 block w-full cursor-zoom-in overflow-hidden rounded-[3px] break-inside-avoid sm:mb-3"
                   style={{ backgroundColor: photo.color }}
                 >
@@ -83,6 +93,17 @@ export default function ThemeGallery({ theme, monoClass }: Props) {
           </div>
         </section>
       ))}
+
+      {openIndex !== null && (
+        <PortfolioViewer
+          photos={theme.photos}
+          index={openIndex}
+          onIndexChange={setOpenIndex}
+          onClose={close}
+          getSourceElement={getSourceElement}
+          monoClass={monoClass}
+        />
+      )}
     </div>
   );
 }
