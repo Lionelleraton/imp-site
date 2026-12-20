@@ -5,7 +5,7 @@ Date : 2026-12-20. Site : inmotionperformance.com (Next.js 16, App Router, DA cr
 ## Intention
 
 Lionel remplace entièrement le portfolio par sa nouvelle sélection (dossier
-`~/Desktop/PHOTOS /Photo pour site `, 158 photos, 2,6 Go). Les visiteurs (marques,
+`~/Desktop/PHOTOS /Photo pour site `, 158 photos, 2,6 Go ; 157 retenues, la 139 est écartée). Les visiteurs (marques,
 organisateurs, fédérations, offices de tourisme) doivent pouvoir aller directement
 vers le type de travail qui les concerne. Lionel doit pouvoir envoyer à un prospect
 le lien d'un thème précis. Il veut un rendu « vraiment pro », avec des transitions
@@ -13,7 +13,7 @@ fluides et du motion design.
 
 ## Objectifs
 
-- 7 thèmes, une page par thème, chacun avec son lien et son référencement.
+- 6 thèmes, une page par thème, chacun avec son lien et son référencement.
 - Zéro texte sur les photos : ni titre, ni légende, ni badge, ni dégradé avec texte,
   y compris dans la visionneuse plein écran. Les noms de thèmes sont écrits à côté
   des images, jamais dessus.
@@ -37,7 +37,7 @@ fluides et du motion design.
 
 ## Approches envisagées
 
-- **A. Une page par thème (retenue par Lionel).** Index avec 7 grandes vignettes
+- **A. Une page par thème (retenue par Lionel).** Index avec 6 grandes vignettes
   animées, puis une page par thème. Liens partageables, référencement par thème,
   transitions de page possibles.
 - B. Une seule page avec onglets et réorganisation animée. Plus rapide à parcourir,
@@ -47,6 +47,8 @@ fluides et du motion design.
 
 ## Thèmes et URL
 
+Montagne et Faune sont regroupés en un seul thème à la demande de Lionel.
+
 | Ordre | Thème | URL | Photos |
 |---|---|---|---|
 | 01 | Biathlon · Coupe du monde | `/portfolio/biathlon-coupe-du-monde` | 48 |
@@ -54,8 +56,7 @@ fluides et du motion design.
 | 03 | Trail & Running | `/portfolio/trail-running` | 18 |
 | 04 | Marques | `/portfolio/marques` | 42, en 4 séries |
 | 05 | Événementiel | `/portfolio/evenementiel` | 7 |
-| 06 | Montagne | `/portfolio/montagne` | 16 |
-| 07 | Faune | `/portfolio/faune` | 7 |
+| 06 | Montagne & Faune | `/portfolio/montagne-faune` | 22 |
 
 La page Marques est découpée en séries, chacune précédée de son nom en petit texte
 au-dessus du groupe de photos : Mynéral, Rossignol, Syncrom, Nordic Monster Test.
@@ -67,7 +68,7 @@ La répartition photo par photo est en annexe (numéros de la planche contact).
 ### Index `/portfolio`
 
 - En-tête texte : « Portfolio », une phrase d'intro, comme aujourd'hui.
-- Grille de 7 vignettes : 1 colonne sur téléphone, 2 sur tablette, 3 sur ordinateur
+- Grille de 6 vignettes : 1 colonne sur téléphone, 2 sur tablette, 3 sur ordinateur
   (la première plus grande sur ordinateur pour donner du rythme).
 - Chaque vignette : une image au format 4:5 qui fait défiler 4 photos du thème en
   fondu enchaîné avec un léger zoom lent. Le défilement ne tourne que lorsque la
@@ -83,7 +84,7 @@ La répartition photo par photo est en annexe (numéros de la planche contact).
   hauteur d'écran), sans texte dessus.
 - Sous l'image : nom du thème en grand, avec une apparition « par masque » (le texte
   glisse vers le haut), nombre de photos, une phrase de description.
-- Barre de thèmes collante sous la navigation : les 7 noms, défilable à
+- Barre de thèmes collante sous la navigation : les 6 noms, défilable à
   l'horizontale sur téléphone, indicateur du thème actif qui glisse.
 - Photos en maçonnerie sans recadrage : 2 colonnes sur téléphone, 3 sur tablette,
   4 sur grand écran. Les quelques photos horizontales gardent leur format.
@@ -124,7 +125,7 @@ La répartition photo par photo est en annexe (numéros de la planche contact).
 
 - Métadonnées propres à chaque thème (titre, description, URL canonique, image OG).
 - Données structurées `ImageGallery` par thème.
-- Sitemap : `/portfolio` et les 7 pages de thème.
+- Sitemap : `/portfolio` et les 6 pages de thème.
 - `/portfolio#trail` et les autres anciennes ancres redirigent vers le thème le plus
   proche quand c'est possible (sinon vers l'index).
 
@@ -180,8 +181,9 @@ La répartition photo par photo est en annexe (numéros de la planche contact).
   - Syncrom : 149 à 155.
   - Nordic Monster Test : 127, 131, 156, 157.
 - **Événementiel (7)** : 067, 069, 074, 075, 077, 078, 079.
-- **Montagne (16)** : 005, 006, 049, 062, 087, 090, 091, 095, 096, 120, 121, 122,
-  124, 125, 126, 139.
-- **Faune (7)** : 007, 008, 140, 141, 142, 143, 145.
+- **Montagne & Faune (22)** : 005, 006, 007, 008, 049, 062, 087, 090, 091, 095,
+  096, 120, 121, 122, 124, 125, 126, 140, 141, 142, 143, 145.
+- **Écartée** : 139 (lampadaire au bord du lac, hors thème, retirée à la demande de
+  Lionel).
 
-Total : 158.
+Total : 157 photos publiées.
