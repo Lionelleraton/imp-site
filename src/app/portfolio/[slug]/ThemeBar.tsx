@@ -3,13 +3,18 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useLayoutEffect, useRef } from "react";
-import { PORTFOLIO_THEMES } from "@/data/portfolio-themes";
 
 /**
  * Barre collante des 6 thèmes, sous le header. Le soulignement glisse vers le
  * thème actif ; sur téléphone, la barre défile et ramène le thème actif en vue.
  */
-export default function ThemeBar({ monoClass }: { monoClass: string }) {
+export default function ThemeBar({
+  themes,
+  monoClass,
+}: {
+  themes: { slug: string; title: string }[];
+  monoClass: string;
+}) {
   const { slug } = useParams<{ slug: string }>();
   const listRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
@@ -49,7 +54,7 @@ export default function ThemeBar({ monoClass }: { monoClass: string }) {
         >
           Tous
         </Link>
-        {PORTFOLIO_THEMES.map((t) => (
+        {themes.map((t) => (
           <Link
             key={t.slug}
             href={`/portfolio/${t.slug}`}

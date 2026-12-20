@@ -127,7 +127,8 @@ export default function PortfolioViewer({
       if (tile) {
         target = tile.getBoundingClientRect();
         if (target.bottom < 0 || target.top > window.innerHeight) {
-          tile.scrollIntoView({ block: "center" });
+          // Saut immédiat : le défilement doux du site fausserait la mesure ci-dessous.
+          tile.scrollIntoView({ block: "center", behavior: "instant" });
           target = tile.getBoundingClientRect();
         }
       }
@@ -150,6 +151,10 @@ export default function PortfolioViewer({
 
   // Historique : le bouton retour du téléphone ferme la visionneuse sans quitter la page.
   useEffect(() => {
+    // Sans cela, le retour dans l'historique restaurerait l'ancienne position de
+    // la page et annulerait le défilement vers la photo regardée en dernier.
+    const restoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
     if (!window.history.state?.pfViewer) {
       window.history.pushState({ ...window.history.state, pfViewer: true }, "");
     }
@@ -158,7 +163,10 @@ export default function PortfolioViewer({
       else animateClose(() => onCloseRef.current());
     };
     window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      window.history.scrollRestoration = restoration;
+    };
   }, [animateClose]);
 
   const requestClose = useCallback(() => {

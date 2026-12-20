@@ -3,7 +3,7 @@ import DarkChrome, { spaceMono } from "../components/DarkChrome";
 import ThemeCard from "./ThemeCard";
 import LegacyHashRedirect from "./LegacyHashRedirect";
 import PortfolioCta from "./PortfolioCta";
-import { PORTFOLIO_THEMES } from "@/data/portfolio-themes";
+import { LEGACY_HASH_TO_THEME, PORTFOLIO_THEMES } from "@/data/portfolio-themes";
 import { SITE_URL } from "../site-url";
 import "./portfolio.css";
 
@@ -52,7 +52,7 @@ export default function PortfolioPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <LegacyHashRedirect />
+      <LegacyHashRedirect map={LEGACY_HASH_TO_THEME} />
       <main className="mx-auto w-full max-w-[1300px] px-[clamp(20px,5vw,64px)] pb-24 pt-14 sm:pt-20">
         <p className={`${mono} text-[12px] uppercase tracking-[0.26em] text-[#B15F38]`}>
           Sport · Outdoor · Événementiel
