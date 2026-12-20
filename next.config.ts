@@ -17,6 +17,11 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Transitions animées entre l'index du portfolio et les pages de thème
+  // (composant <ViewTransition> de React).
+  experimental: {
+    viewTransition: true,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
