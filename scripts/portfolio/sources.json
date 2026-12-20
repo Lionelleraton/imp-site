@@ -1,0 +1,279 @@
+{
+  "sourceDir": "/Users/lioneljouannaud/Desktop/PHOTOS /Photo pour site ",
+  "themes": [
+    {
+      "slug": "biathlon-coupe-du-monde",
+      "cover": "DSC05253.jpg",
+      "slides": [
+        "DSC05253.jpg",
+        "DSC03067.jpg",
+        "DSC05356.jpg",
+        "DSC05078.jpg"
+      ],
+      "series": [
+        {
+          "key": "main",
+          "files": [
+            "DSC05253.jpg",
+            "DSC05150-3.jpg",
+            "DSC03067.jpg",
+            "DSC05356.jpg",
+            "DSC03736.jpg",
+            "DSC03768.jpg",
+            "DSC05283.jpg",
+            "DSC04661.jpg",
+            "DSC05385.jpg",
+            "DSC05078.jpg",
+            "DSC03326.jpg",
+            "DSC05114-2.jpg",
+            "DSC05054.jpg",
+            "DSC05714-2.jpg",
+            "DSC05767.jpg",
+            "DSC04934.jpg",
+            "DSC05344.jpg",
+            "DSC03874.jpg",
+            "DSC04856.jpg",
+            "DSC05643.jpg",
+            "DSC05907.jpg",
+            "DSC05912-2.jpg",
+            "DSC05112.jpg",
+            "DSC04505.jpg",
+            "DSC05723.jpg",
+            "DSC05473.jpg",
+            "DSC05673.jpg",
+            "DSC06017.jpg",
+            "DSC06160.jpg",
+            "DSC06184.jpg",
+            "DSC04741.jpg",
+            "DSC04882.jpg",
+            "DSC04979.jpg",
+            "DSC04822.jpg",
+            "DSC05522.jpg",
+            "DSC05294-2.jpg",
+            "DSC04244.jpg",
+            "DSC03789.jpg",
+            "DSC03076.jpg",
+            "DSC03297.jpg",
+            "DSC03354.jpg",
+            "DSC02772.jpg",
+            "DSC02924.jpg",
+            "DSC02929.jpg",
+            "DSC03017.jpg",
+            "DSC03026.jpg",
+            "DSC03061-2.jpg",
+            "DSC03445.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "biathlon-equipe-de-france",
+      "cover": "DSC01073.JPG",
+      "slides": [
+        "DSC01073.JPG",
+        "DSC01554.JPG",
+        "DSC01799.JPG",
+        "DSC04467.JPG"
+      ],
+      "series": [
+        {
+          "key": "main",
+          "files": [
+            "DSC01073.JPG",
+            "DSC01554.JPG",
+            "DSC01100.JPG",
+            "DSC01037.JPG",
+            "DSC01799.JPG",
+            "DSC01113.JPG",
+            "DSC01086.JPG",
+            "DSC01378.JPG",
+            "DSC04467.JPG",
+            "DSC01790.JPG",
+            "DSC01076.JPG",
+            "DSC01107.JPG",
+            "DSC01804.JPG",
+            "DSC01779.JPG",
+            "DSC04470.JPG",
+            "DSC01812.JPG",
+            "DSC01792.JPG",
+            "DSC04473.JPG",
+            "DSC01821.JPG",
+            "DSC04475.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "trail-running",
+      "cover": "DSC02639 2.JPG",
+      "slides": [
+        "DSC02639 2.JPG",
+        "DSC09957.jpg",
+        "DSC02676 2.JPG",
+        "DSC00477.jpg"
+      ],
+      "series": [
+        {
+          "key": "main",
+          "files": [
+            "DSC02639 2.JPG",
+            "DSC02676 2.JPG",
+            "DSC09957.jpg",
+            "DSC02636 2.JPG",
+            "DSC00477.jpg",
+            "DSC02659 2.JPG",
+            "DSC09967.jpg",
+            "DSC02640 2.JPG",
+            "DSC00648.jpg",
+            "DSC02670 2.JPG",
+            "DSC09942.jpg",
+            "DSC02678 3.JPG",
+            "DSC00506.jpg",
+            "DSC02194.jpg",
+            "DSC09904.jpg",
+            "DSC02682 2.JPG",
+            "DSC00532.jpg",
+            "DSC00650.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "marques",
+      "cover": "DSC02053-2.jpg",
+      "slides": [
+        "DSC02053-2.jpg",
+        "DSC06395.jpg",
+        "IMG_3749.JPG",
+        "Sans titre-3.png"
+      ],
+      "series": [
+        {
+          "key": "myneral",
+          "files": [
+            "DSC02053-2.jpg",
+            "DSC01884.jpg",
+            "DSC01954.jpg",
+            "DSC01867.jpg",
+            "DSC02057.jpg",
+            "DSC02095.jpg",
+            "DSC01905.jpg",
+            "DSC02047.jpg",
+            "DSC02063.jpg",
+            "DSC01896.jpg",
+            "DSC02105.jpg",
+            "DSC01996.jpg",
+            "DSC02086.jpg",
+            "DSC01935.jpg",
+            "DSC02117.jpg"
+          ]
+        },
+        {
+          "key": "rossignol",
+          "files": [
+            "DSC06395.jpg",
+            "DSC06312.jpg",
+            "DSC06147.jpg",
+            "DSC06339.jpg",
+            "DSC06404-Dupliquer.jpg",
+            "DSC06222.jpg",
+            "DSC06173.jpg",
+            "DSC06371.jpg",
+            "DSC06298.jpg",
+            "DSC06341.jpg",
+            "DSC06162-Dupliquer-Dupliquer.jpg",
+            "DSC06303.jpg",
+            "DSC06174.jpg",
+            "DSC06366.jpg",
+            "DSC06273.jpg",
+            "DSC06411.jpg"
+          ]
+        },
+        {
+          "key": "syncrom",
+          "files": [
+            "IMG_3749.JPG",
+            "IMG_3744.JPG",
+            "IMG_3753.JPG",
+            "IMG_3743.JPG",
+            "IMG_3745.JPG",
+            "IMG_3756 2.JPG",
+            "IMG_3746.JPG"
+          ]
+        },
+        {
+          "key": "nordic-monster-test",
+          "files": [
+            "Sans titre-3.png",
+            "DSC06297.jpg",
+            "Sans titre-1.png",
+            "DSC06324.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "evenementiel",
+      "cover": "DSC04580.jpg",
+      "slides": [
+        "DSC04580.jpg",
+        "DSC04498.jpg",
+        "DSC04375.jpg",
+        "DSC04493.jpg"
+      ],
+      "series": [
+        {
+          "key": "main",
+          "files": [
+            "DSC04580.jpg",
+            "DSC04498.jpg",
+            "DSC04375.jpg",
+            "DSC04493.jpg",
+            "DSC04506.jpg",
+            "DSC04173.jpg",
+            "DSC04617-2.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "montagne-faune",
+      "cover": "DSC09878-2.jpg",
+      "slides": [
+        "DSC09878-2.jpg",
+        "DSC05082.jpg",
+        "DSC05020.jpg",
+        "DSC02718.JPG"
+      ],
+      "series": [
+        {
+          "key": "main",
+          "files": [
+            "DSC09878-2.jpg",
+            "DSC05082.jpg",
+            "DSC05020.jpg",
+            "DSC01013.jpg",
+            "DSC02718.JPG",
+            "DSC06272.jpg",
+            "DSC09863.jpg",
+            "DSC05214-2.jpg",
+            "DSC00823.jpg",
+            "DSC09920.jpg",
+            "DSC06281-2.jpg",
+            "DSC05097.jpg",
+            "DSC01011.jpg",
+            "DSC03477.JPG",
+            "DSC06241.jpg",
+            "DSC09883.jpg",
+            "DSC05152.jpg",
+            "DSC06279.jpg",
+            "DSC00871.jpg",
+            "DSC09871.jpg",
+            "DSC06237.jpg",
+            "DSC06291.jpg"
+          ]
+        }
+      ]
+    }
+  ]
+}
