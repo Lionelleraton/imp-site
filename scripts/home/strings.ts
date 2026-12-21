@@ -142,7 +142,7 @@ export const homeStrings: Record<Lang, HomeStrings> = {
       eyebrow: "Le studio",
       title: "Photographe outdoor & sport, entre Annecy et Chamonix.",
       bodyHtml:
-        "<strong>Moi, c'est Lionel Jouannaud.</strong> J'ai créé InMotion Performance en 2025. Je photographie le sport, l'outdoor et l'événementiel pour les marques, les agences, les fédérations et les organisateurs. Je parle couramment français et anglais, et j'ai le niveau physique pour suivre vos athlètes en trail, en randonnée, en ski de randonnée, en ski de fond et en itinérance sur plusieurs jours.",
+        "<strong>Moi, c'est Lionel Jouannaud.</strong> Je photographie le sport depuis 2022 et j'ai créé InMotion Performance en 2025. En 2026, j'étais photographe accrédité de l'équipe de Grande-Bretagne à la Coupe du monde de biathlon du Grand-Bornand. Je travaille pour les marques, les agences, les fédérations et les organisateurs. Je parle couramment français et anglais, et j'ai le niveau physique pour suivre vos athlètes en trail, en randonnée, en ski de randonnée, en ski de fond et en itinérance sur plusieurs jours.",
       link: "En savoir plus",
       stats: [
         { n: "FR · EN", l: "Bilingue" },
@@ -267,7 +267,7 @@ export const homeStrings: Record<Lang, HomeStrings> = {
       eyebrow: "The studio",
       title: "Outdoor & sports photographer, between Annecy and Chamonix.",
       bodyHtml:
-        "<strong>I'm Lionel Jouannaud.</strong> I founded InMotion Performance in 2025. I photograph sport, outdoor and events for brands, agencies, federations and organisers. I speak French and English fluently, and I have the fitness to follow your athletes trail running, hiking, ski touring, cross-country skiing and on multi-day treks.",
+        "<strong>I'm Lionel Jouannaud.</strong> I have been photographing sport since 2022 and founded InMotion Performance in 2025. In 2026, I was an accredited photographer for the Great Britain team at the Biathlon World Cup in Le Grand-Bornand. I work for brands, agencies, federations and organisers. I speak French and English fluently, and I have the fitness to follow your athletes trail running, hiking, ski touring, cross-country skiing and on multi-day treks.",
       link: "More about me",
       stats: [
         { n: "FR · EN", l: "Bilingual" },

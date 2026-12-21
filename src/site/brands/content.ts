@@ -13,9 +13,9 @@ export const REFERENCES: string[] = [
   "Püls Agency",
   "Moov 360",
   "British Biathlon",
+  "Comité Mont-Blanc",
   "Syncrom",
   "Nordic Monster Test",
-  "CSC",
 ];
 
 function price(id: FormuleId, lang: Lang): string {

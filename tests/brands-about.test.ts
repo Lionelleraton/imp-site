@@ -25,9 +25,9 @@ test("the reference row lists the brands Lionel named, in order", () => {
     "Püls Agency",
     "Moov 360",
     "British Biathlon",
+    "Comité Mont-Blanc",
     "Syncrom",
     "Nordic Monster Test",
-    "CSC",
   ]);
 });
 

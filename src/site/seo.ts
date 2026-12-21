@@ -14,7 +14,7 @@ const TEXT = {
   fr: {
     alternateName: "Lionel Jouannaud Photographe",
     description:
-      "Photographe outdoor et sport pour les marques et les agences, basé à Chamonix dans les Alpes. Campagnes, athlètes en action, produits en conditions réelles et événements, en français et en anglais.",
+      "Photographe outdoor et sport pour les marques et les agences, basé à Chamonix dans les Alpes. Photographe accrédité de l'équipe de Grande-Bretagne à la Coupe du monde de biathlon du Grand-Bornand 2026. Campagnes, athlètes en action, produits en conditions réelles et événements, en français et en anglais.",
     jobTitle: "Photographe outdoor, sport et événementiel",
     knowsAbout: [
       "Photographie outdoor",
@@ -30,7 +30,7 @@ const TEXT = {
   en: {
     alternateName: "Lionel Jouannaud Photography",
     description:
-      "Outdoor and sports photographer for brands and agencies, based in Chamonix in the French Alps. Campaigns, athletes in action, products in real conditions and events, in English and French.",
+      "Outdoor and sports photographer for brands and agencies, based in Chamonix in the French Alps. Accredited photographer for the Great Britain team at the 2026 Biathlon World Cup in Le Grand-Bornand. Campaigns, athletes in action, products in real conditions and events, in English and French.",
     jobTitle: "Outdoor, sports and event photographer",
     knowsAbout: [
       "Outdoor photography",

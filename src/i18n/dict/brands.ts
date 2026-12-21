@@ -17,7 +17,7 @@ export type BrandsDict = {
   field: { title: string; intro: string; items: [string, string, string, string, string] };
   process: { title: string; steps: [Item, Item, Item, Item, Item, Item] };
   rights: { title: string; body: string; licence: string };
-  references: { title: string; intro: string; seeSeries: string };
+  references: { title: string; intro: string; seeSeries: string; lines: Record<string, string> };
   cases: [Case, Case, Case, Case];
   faq: { title: string; items: [Faq, Faq, Faq, Faq, Faq, Faq, Faq] };
   cta: { title: string; body: string; quote: string; contact: string };
@@ -90,6 +90,18 @@ export const brands: Record<Lang, BrandsDict> = {
       title: "Références",
       intro: "Marques, agences et fédérations avec lesquelles j'ai travaillé :",
       seeSeries: "Voir la série",
+      // Une ligne par référence, dans les mots de Lionel (21/12/2026).
+      lines: {
+        Rossignol: "Social runs et shooting en boutique",
+        Mynéral: "Shooting en extérieur pour les casquettes",
+        Shokz: "Social runs, avec Püls Agency",
+        "Püls Agency": "Social runs pour Shokz",
+        "Moov 360": "Shooting d'une nouvelle collection",
+        "British Biathlon": "Coupe du monde du Grand-Bornand 2026, photographe accrédité de l'équipe de Grande-Bretagne",
+        "Comité Mont-Blanc": "Reportages photo pendant les stages",
+        Syncrom: "Shooting d'une nouvelle collection",
+        "Nordic Monster Test": "Shooting de l'événement",
+      },
     },
     cases: [
       {
@@ -206,6 +218,17 @@ export const brands: Record<Lang, BrandsDict> = {
       title: "References",
       intro: "Brands, agencies and federations I have worked with:",
       seeSeries: "See the series",
+      lines: {
+        Rossignol: "Social runs and an in-store shoot",
+        Mynéral: "Outdoor shoot for the caps",
+        Shokz: "Social runs, with Püls Agency",
+        "Püls Agency": "Social runs for Shokz",
+        "Moov 360": "New collection shoot",
+        "British Biathlon": "2026 Grand-Bornand World Cup, accredited photographer for the Great Britain team",
+        "Comité Mont-Blanc": "Photo stories at training camps",
+        Syncrom: "New collection shoot",
+        "Nordic Monster Test": "Event shoot",
+      },
     },
     cases: [
       {

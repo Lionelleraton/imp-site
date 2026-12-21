@@ -56,7 +56,7 @@ const COPY: Record<Lang, Record<string, ThemeCopy>> = {
     },
     "trail-running": {
       title: "Trail & Running",
-      description: "Courses en montagne, UTMB et événements running, de jour comme de nuit.",
+      description: "Trail et running, en montagne comme en ville, de jour comme de nuit.",
       seoSubject: "trail et running",
     },
     marques: {
@@ -91,7 +91,7 @@ const COPY: Record<Lang, Record<string, ThemeCopy>> = {
     },
     "trail-running": {
       title: "Trail & Running",
-      description: "Mountain races, UTMB and running events, by day and by night.",
+      description: "Trail and running, in the mountains and in town, by day and by night.",
       seoSubject: "Trail running",
     },
     marques: {

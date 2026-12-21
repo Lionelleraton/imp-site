@@ -130,13 +130,15 @@ export default function BrandsView({ lang }: { lang: Lang }) {
         <section className="mt-24">
           <h2 className={h2Class}>{t.references.title}</h2>
           <p className="mt-4 text-[16px] leading-[1.7] text-[#5E655D]">{t.references.intro}</p>
-          <ul className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-[rgba(31,39,36,0.14)] py-6">
+          <ul className="mt-6 grid gap-x-8 border-y border-[rgba(31,39,36,0.14)] py-2 sm:grid-cols-2 lg:grid-cols-3">
             {REFERENCES.map((name) => (
-              <li
-                key={name}
-                className="text-[clamp(1rem,2.2vw,1.35rem)] font-extrabold uppercase tracking-[-0.01em] text-[#1F2724]/80"
-              >
-                {name}
+              <li key={name} className="border-b border-[rgba(31,39,36,0.08)] py-4 last:border-b-0 sm:[&:nth-last-child(-n+2)]:border-b-0 lg:[&:nth-last-child(-n+3)]:border-b-0">
+                <p className="text-[clamp(1rem,2vw,1.2rem)] font-extrabold uppercase tracking-[-0.01em] text-[#1F2724]">
+                  {name}
+                </p>
+                {t.references.lines[name] ? (
+                  <p className="mt-1 text-[14px] leading-[1.5] text-[#5E655D]">{t.references.lines[name]}</p>
+                ) : null}
               </li>
             ))}
           </ul>
