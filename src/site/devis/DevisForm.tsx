@@ -3,11 +3,16 @@
 import { useMemo, useState } from "react";
 import { Space_Mono } from "next/font/google";
 import {
-  FORMULES,
+  EXPRESS_PRICE,
+  HOUR_PRICE,
+  KM_PRICE,
   computeQuote,
   formatEuro,
+  localizedFormules,
   type DevisSelection,
 } from "@/lib/devis-pricing";
+import type { Lang } from "@/i18n/config";
+import type { QuoteFormText } from "@/i18n/dict/quote";
 
 const spaceMono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"] });
 const mono = spaceMono.className;
@@ -47,22 +52,20 @@ const fieldClass =
   "mt-1 w-full rounded-xl border border-[rgba(31,39,36,0.14)] bg-[#E3DBC8] px-3.5 py-3 text-[15px] text-[#1F2724] outline-none transition placeholder:text-[#8A8475] focus:border-[#B15F38] focus:ring-2 focus:ring-[#B15F38]/25";
 const labelClass = "text-[13px] font-medium text-[#44504A]";
 
-// Distances aller-retour indicatives depuis Chamonix (30 km inclus).
-const DISTANCE_PRESETS = [
-  { label: "Vallée de Chamonix · inclus", km: 0 },
-  { label: "Genève · ~160 km", km: 160 },
-  { label: "Annecy · ~200 km", km: 200 },
-  { label: "Lyon · ~440 km", km: 440 },
-];
+// Distances aller-retour indicatives depuis Chamonix (30 km inclus),
+// dans l'ordre des libellés `presets` du dictionnaire.
+const DISTANCE_PRESETS_KM = [0, 160, 200, 440];
 
-export default function DevisForm() {
+export default function DevisForm({ lang, t }: { lang: Lang; t: QuoteFormText }) {
+  const formules = localizedFormules(lang);
+  const euro = (n: number) => formatEuro(n, lang);
   const [selection, setSelection] = useState<DevisSelection>(INITIAL_SELECTION);
   const [contact, setContact] = useState<ContactState>(INITIAL_CONTACT);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<{ number: string; total: number } | null>(null);
 
-  const quote = useMemo(() => computeQuote(selection), [selection]);
+  const quote = useMemo(() => computeQuote(selection, lang), [selection, lang]);
 
   const setSel = <K extends keyof DevisSelection>(key: K, value: DevisSelection[K]) =>
     setSelection((prev) => ({ ...prev, [key]: value }));
@@ -73,7 +76,7 @@ export default function DevisForm() {
     event.preventDefault();
     setError(null);
     if (!selection.formuleId) {
-      setError("Choisissez d'abord une formule.");
+      setError(t.chooseFirst);
       return;
     }
     setSubmitting(true);
@@ -81,7 +84,7 @@ export default function DevisForm() {
       const res = await fetch("/api/devis", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...contact, selection }),
+        body: JSON.stringify({ ...contact, selection, lang }),
       });
       const data = (await res.json()) as {
         ok?: boolean;
@@ -90,14 +93,14 @@ export default function DevisForm() {
         error?: string;
       };
       if (!res.ok || !data.ok) {
-        setError(data.error ?? "Envoi impossible pour le moment.");
+        setError(data.error ?? t.sendFailed);
         return;
       }
       setSuccess({ number: data.number ?? "", total: data.total ?? quote.total });
       setContact(INITIAL_CONTACT);
       setSelection(INITIAL_SELECTION);
     } catch {
-      setError("Erreur réseau. Réessayez dans un instant.");
+      setError(t.network);
     } finally {
       setSubmitting(false);
     }
@@ -107,15 +110,15 @@ export default function DevisForm() {
     return (
       <div className="rounded-2xl border border-[#B15F38]/40 bg-[#ECE6D7] p-8 text-center">
         <p className={`${mono} text-[12px] uppercase tracking-[0.2em] text-[#B15F38]`}>
-          Estimation {success.number}
+          {t.success.label} {success.number}
         </p>
         <h2 className="mt-4 text-[clamp(1.6rem,3.5vw,2.2rem)] font-extrabold uppercase tracking-[-0.02em]">
-          Merci, c&apos;est envoyé&nbsp;!
+          {t.success.title}
         </h2>
         <p className="mx-auto mt-4 max-w-[46ch] text-[15px] leading-[1.6] text-[#5E655D]">
-          Votre estimation à <strong className="text-[#1F2724]">{formatEuro(success.total)}</strong>{" "}
-          vous a été envoyée par e-mail. Je reviens vers vous sous 24 h ouvrées pour
-          finaliser le devis ensemble.
+          {t.success.before}
+          <strong className="text-[#1F2724]">{euro(success.total)}</strong>
+          {t.success.after}
         </p>
       </div>
     );
@@ -128,10 +131,10 @@ export default function DevisForm() {
         {/* Formules */}
         <fieldset>
           <legend className={`${mono} text-[12px] uppercase tracking-[0.2em] text-[#8A8475]`}>
-            1 · Votre formule
+            {t.step1}
           </legend>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {FORMULES.map((f) => {
+            {formules.map((f) => {
               const active = selection.formuleId === f.id;
               return (
                 <label
@@ -154,7 +157,7 @@ export default function DevisForm() {
                       {f.name.split(" · ")[0]}
                     </span>
                     <span className="text-[15px] font-bold text-[#B15F38]">
-                      {formatEuro(f.price)}
+                      {euro(f.price)}
                     </span>
                   </div>
                   <span className={`${mono} mt-1 text-[10px] uppercase tracking-[0.12em] text-[#8A8475]`}>
@@ -172,42 +175,42 @@ export default function DevisForm() {
         {/* Options */}
         <fieldset>
           <legend className={`${mono} text-[12px] uppercase tracking-[0.2em] text-[#8A8475]`}>
-            2 · Options
+            {t.step2}
           </legend>
           <div className="mt-4 space-y-3">
             <OptionToggle
               checked={selection.express}
               onChange={(v) => setSel("express", v)}
-              label="Livraison express : 20 photos le soir même"
-              price="+100 €"
+              label={t.express}
+              price={`+${euro(EXPRESS_PRICE)}`}
             />
             <OptionToggle
               checked={selection.licence}
               onChange={(v) => setSel("licence", v)}
-              label="Licence publicité / print (ads, catalogue, affichage)"
-              price="+30 %"
+              label={t.licence}
+              price={lang === "fr" ? "+30 %" : "+30%"}
             />
             <OptionToggle
               checked={selection.associatif}
               onChange={(v) => setSel("associatif", v)}
-              label="Tarif associatif : club, comité ou association loi 1901"
-              price="−15 %"
+              label={t.associatif}
+              price={lang === "fr" ? "−15 %" : "−15%"}
             />
 
             {/* Heures supplémentaires : compteur cliquable */}
             <div className="flex items-center justify-between gap-4 rounded-xl border border-[rgba(31,39,36,0.12)] bg-[#ECE6D7] px-4 py-3">
               <div>
-                <p className="text-[14px] text-[#44504A]">Heures supplémentaires</p>
+                <p className="text-[14px] text-[#44504A]">{t.extraHours}</p>
                 <p className={`${mono} mt-0.5 text-[10px] uppercase tracking-[0.1em] text-[#8A8475]`}>
-                  100 € / heure
+                  {t.perHour.replace("{price}", euro(HOUR_PRICE))}
                 </p>
               </div>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  aria-label="Retirer une heure"
+                  aria-label={t.removeHour}
                   onClick={() => setSel("extraHours", Math.max(0, (selection.extraHours || 0) - 1))}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(31,39,36,0.18)] text-[18px] text-[#1F2724] transition hover:border-[#B15F38] hover:text-[#B15F38]"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(31,39,36,0.18)] text-[18px] text-[#1F2724] transition hover:border-[#B15F38] hover:text-[#B15F38]"
                 >
                   −
                 </button>
@@ -216,9 +219,9 @@ export default function DevisForm() {
                 </span>
                 <button
                   type="button"
-                  aria-label="Ajouter une heure"
+                  aria-label={t.addHour}
                   onClick={() => setSel("extraHours", Math.min(12, (selection.extraHours || 0) + 1))}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(31,39,36,0.18)] text-[18px] text-[#1F2724] transition hover:border-[#B15F38] hover:text-[#B15F38]"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(31,39,36,0.18)] text-[18px] text-[#1F2724] transition hover:border-[#B15F38] hover:text-[#B15F38]"
                 >
                   +
                 </button>
@@ -228,26 +231,26 @@ export default function DevisForm() {
             {/* Déplacement : aller-retour depuis Chamonix, choix cliquables */}
             <div className="rounded-xl border border-[rgba(31,39,36,0.12)] bg-[#ECE6D7] px-4 py-3">
               <p className="text-[14px] text-[#44504A]">
-                Déplacement : aller-retour depuis Chamonix
+                {t.travel}
               </p>
               <p className={`${mono} mt-0.5 text-[10px] uppercase tracking-[0.1em] text-[#8A8475]`}>
-                30 km inclus, puis 0,50 €/km
+                {t.travelNote.replace("{price}", euro(KM_PRICE))}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
-                {DISTANCE_PRESETS.map((p) => {
-                  const active = (selection.kmAllerRetour || 0) === p.km;
+                {DISTANCE_PRESETS_KM.map((km, i) => {
+                  const active = (selection.kmAllerRetour || 0) === km;
                   return (
                     <button
-                      key={p.label}
+                      key={km}
                       type="button"
-                      onClick={() => setSel("kmAllerRetour", p.km)}
-                      className={`rounded-full border px-3 py-1.5 text-[12px] transition ${
+                      onClick={() => setSel("kmAllerRetour", km)}
+                      className={`min-h-11 rounded-full border px-3.5 py-2 text-[12.5px] transition ${
                         active
                           ? "border-[#B15F38] bg-[#B15F38] text-[#FBF9F3]"
                           : "border-[rgba(31,39,36,0.18)] text-[#44504A] hover:border-[#B15F38]"
                       }`}
                     >
-                      {p.label}
+                      {t.presets[i]}
                     </button>
                   );
                 })}
@@ -260,10 +263,10 @@ export default function DevisForm() {
                   value={selection.kmAllerRetour || ""}
                   onChange={(e) => setSel("kmAllerRetour", Number(e.target.value))}
                   className="w-32 rounded-lg border border-[rgba(31,39,36,0.14)] bg-[#E3DBC8] px-3 py-2 text-[14px] text-[#1F2724] outline-none transition placeholder:text-[#8A8475] focus:border-[#B15F38]"
-                  placeholder="Autre"
+                  placeholder={t.kmOther}
                 />
                 <span className={`${mono} text-[11px] uppercase tracking-[0.1em] text-[#8A8475]`}>
-                  km aller-retour
+                  {t.kmUnit}
                 </span>
               </div>
             </div>
@@ -273,40 +276,40 @@ export default function DevisForm() {
         {/* Coordonnées */}
         <fieldset>
           <legend className={`${mono} text-[12px] uppercase tracking-[0.2em] text-[#8A8475]`}>
-            3 · Vos coordonnées
+            {t.step3}
           </legend>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div>
-              <label className={labelClass} htmlFor="name">Nom <span className="text-[#B15F38]">*</span></label>
-              <input id="name" required minLength={2} maxLength={120} value={contact.name} onChange={(e) => setField("name", e.target.value)} className={fieldClass} placeholder="Nom et prénom" />
+              <label className={labelClass} htmlFor="name">{t.fields.name} <span className="text-[#B15F38]">*</span></label>
+              <input id="name" required minLength={2} maxLength={120} value={contact.name} onChange={(e) => setField("name", e.target.value)} className={fieldClass} placeholder={t.fields.namePh} />
             </div>
             <div>
-              <label className={labelClass} htmlFor="structure">Structure / marque</label>
-              <input id="structure" maxLength={120} value={contact.structure} onChange={(e) => setField("structure", e.target.value)} className={fieldClass} placeholder="Club, marque, événement…" />
+              <label className={labelClass} htmlFor="structure">{t.fields.structure}</label>
+              <input id="structure" maxLength={120} value={contact.structure} onChange={(e) => setField("structure", e.target.value)} className={fieldClass} placeholder={t.fields.structurePh} />
             </div>
             <div>
-              <label className={labelClass} htmlFor="email">E-mail <span className="text-[#B15F38]">*</span></label>
-              <input id="email" type="email" required maxLength={180} value={contact.email} onChange={(e) => setField("email", e.target.value)} className={fieldClass} placeholder="vous@email.com" />
+              <label className={labelClass} htmlFor="email">{t.fields.email} <span className="text-[#B15F38]">*</span></label>
+              <input id="email" type="email" required maxLength={180} value={contact.email} onChange={(e) => setField("email", e.target.value)} className={fieldClass} placeholder={t.fields.emailPh} />
             </div>
             <div>
-              <label className={labelClass} htmlFor="phone">Téléphone</label>
-              <input id="phone" type="tel" maxLength={40} value={contact.phone} onChange={(e) => setField("phone", e.target.value)} className={fieldClass} placeholder="+33 6 …" />
+              <label className={labelClass} htmlFor="phone">{t.fields.phone}</label>
+              <input id="phone" type="tel" maxLength={40} value={contact.phone} onChange={(e) => setField("phone", e.target.value)} className={fieldClass} placeholder={t.fields.phonePh} />
             </div>
             <div>
-              <label className={labelClass} htmlFor="date">Date souhaitée</label>
-              <input id="date" maxLength={60} value={contact.eventDate} onChange={(e) => setField("eventDate", e.target.value)} className={fieldClass} placeholder="ex. 14 février 2027" />
+              <label className={labelClass} htmlFor="date">{t.fields.date}</label>
+              <input id="date" maxLength={60} value={contact.eventDate} onChange={(e) => setField("eventDate", e.target.value)} className={fieldClass} placeholder={t.fields.datePh} />
             </div>
             <div>
-              <label className={labelClass} htmlFor="place">Lieu</label>
-              <input id="place" maxLength={120} value={contact.place} onChange={(e) => setField("place", e.target.value)} className={fieldClass} placeholder="Chamonix, Annecy…" />
+              <label className={labelClass} htmlFor="place">{t.fields.place}</label>
+              <input id="place" maxLength={120} value={contact.place} onChange={(e) => setField("place", e.target.value)} className={fieldClass} placeholder={t.fields.placePh} />
             </div>
             <div className="sm:col-span-2">
-              <label className={labelClass} htmlFor="message">Détails du projet</label>
-              <textarea id="message" rows={4} maxLength={2000} value={contact.message} onChange={(e) => setField("message", e.target.value)} className={fieldClass} placeholder="Contexte, attentes, nombre de participants…" />
+              <label className={labelClass} htmlFor="message">{t.fields.message}</label>
+              <textarea id="message" rows={4} maxLength={2000} value={contact.message} onChange={(e) => setField("message", e.target.value)} className={fieldClass} placeholder={t.fields.messagePh} />
             </div>
             {/* Honeypot */}
             <div className="hidden" aria-hidden="true">
-              <label htmlFor="website">Site web</label>
+              <label htmlFor="website">{t.fields.website}</label>
               <input id="website" tabIndex={-1} autoComplete="off" value={contact.website} onChange={(e) => setField("website", e.target.value)} />
             </div>
           </div>
@@ -317,29 +320,29 @@ export default function DevisForm() {
       <aside className="lg:sticky lg:top-[88px]">
         <div className="rounded-2xl border border-[rgba(31,39,36,0.14)] bg-[#ECE6D7] p-6">
           <h2 className={`${mono} text-[12px] uppercase tracking-[0.2em] text-[#B15F38]`}>
-            Votre estimation
+            {t.summaryTitle}
           </h2>
           {quote.valid ? (
             <ul className="mt-4 space-y-2.5">
               {quote.lines.map((l, i) => (
                 <li key={i} className="flex items-baseline justify-between gap-3 text-[13.5px]">
                   <span className="text-[#5E655D]">{l.label}</span>
-                  <span className="shrink-0 font-semibold text-[#1F2724]">{formatEuro(l.amount)}</span>
+                  <span className="shrink-0 font-semibold text-[#1F2724]">{euro(l.amount)}</span>
                 </li>
               ))}
             </ul>
           ) : (
             <p className="mt-4 text-[13.5px] text-[#8A8475]">
-              Sélectionnez une formule pour voir le montant.
+              {t.pickFormula}
             </p>
           )}
 
           <div className="mt-5 flex items-baseline justify-between border-t border-[rgba(31,39,36,0.14)] pt-4">
-            <span className="text-[13px] font-semibold uppercase tracking-[0.1em] text-[#44504A]">Total estimé</span>
-            <span className="text-[26px] font-extrabold tracking-[-0.02em]">{formatEuro(quote.total)}</span>
+            <span className="text-[13px] font-semibold uppercase tracking-[0.1em] text-[#44504A]">{t.total}</span>
+            <span className="text-[26px] font-extrabold tracking-[-0.02em]">{euro(quote.total)}</span>
           </div>
           <p className={`${mono} mt-1 text-right text-[10px] uppercase tracking-[0.1em] text-[#8A8475]`}>
-            TVA non applicable · estimation
+            {t.vatNote}
           </p>
 
           <button
@@ -347,12 +350,11 @@ export default function DevisForm() {
             disabled={submitting}
             className={`${mono} mt-6 w-full rounded-full bg-[#B15F38] px-6 py-3.5 text-[12px] font-bold uppercase tracking-[0.14em] text-[#FBF9F3] transition hover:bg-[#C4773F] disabled:cursor-not-allowed disabled:opacity-60`}
           >
-            {submitting ? "Envoi…" : "Recevoir mon estimation par e-mail"}
+            {submitting ? t.sending : t.submit}
           </button>
           <p className="mt-3 text-[11.5px] leading-[1.5] text-[#8A8475]">
-            <strong className="font-semibold text-[#5E655D]">Estimation indicative, pas un devis définitif.</strong>{" "}
-            Le devis final vous est confirmé sous 24 h ouvrées. Remontées, hébergement et
-            repas éventuels facturés au réel.
+            <strong className="font-semibold text-[#5E655D]">{t.disclaimerStrong}</strong>{" "}
+            {t.disclaimer}
           </p>
           {error ? <p className="mt-3 text-[13px] text-[#B4332B]">{error}</p> : null}
         </div>

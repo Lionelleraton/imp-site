@@ -2,6 +2,8 @@
 // Utilisée par le formulaire (/devis) ET l'API (/api/devis) : le total est
 // toujours recalculé côté serveur à partir d'ici.
 
+import { NUMBER_LOCALE, type Lang } from "../i18n/config.ts";
+
 export type FormuleId =
   | "seance-courte"
   | "demi-journee"
@@ -97,7 +99,7 @@ const FORMULE_TEXT_EN: Record<FormuleId, FormuleText> = {
 };
 
 /** Formules avec leurs textes dans la langue demandée (prix identiques). */
-export function localizedFormules(lang: "fr" | "en"): Formule[] {
+export function localizedFormules(lang: Lang): Formule[] {
   if (lang === "fr") return FORMULES;
   return FORMULES.map((f) => ({ ...f, ...FORMULE_TEXT_EN[f.id] }));
 }
@@ -126,6 +128,32 @@ export type Quote = {
   valid: boolean;
 };
 
+const LINE_TEXT: Record<
+  Lang,
+  {
+    associatif: string;
+    hours: (n: number) => string;
+    express: string;
+    licence: string;
+    travel: (km: number) => string;
+  }
+> = {
+  fr: {
+    associatif: "Tarif associatif (−15 %)",
+    hours: (n) => `Heures supplémentaires × ${n}`,
+    express: "Livraison express (20 photos le soir même)",
+    licence: "Licence publicité / print (+30 %)",
+    travel: (km) => `Déplacement A/R depuis Chamonix (${km} km)`,
+  },
+  en: {
+    associatif: "Non-profit rate (−15%)",
+    hours: (n) => `Extra hours × ${n}`,
+    express: "Express delivery (20 photos the same evening)",
+    licence: "Advertising / print licence (+30%)",
+    travel: (km) => `Travel, return trip from Chamonix (${km} km)`,
+  },
+};
+
 function round2(n: number): number {
   return Math.round(n * 100) / 100;
 }
@@ -135,9 +163,12 @@ export function getFormule(id: string): Formule | undefined {
 }
 
 /** Calcule le devis à partir d'une sélection. Pure, sans effet de bord. */
-export function computeQuote(sel: DevisSelection): Quote {
-  const formule = sel.formuleId ? getFormule(sel.formuleId) : undefined;
+export function computeQuote(sel: DevisSelection, lang: Lang = "fr"): Quote {
+  const formule = sel.formuleId
+    ? localizedFormules(lang).find((f) => f.id === sel.formuleId)
+    : undefined;
   if (!formule) return { lines: [], total: 0, valid: false };
+  const text = LINE_TEXT[lang];
 
   const lines: QuoteLine[] = [];
 
@@ -146,24 +177,24 @@ export function computeQuote(sel: DevisSelection): Quote {
   lines.push({ label: formule.name, amount: basePrice, detail: formule.deliver });
 
   if (discount > 0) {
-    lines.push({ label: "Tarif associatif (−15 %)", amount: -discount });
+    lines.push({ label: text.associatif, amount: -discount });
   }
 
   const hours = Math.max(0, Math.min(12, Math.floor(sel.extraHours || 0)));
   if (hours > 0) {
     lines.push({
-      label: `Heures supplémentaires × ${hours}`,
+      label: text.hours(hours),
       amount: hours * HOUR_PRICE,
     });
   }
 
   if (sel.express) {
-    lines.push({ label: "Livraison express (20 photos le soir même)", amount: EXPRESS_PRICE });
+    lines.push({ label: text.express, amount: EXPRESS_PRICE });
   }
 
   if (sel.licence) {
     lines.push({
-      label: "Licence publicité / print (+30 %)",
+      label: text.licence,
       amount: round2(basePrice * LICENCE_RATE),
     });
   }
@@ -172,7 +203,7 @@ export function computeQuote(sel: DevisSelection): Quote {
   const billableKm = Math.max(0, km - KM_INCLUDED);
   if (billableKm > 0) {
     lines.push({
-      label: `Déplacement A/R depuis Chamonix (${km} km)`,
+      label: text.travel(km),
       amount: round2(billableKm * KM_PRICE),
     });
   }
@@ -181,8 +212,8 @@ export function computeQuote(sel: DevisSelection): Quote {
   return { lines, total, valid: true };
 }
 
-export function formatEuro(n: number): string {
-  return new Intl.NumberFormat("fr-FR", {
+export function formatEuro(n: number, lang: Lang = "fr"): string {
+  return new Intl.NumberFormat(NUMBER_LOCALE[lang], {
     style: "currency",
     currency: "EUR",
     minimumFractionDigits: n % 1 === 0 ? 0 : 2,

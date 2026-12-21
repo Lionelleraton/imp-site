@@ -10,6 +10,7 @@ import {
   type DevisSelection,
 } from "@/lib/devis-pricing";
 import { buildDevisPdf } from "@/lib/devis-pdf";
+import { NUMBER_LOCALE, type Lang } from "@/i18n/config";
 
 export const runtime = "nodejs";
 
@@ -22,6 +23,33 @@ const EMETTEUR = {
   phone: "+33 6 65 62 00 84",
   siren: "953 801 511",
 };
+
+// Messages renvoyés au navigateur, dans la langue du formulaire.
+const ERRORS: Record<
+  Lang,
+  { rate: string; badRequest: string; name: string; email: string; formule: string; selection: string; notSent: string }
+> = {
+  fr: {
+    rate: "Trop de tentatives. Réessayez dans une minute.",
+    badRequest: "Requête invalide.",
+    name: "Nom invalide.",
+    email: "Email invalide.",
+    formule: "Veuillez choisir une formule.",
+    selection: "Sélection invalide.",
+    notSent: `L'estimation n'a pas pu être transmise. Écrivez-moi directement à ${CONTACT.email}.`,
+  },
+  en: {
+    rate: "Too many attempts. Please try again in a minute.",
+    badRequest: "Invalid request.",
+    name: "Invalid name.",
+    email: "Invalid email.",
+    formule: "Please choose a package.",
+    selection: "Invalid selection.",
+    notSent: `Your estimate could not be sent. Please email me directly at ${CONTACT.email}.`,
+  },
+};
+
+const LANG_LABEL: Record<Lang, string> = { fr: "Français", en: "Anglais" };
 
 // Anti-spam : rate-limit en mémoire (best-effort par instance).
 const RATE_LIMIT_WINDOW_MS = 60_000;
@@ -62,6 +90,7 @@ function devisNumber(): string {
 }
 
 type DevisLead = {
+  lang: Lang;
   number: string;
   createdAt: string;
   name: string;
@@ -75,42 +104,99 @@ type DevisLead = {
   total: number;
 };
 
-function buildQuoteText(lead: DevisLead): string {
-  const quote = computeQuote(lead.selection);
+const QUOTE_TEXT: Record<
+  Lang,
+  {
+    title: string;
+    date: string;
+    indicative: string;
+    issuer: string;
+    client: string;
+    wishedDate: string;
+    place: string;
+    service: string;
+    vat: string;
+    clientMessage: string;
+    conditions: string;
+    conditionsList: string[];
+  }
+> = {
+  fr: {
+    title: "ESTIMATION",
+    date: "Date : ",
+    indicative: "Estimation indicative, ne constitue pas un devis définitif.",
+    issuer: "ÉMETTEUR",
+    client: "CLIENT",
+    wishedDate: "Date souhaitée : ",
+    place: "Lieu : ",
+    service: "PRESTATION",
+    vat: "TVA non applicable, art. 293 B du CGI.",
+    clientMessage: "Message du client :",
+    conditions: "CONDITIONS",
+    conditionsList: [
+      "Estimation à confirmer : ne constitue pas un devis définitif.",
+      "Réservation : acompte de 30 % à la signature, solde à la livraison.",
+      "Déplacement : inclus jusqu'à 30 km, puis 0,50 €/km aller-retour.",
+      "Remontées, hébergement et repas éventuels facturés au réel.",
+      "RIB communiqué à la validation du devis.",
+    ],
+  },
+  en: {
+    title: "ESTIMATE",
+    date: "Date: ",
+    indicative: "Indicative estimate, not a final quote.",
+    issuer: "FROM",
+    client: "CLIENT",
+    wishedDate: "Preferred date: ",
+    place: "Location: ",
+    service: "SERVICE",
+    vat: "VAT not applicable, article 293 B of the French tax code.",
+    clientMessage: "Your message:",
+    conditions: "TERMS",
+    conditionsList: [
+      "Estimate to be confirmed: it is not a final quote.",
+      "Booking: 30% deposit on signature, balance on delivery.",
+      "Travel: included up to 30 km, then €0.50/km return trip.",
+      "Lift passes, accommodation and meals, if any, charged at cost.",
+      "Bank details sent once the quote is approved.",
+    ],
+  },
+};
+
+function buildQuoteText(lead: DevisLead, lang: Lang): string {
+  const T = QUOTE_TEXT[lang];
+  const sep = lang === "fr" ? " : " : ": ";
+  const quote = computeQuote(lead.selection, lang);
   const lines = quote.lines
-    .map((l) => `  • ${l.label} : ${formatEuro(l.amount)}`)
+    .map((l) => `  • ${l.label}${sep}${formatEuro(l.amount, lang)}`)
     .join("\n");
   return [
-    `ESTIMATION ${lead.number}`,
-    `Date : ${new Date(lead.createdAt).toLocaleDateString("fr-FR")}`,
-    "Estimation indicative, ne constitue pas un devis définitif.",
+    `${T.title} ${lead.number}`,
+    `${T.date}${new Date(lead.createdAt).toLocaleDateString(NUMBER_LOCALE[lang])}`,
+    T.indicative,
     "",
-    "ÉMETTEUR",
+    T.issuer,
     `${EMETTEUR.name}, ${EMETTEUR.contact}`,
     EMETTEUR.address,
     `${EMETTEUR.email} · ${EMETTEUR.phone}`,
     `SIREN ${EMETTEUR.siren}`,
     "",
-    "CLIENT",
+    T.client,
     `${lead.name}${lead.structure ? `, ${lead.structure}` : ""}`,
     lead.email,
     lead.phone || "",
-    lead.eventDate ? `Date souhaitée : ${lead.eventDate}` : "",
-    lead.place ? `Lieu : ${lead.place}` : "",
+    lead.eventDate ? `${T.wishedDate}${lead.eventDate}` : "",
+    lead.place ? `${T.place}${lead.place}` : "",
     "",
-    "PRESTATION",
+    T.service,
     lines,
     "",
-    `TOTAL : ${formatEuro(quote.total)}`,
-    "TVA non applicable, art. 293 B du CGI.",
+    `TOTAL${sep}${formatEuro(quote.total, lang)}`,
+    T.vat,
     "",
-    lead.message ? `Message du client :\n${lead.message}\n` : "",
-    "CONDITIONS",
-    "Estimation à confirmer : ne constitue pas un devis définitif.",
-    "Réservation : acompte de 30 % à la signature, solde à la livraison.",
-    "Déplacement : inclus jusqu'à 30 km, puis 0,50 €/km aller-retour.",
-    "Remontées, hébergement et repas éventuels facturés au réel.",
-    "RIB communiqué à la validation du devis.",
+    lead.message ? `${T.clientMessage}\n${lead.message}\n` : "",
+    T.conditions,
+    ...T.conditionsList,
   ]
     .filter((l) => l !== "")
     .join("\n");
@@ -172,29 +258,61 @@ async function sendEmail(opts: EmailOpts): Promise<boolean> {
   }
 }
 
+const CLIENT_HTML: Record<
+  Lang,
+  {
+    estimate: string;
+    total: string;
+    vat: string;
+    hello: (name: string) => string;
+    intro: (num: string) => string;
+  }
+> = {
+  fr: {
+    estimate: "Estimation",
+    total: "Total estimé",
+    vat: "TVA non applicable, art. 293 B du CGI · <strong>estimation indicative, non contractuelle</strong>.",
+    hello: (name) => `Bonjour ${name},`,
+    intro: (num) =>
+      `Merci pour votre demande. Voici votre <strong>estimation ${num}</strong>. Il s'agit d'une estimation indicative qui ne vous engage pas et ne constitue pas un devis définitif. Je reviens vers vous sous 24 h ouvrées pour la confirmer ensemble. Le PDF est en pièce jointe.`,
+  },
+  en: {
+    estimate: "Estimate",
+    total: "Estimated total",
+    vat: "VAT not applicable, article 293 B of the French tax code · <strong>indicative estimate, not binding</strong>.",
+    hello: (name) => `Hello ${name},`,
+    intro: (num) =>
+      `Thank you for your request. Here is your <strong>estimate ${num}</strong>. It is an indicative estimate: it does not commit you and is not a final quote. I will get back to you within 24 working hours to confirm it together. The PDF is attached.`,
+  },
+};
+
 // Corps HTML propre pour l'e-mail (récap + mention du PDF joint).
+// Le mail de Lionel est toujours en français ; celui du client est dans sa langue.
 function buildHtml(lead: DevisLead, forClient: boolean): string {
-  const quote = computeQuote(lead.selection);
+  const lang: Lang = forClient ? lead.lang : "fr";
+  const H = CLIENT_HTML[lang];
+  const euro = (n: number) => formatEuro(n, lang);
+  const quote = computeQuote(lead.selection, lang);
   const rows = quote.lines
     .map(
       (l) =>
         `<tr><td style="padding:8px 0;border-bottom:1px solid #eceef0;color:#233036">${escapeHtml(
           l.label
-        )}</td><td style="padding:8px 0;border-bottom:1px solid #eceef0;text-align:right;font-weight:600;color:#233036;white-space:nowrap">${formatEuro(
+        )}</td><td style="padding:8px 0;border-bottom:1px solid #eceef0;text-align:right;font-weight:600;color:#233036;white-space:nowrap">${euro(
           l.amount
         )}</td></tr>`
     )
     .join("");
 
   const quoteTable = `<table style="width:100%;border-collapse:collapse;font-size:14px">${rows}
-        <tr><td style="padding:14px 0 0;font-weight:700;font-size:15px">Total estimé</td><td style="padding:14px 0 0;text-align:right;font-weight:700;font-size:18px;color:#244357">${formatEuro(
+        <tr><td style="padding:14px 0 0;font-weight:700;font-size:15px">${H.total}</td><td style="padding:14px 0 0;text-align:right;font-weight:700;font-size:18px;color:#244357">${euro(
           quote.total
         )}</td></tr>
       </table>
-      <p style="font-size:12px;color:#6b7076;margin:6px 0 20px">TVA non applicable, art. 293 B du CGI · <strong>estimation indicative, non contractuelle</strong>.</p>`;
+      <p style="font-size:12px;color:#6b7076;margin:6px 0 20px">${H.vat}</p>`;
 
   const header = `<div style="background:#244357;color:#fff;padding:22px 24px;border-radius:14px 14px 0 0">
-      <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.75">Estimation ${lead.number}</div>
+      <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.75">${H.estimate} ${lead.number}</div>
       <div style="font-size:20px;font-weight:700;margin-top:4px">InMotion Performance</div>
     </div>`;
 
@@ -211,6 +329,7 @@ function buildHtml(lead: DevisLead, forClient: boolean): string {
         ${contactRow("Téléphone", lead.phone ? `<a href="tel:${escapeHtml(lead.phone.replace(/\s+/g, ""))}" style="color:#244357">${escapeHtml(lead.phone)}</a>` : "")}
         ${contactRow("Date souhaitée", escapeHtml(lead.eventDate))}
         ${contactRow("Lieu", escapeHtml(lead.place))}
+        ${contactRow("Langue du client", LANG_LABEL[lead.lang])}
       </table>`;
     const messageBlock = lead.message
       ? `<div style="margin:16px 0 0"><div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#6b7076;margin-bottom:6px">Message du client</div>
@@ -231,7 +350,7 @@ function buildHtml(lead: DevisLead, forClient: boolean): string {
   }
 
   // ── E-mail reçu par le client. ──
-  const intro = `Bonjour ${escapeHtml(lead.name)},<br><br>Merci pour votre demande. Voici votre <strong>estimation ${lead.number}</strong>. Il s'agit d'une estimation indicative qui ne vous engage pas et ne constitue pas un devis définitif. Je reviens vers vous sous 24 h ouvrées pour la confirmer ensemble. Le PDF est en pièce jointe.`;
+  const intro = `${H.hello(escapeHtml(lead.name))}<br><br>${H.intro(lead.number)}`;
   return `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:560px;margin:0 auto;color:#233036">
     ${header}
     <div style="border:1px solid #eceef0;border-top:0;border-radius:0 0 14px 14px;padding:24px">
@@ -266,18 +385,17 @@ async function archiveLead(lead: DevisLead): Promise<void> {
 }
 
 export async function POST(request: Request) {
-  if (isRateLimited(getClientIp(request))) {
-    return NextResponse.json(
-      { error: "Trop de tentatives. Réessayez dans une minute." },
-      { status: 429 }
-    );
-  }
-
   let body: Record<string, unknown>;
   try {
     body = (await request.json()) as Record<string, unknown>;
   } catch {
-    return NextResponse.json({ error: "Requête invalide." }, { status: 400 });
+    return NextResponse.json({ error: ERRORS.fr.badRequest }, { status: 400 });
+  }
+  const lang: Lang = body.lang === "en" ? "en" : "fr";
+  const err = ERRORS[lang];
+
+  if (isRateLimited(getClientIp(request))) {
+    return NextResponse.json({ error: err.rate }, { status: 429 });
   }
 
   // Honeypot (champ caché "website").
@@ -294,10 +412,10 @@ export async function POST(request: Request) {
   const message = sanitize(body.message);
 
   if (!name || name.length < 2 || name.length > 120) {
-    return NextResponse.json({ error: "Nom invalide." }, { status: 400 });
+    return NextResponse.json({ error: err.name }, { status: 400 });
   }
   if (!isValidEmail(email) || email.length > 180) {
-    return NextResponse.json({ error: "Email invalide." }, { status: 400 });
+    return NextResponse.json({ error: err.email }, { status: 400 });
   }
 
   const sel = (body.selection ?? {}) as Partial<DevisSelection>;
@@ -311,16 +429,17 @@ export async function POST(request: Request) {
   };
 
   if (!selection.formuleId || !getFormule(selection.formuleId)) {
-    return NextResponse.json({ error: "Veuillez choisir une formule." }, { status: 400 });
+    return NextResponse.json({ error: err.formule }, { status: 400 });
   }
 
   // Recalcul autoritatif côté serveur.
   const quote = computeQuote(selection);
   if (!quote.valid) {
-    return NextResponse.json({ error: "Sélection invalide." }, { status: 400 });
+    return NextResponse.json({ error: err.selection }, { status: 400 });
   }
 
   const lead: DevisLead = {
+    lang,
     number: devisNumber(),
     createdAt: new Date().toISOString(),
     name,
@@ -334,14 +453,19 @@ export async function POST(request: Request) {
     total: quote.total,
   };
 
-  const quoteText = buildQuoteText(lead);
+  // Récap texte : en français pour Lionel, dans la langue du client pour sa copie.
+  const quoteText = buildQuoteText(lead, "fr");
+  const clientQuoteText = buildQuoteText(lead, lang);
 
   // PDF du devis (pièce jointe pro). Sans PDF, on envoie quand même le récap.
   let attachments: { filename: string; content: string }[] | undefined;
   try {
     const pdf = await buildDevisPdf(lead);
     attachments = [
-      { filename: `Devis-${lead.number}.pdf`, content: Buffer.from(pdf).toString("base64") },
+      {
+        filename: `${lang === "fr" ? "Devis" : "Quote"}-${lead.number}.pdf`,
+        content: Buffer.from(pdf).toString("base64"),
+      },
     ];
   } catch {
     attachments = undefined;
@@ -354,7 +478,7 @@ export async function POST(request: Request) {
       ? sendEmail({
           to,
           subject: `Demande de devis : ${name}${phone ? ` · ${phone}` : ""} (${formatEuro(quote.total)})`,
-          text: `Nouvelle demande de devis via le site (estimation à confirmer).\n\nCONTACT\n${name}${structure ? `, ${structure}` : ""}\nEmail : ${email}\nTéléphone : ${phone || "non renseigné"}\n${eventDate ? `Date souhaitée : ${eventDate}\n` : ""}${place ? `Lieu : ${place}\n` : ""}${message ? `\nMessage :\n${message}\n` : ""}\n${quoteText}`,
+          text: `Nouvelle demande de devis via le site (estimation à confirmer).\n\nCONTACT\n${name}${structure ? `, ${structure}` : ""}\nEmail : ${email}\nTéléphone : ${phone || "non renseigné"}\nLangue du client : ${LANG_LABEL[lang]}\n${eventDate ? `Date souhaitée : ${eventDate}\n` : ""}${place ? `Lieu : ${place}\n` : ""}${message ? `\nMessage :\n${message}\n` : ""}\n${quoteText}`,
           html: buildHtml(lead, false),
           replyTo: email, // répondre directement au client
           attachments,
@@ -367,8 +491,14 @@ export async function POST(request: Request) {
   // 2) Copie du devis au client (avec le PDF).
   const copyToClient = await sendEmail({
     to: email,
-    subject: `Votre estimation ${EMETTEUR.name} · ${lead.number}`,
-    text: `Bonjour ${name},\n\nVoici votre estimation (PDF en pièce jointe). Il s'agit d'une estimation indicative : elle ne vous engage pas et ne constitue pas un devis définitif. Je reviens vers vous sous 24 h ouvrées pour la confirmer ensemble.\n\n${quoteText}\n\nÀ très vite,\n${EMETTEUR.contact}, ${EMETTEUR.name}`,
+    subject:
+      lang === "fr"
+        ? `Votre estimation ${EMETTEUR.name} · ${lead.number}`
+        : `Your ${EMETTEUR.name} estimate · ${lead.number}`,
+    text:
+      lang === "fr"
+        ? `Bonjour ${name},\n\nVoici votre estimation (PDF en pièce jointe). Il s'agit d'une estimation indicative : elle ne vous engage pas et ne constitue pas un devis définitif. Je reviens vers vous sous 24 h ouvrées pour la confirmer ensemble.\n\n${clientQuoteText}\n\nÀ très vite,\n${EMETTEUR.contact}, ${EMETTEUR.name}`
+        : `Hello ${name},\n\nHere is your estimate (PDF attached). It is an indicative estimate: it does not commit you and is not a final quote. I will get back to you within 24 working hours to confirm it together.\n\n${clientQuoteText}\n\nSpeak soon,\n${EMETTEUR.contact}, ${EMETTEUR.name}`,
     html: buildHtml(lead, true),
     replyTo: to || EMETTEUR.email, // le client peut répondre directement à Lionel
     attachments,
@@ -379,13 +509,8 @@ export async function POST(request: Request) {
   if (!notif) {
     // Aucun canal de notification n'a abouti : le lead reste archivé localement,
     // mais on signale qu'il faut configurer l'envoi côté serveur.
-    return NextResponse.json(
-      {
-        error:
-          "Le devis n'a pas pu être transmis. Configurez l'envoi : RESEND_API_KEY + CONTACT_TO_EMAIL, ou CONTACT_WEBHOOK_URL.",
-      },
-      { status: 503 }
-    );
+    // (côté serveur : configurer RESEND_API_KEY + CONTACT_TO_EMAIL, ou CONTACT_WEBHOOK_URL)
+    return NextResponse.json({ error: err.notSent }, { status: 503 });
   }
 
   return NextResponse.json({
