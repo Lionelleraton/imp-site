@@ -24,7 +24,7 @@ export const FORMULES: Formule[] = [
     name: "Séance courte · 2 h terrain",
     tag: "2 h terrain",
     target: "Athlètes, clubs, petites marques",
-    deliver: "30 à 40 photos retouchées · livraison sous 72 h",
+    deliver: "30 à 40 photos retouchées",
     price: 300,
   },
   {
@@ -32,7 +32,7 @@ export const FORMULES: Formule[] = [
     name: "Demi-journée · jusqu'à 4 h",
     tag: "Jusqu'à 4 h",
     target: "Courses, événements, marques",
-    deliver: "100 à 150 photos retouchées · livraison sous 72 h",
+    deliver: "100 à 150 photos retouchées",
     price: 450,
   },
   {
@@ -56,7 +56,7 @@ export const FORMULES: Formule[] = [
     name: "Soirée de marque · 4 h",
     tag: "4 h",
     target: "Lancements, soirées partenaires, salons",
-    deliver: "≈ 100 photos retouchées · livraison sous 72 h",
+    deliver: "≈ 100 photos retouchées",
     price: 660,
   },
 ];

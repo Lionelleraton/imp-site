@@ -27,7 +27,7 @@ export default function MentionsLegalesPage() {
           </li>
           <li>SIREN&nbsp;: 953 801 511</li>
           <li>TVA&nbsp;: TVA non applicable, article 293 B du CGI</li>
-          <li>Email&nbsp;: inmotionperformance@icloud.com</li>
+          <li>Email&nbsp;: lioneljouannaud@gmail.com</li>
           <li>Téléphone&nbsp;: +33 6 65 62 00 84</li>
         </ul>
       </LegalSection>

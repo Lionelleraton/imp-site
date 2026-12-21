@@ -1,3 +1,4 @@
+import { CONTACT } from "@/site/contact";
 import os from "node:os";
 import path from "node:path";
 import { appendFile, mkdir } from "node:fs/promises";
@@ -17,7 +18,7 @@ const EMETTEUR = {
   name: "InMotion Performance",
   contact: "Lionel Jouannaud",
   address: "215 chemin des Favrands, 74400 Chamonix-Mont-Blanc",
-  email: "inmotionperformance@icloud.com",
+  email: CONTACT.email,
   phone: "+33 6 65 62 00 84",
   siren: "953 801 511",
 };

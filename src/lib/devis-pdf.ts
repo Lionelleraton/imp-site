@@ -1,6 +1,7 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import { computeQuote, type DevisSelection } from "./devis-pricing";
 import { IMP_LOGO_PATH, IMP_LOGO_VIEWBOX } from "./imp-logo-path";
+import { CONTACT } from "../site/contact.ts";
 
 // Montants toujours en 2 décimales sur le PDF (format facture : « 660,00 € »).
 function formatEuro(n: number): string {
@@ -28,7 +29,7 @@ const EMETTEUR = {
   name: "InMotion Performance",
   contact: "Lionel Jouannaud",
   address: "215 chemin des Favrands, 74400 Chamonix-Mont-Blanc",
-  email: "inmotionperformance@icloud.fr",
+  email: CONTACT.email,
   phone: "+33 6 65 62 00 84",
   bank: "Boursorama",
   iban: "FR76 4061 8804 1800 0405 5915 142",

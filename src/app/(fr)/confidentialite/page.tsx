@@ -21,7 +21,7 @@ export default function ConfidentialitePage() {
           Le responsable du traitement des données est Lionel Jouannaud, exerçant sous
           le nom commercial InMotion Performance (micro-entreprise), 215 Chemin des
           Favrands, 74400 Chamonix-Mont-Blanc, joignable à l&apos;adresse
-          inmotionperformance@icloud.com.
+          lioneljouannaud@gmail.com.
         </p>
       </LegalSection>
 
@@ -103,7 +103,7 @@ export default function ConfidentialitePage() {
           Conformément au RGPD, vous disposez d&apos;un droit d&apos;accès, de
           rectification, d&apos;effacement, de limitation, d&apos;opposition et de
           portabilité de vos données. Pour exercer ces droits, écrivez à
-          inmotionperformance@icloud.com. Vous pouvez également introduire une
+          lioneljouannaud@gmail.com. Vous pouvez également introduire une
           réclamation auprès de la CNIL (
           <a
             href="https://www.cnil.fr"
