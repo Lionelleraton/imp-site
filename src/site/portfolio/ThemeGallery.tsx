@@ -57,7 +57,12 @@ export default function ThemeGallery({ theme, monoClass, enlargeLabel, viewerLab
   return (
     <div ref={rootRef} className="space-y-16">
       {theme.series.map((series, seriesIndex) => (
-        <section key={series.key} aria-label={series.title ?? theme.title}>
+        <section
+          key={series.key}
+          id={series.key}
+          aria-label={series.title ?? theme.title}
+          className="scroll-mt-[140px]"
+        >
           {series.title && (
             <div className="mb-6 flex items-baseline gap-4 border-b border-[rgba(31,39,36,0.12)] pb-3">
               <h2 className="text-[clamp(1.2rem,2.4vw,1.6rem)] font-extrabold uppercase tracking-[-0.01em]">

@@ -7,7 +7,7 @@ import { CONTACT } from "./contact.ts";
 import { localizedFormules } from "../lib/devis-pricing.ts";
 
 const BUSINESS_ID = `${SITE_URL}/#business`;
-const PERSON_ID = `${SITE_URL}/#lionel-jouannaud`;
+export const PERSON_ID = `${SITE_URL}/#lionel-jouannaud`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
 const TEXT = {
