@@ -62,13 +62,14 @@ const nextConfig: NextConfig = {
       { source: "/services/photo", destination: "/marques-et-agences", permanent: true },
     ];
   },
-  // Serve the new static homepage (public/home.html) at "/".
-  // beforeFiles runs before the App Router, so it overrides src/app/page.tsx
-  // without deleting it — remove this block to restore the old homepage.
+  // Accueil statique généré par scripts/home/build.mjs : public/home.html sur "/"
+  // (français) et public/en/home.html sur "/en" (anglais). beforeFiles passe
+  // avant l'App Router.
   async rewrites() {
     return {
       beforeFiles: [
         { source: "/", destination: "/home.html" },
+        { source: "/en", destination: "/en/home.html" },
       ],
     };
   },

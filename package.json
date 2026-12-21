@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint",
     "portfolio:build": "node scripts/portfolio/build.mjs",
-    "test": "node --test \"tests/**/*.test.ts\""
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "home:build": "node scripts/home/build.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^0.27.0",
@@ -21,6 +22,8 @@
     "react-dom": "19.2.3"
   },
   "devDependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
