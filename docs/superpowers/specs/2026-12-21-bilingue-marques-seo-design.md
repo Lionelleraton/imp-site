@@ -220,9 +220,9 @@ que les fichiers générés sont à jour. `/en` est servi par une réécriture v
 Le découpage exact des dictionnaires, le nom des composants, le format du gabarit de
 l'accueil, la formulation finale des textes dans le respect des règles ci-dessus.
 
-## Question ouverte pour Lionel
+## Adresse mail (décision de Lionel)
 
-Deux adresses mail coexistent sur le site : `lioneljouannaud@gmail.com` (accueil) et
-`inmotionperformance@icloud.com` (pied de page, pages légales, devis ; le PDF affiche
-même `inmotionperformance@icloud.fr`). Il en faut une seule partout, Google tient à la
-cohérence des coordonnées. Laquelle ?
+Une seule adresse partout : `lioneljouannaud@gmail.com` (accueil, pied de page, pages
+légales, données structurées, simulateur, PDF, mails, llms.txt). Les mentions de
+`inmotionperformance@icloud.com` et `inmotionperformance@icloud.fr` disparaissent.
+Un test vérifie qu'aucune autre adresse ne reste dans le site.
