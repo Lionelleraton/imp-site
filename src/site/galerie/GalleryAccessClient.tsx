@@ -2,8 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import type { Lang } from "@/i18n/config";
+import type { GalleryAccessFormText } from "@/i18n/dict/gallery";
 
-export default function GalleryAccessClient() {
+export default function GalleryAccessClient({ lang, t }: { lang: Lang; t: GalleryAccessFormText }) {
   const router = useRouter();
   const [code, setCode] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -21,18 +23,18 @@ export default function GalleryAccessClient() {
       const response = await fetch("/api/gallery/access", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code: trimmed }),
+        body: JSON.stringify({ code: trimmed, lang }),
       });
       const data = (await response.json()) as { redirectTo?: string; error?: string };
 
       if (!response.ok || !data.redirectTo) {
-        setError(data.error ?? "Impossible d’accéder à la galerie pour le moment.");
+        setError(data.error ?? t.failed);
         return;
       }
 
       router.push(data.redirectTo);
     } catch {
-      setError("Erreur réseau. Réessayez dans quelques secondes.");
+      setError(t.network);
     } finally {
       setIsSubmitting(false);
     }
@@ -41,7 +43,7 @@ export default function GalleryAccessClient() {
   return (
     <form onSubmit={submit} className="mt-7 flex flex-col gap-4">
       <label className="text-sm font-semibold text-[#1F2724]" htmlFor="gallery-code">
-        Code d’accès
+        {t.label}
       </label>
       <div className="flex flex-col gap-3">
         <input
@@ -49,7 +51,7 @@ export default function GalleryAccessClient() {
           type="text"
           value={code}
           onChange={(event) => setCode(event.target.value)}
-          placeholder="Ex: RAE-17"
+          placeholder={t.placeholder}
           autoComplete="off"
           className="w-full rounded-xl border border-[#1F2724]/20 bg-[#FBF9F3] px-4 py-4 text-base text-[#1F2724] focus:border-[#B15F38] focus:outline-none"
         />
@@ -58,13 +60,17 @@ export default function GalleryAccessClient() {
           disabled={isSubmitting}
           className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#B15F38] px-6 py-3 text-[11px] font-bold uppercase tracking-[0.16em] text-white transition hover:bg-[#8A4A2B] disabled:opacity-60 sm:w-fit"
         >
-          {isSubmitting ? "Ouverture..." : "Ouvrir la galerie"}
+          {isSubmitting ? t.submitting : t.submit}
         </button>
       </div>
       <p className="text-xs text-ink/60">
-        Le code vous est fourni après la livraison de votre galerie.
+        {t.hint}
       </p>
-      {error ? <p className="text-xs text-red-700">{error}</p> : null}
+      {error ? (
+        <p role="alert" className="text-sm text-red-700">
+          {error}
+        </p>
+      ) : null}
     </form>
   );
 }

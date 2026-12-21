@@ -2,9 +2,13 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import PhotoGallery, { type ZipPart } from "../PhotoGallery";
+import PhotoGallery, { type ZipPart } from "./PhotoGallery";
+import type { GalleryViewerText } from "@/i18n/dict/gallery";
 
 type GalleryViewClientProps = {
+  t: GalleryViewerText;
+  /** Page d'accès par code, dans la langue de la galerie. */
+  accessHref: string;
   manifestUrl?: string | null;
   initialImages?: string[];
   downloadAllUrl?: string;
@@ -14,6 +18,8 @@ type GalleryViewClientProps = {
 type LoadError = { message: string; expired?: boolean };
 
 export default function GalleryViewClient({
+  t,
+  accessHref,
   manifestUrl,
   initialImages = [],
   downloadAllUrl,
@@ -38,10 +44,10 @@ export default function GalleryViewClient({
     fetch(manifestUrl, { cache: "no-store" })
       .then(async (res) => {
         if (res.status === 401 || res.status === 403) {
-          throw { message: "Votre session a expiré.", expired: true } as LoadError;
+          throw { message: t.expired, expired: true } as LoadError;
         }
         if (!res.ok) {
-          throw { message: "La galerie est momentanément indisponible." } as LoadError;
+          throw { message: t.unavailable } as LoadError;
         }
         return res.json();
       })
@@ -60,7 +66,7 @@ export default function GalleryViewClient({
         setError(
           "message" in err && "expired" in err
             ? (err as LoadError)
-            : { message: "Connexion impossible. Vérifiez votre réseau." }
+            : { message: t.connection }
         );
         setLoading(false);
       });
@@ -68,11 +74,11 @@ export default function GalleryViewClient({
     return () => {
       cancelled = true;
     };
-  }, [manifestUrl, attempt]);
+  }, [manifestUrl, attempt, t]);
 
   if (loading) {
     return (
-      <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-4" aria-busy="true" aria-label="Chargement des photos">
+      <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-4" aria-busy="true" aria-label={t.loading}>
         {Array.from({ length: 8 }).map((_, i) => (
           <div key={i} className="aspect-[4/5] animate-pulse rounded-xl bg-mist/60" />
         ))}
@@ -87,10 +93,10 @@ export default function GalleryViewClient({
         <div className="mt-4 flex flex-wrap justify-center gap-3">
           {error.expired ? (
             <Link
-              href="/services/photo/galerie"
+              href={accessHref}
               className="inline-flex items-center justify-center rounded-full bg-deep px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white"
             >
-              Saisir mon code
+              {t.enterCode}
             </Link>
           ) : (
             <button
@@ -98,7 +104,7 @@ export default function GalleryViewClient({
               onClick={retry}
               className="inline-flex items-center justify-center rounded-full bg-deep px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white"
             >
-              Réessayer
+              {t.retry}
             </button>
           )}
         </div>
@@ -112,6 +118,7 @@ export default function GalleryViewClient({
       downloadAllUrl={downloadAllUrl}
       totalBytes={totalBytes}
       zipParts={zipParts}
+      t={t}
     />
   );
 }

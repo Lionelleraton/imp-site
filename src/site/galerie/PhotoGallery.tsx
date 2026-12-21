@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import type { GalleryViewerText } from "@/i18n/dict/gallery";
 
 export type ZipPart = { url: string; bytes: number; count: number };
 
@@ -12,7 +13,11 @@ type PhotoGalleryProps = {
   totalBytes?: number | null;
   /** Archives ZIP générées côté serveur (diffusées en flux, sans limite mémoire). */
   zipParts?: ZipPart[];
+  t: GalleryViewerText;
 };
+
+const fill = (s: string, vars: Record<string, string | number>) =>
+  s.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
 
 type Toast = { kind: "info" | "success" | "error"; text: string } | null;
 
@@ -34,9 +39,9 @@ function fileNameFromSrc(src: string, index: number): string {
   }
 }
 
-function formatBytes(bytes: number): string {
-  if (!Number.isFinite(bytes) || bytes <= 0) return "0 o";
-  const units = ["o", "Ko", "Mo", "Go", "To"];
+function formatBytes(bytes: number, t: GalleryViewerText): string {
+  const units = t.units;
+  if (!Number.isFinite(bytes) || bytes <= 0) return `0 ${units[0]}`;
   let value = bytes;
   let index = 0;
   while (value >= 1024 && index < units.length - 1) {
@@ -44,7 +49,7 @@ function formatBytes(bytes: number): string {
     index += 1;
   }
   const precision = value >= 100 ? 0 : value >= 10 ? 1 : 2;
-  return `${value.toFixed(precision).replace(".", ",")} ${units[index]}`;
+  return `${value.toFixed(precision).replace(".", t.decimal)} ${units[index]}`;
 }
 
 async function fetchBlob(url: string): Promise<Blob> {
@@ -93,6 +98,7 @@ export default function PhotoGallery({
   downloadAllUrl,
   totalBytes,
   zipParts,
+  t,
 }: PhotoGalleryProps) {
   const [active, setActive] = useState<number | null>(null);
   const [busy, setBusy] = useState<Set<number>>(new Set());
@@ -136,14 +142,14 @@ export default function PhotoGallery({
   const downloadSingle = async (src: string, index: number) => {
     if (busy.has(index)) return;
     setBusy((s) => new Set(s).add(index));
-    showToast({ kind: "info", text: "Téléchargement en cours…" }, 60_000);
+    showToast({ kind: "info", text: t.downloading }, 60_000);
     try {
       const blob = await fetchBlob(fullResUrl(src));
       saveBlob(blob, fileNameFromSrc(src, index));
-      showToast({ kind: "success", text: "Photo téléchargée." });
+      showToast({ kind: "success", text: t.downloaded });
     } catch {
       showToast(
-        { kind: "error", text: "Le téléchargement a échoué. Vérifiez votre connexion puis réessayez." },
+        { kind: "error", text: t.downloadFailed },
         7000
       );
     } finally {
@@ -173,10 +179,10 @@ export default function PhotoGallery({
       }
       const zipBlob = await zip.generateAsync({ type: "blob", compression: "STORE" });
       saveBlob(zipBlob, "galerie.zip");
-      showToast({ kind: "success", text: "Archive téléchargée." });
+      showToast({ kind: "success", text: t.zipDone });
     } catch {
       showToast(
-        { kind: "error", text: "L’archive n’a pas pu être créée. Téléchargez les photos une à une." },
+        { kind: "error", text: t.zipFailed },
         8000
       );
     } finally {
@@ -187,7 +193,7 @@ export default function PhotoGallery({
   if (images.length === 0) {
     return (
       <div className="rounded-2xl border border-line bg-panel/80 p-8 text-center text-sm text-ink/70">
-        Aucune photo pour le moment. Elles apparaîtront ici dès leur mise en ligne.
+        {t.empty}
       </div>
     );
   }
@@ -204,24 +210,24 @@ export default function PhotoGallery({
       <div className="mb-6 border-b border-line pb-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60">
-            {images.length} photo{images.length > 1 ? "s" : ""}
-            {typeof totalBytes === "number" && totalBytes > 0 ? ` · ${formatBytes(totalBytes)}` : ""}
+            {images.length} {images.length > 1 ? t.photos : t.photo}
+            {typeof totalBytes === "number" && totalBytes > 0 ? ` · ${formatBytes(totalBytes, t)}` : ""}
           </p>
 
           {zipParts && zipParts.length === 1 ? (
             <a href={zipParts[0].url} download className={btnPrimary}>
-              <IconDownload className="h-4 w-4" /> Tout télécharger
+              <IconDownload className="h-4 w-4" /> {t.downloadAll}
             </a>
           ) : null}
           {!zipParts && downloadAllUrl ? (
             <a href={downloadAllUrl} download className={btnPrimary}>
-              <IconDownload className="h-4 w-4" /> Tout télécharger
+              <IconDownload className="h-4 w-4" /> {t.downloadAll}
             </a>
           ) : null}
           {canClientZip ? (
             <button type="button" onClick={clientZip} disabled={zipping !== null} className={`${btnPrimary} disabled:opacity-60`}>
               {zipping !== null ? <Spinner className="h-4 w-4" /> : <IconDownload className="h-4 w-4" />}
-              {zipping !== null ? `Préparation… ${zipping}%` : "Tout télécharger"}
+              {zipping !== null ? fill(t.preparing, { p: zipping }) : t.downloadAll}
             </button>
           ) : null}
         </div>
@@ -229,17 +235,16 @@ export default function PhotoGallery({
         {zipParts && zipParts.length > 1 ? (
           <div className="mt-4 rounded-xl border border-line bg-panel/70 p-4">
             <p className="text-sm text-ink/75">
-              Galerie volumineuse : elle est découpée en {zipParts.length} archives pour un
-              téléchargement fiable, même sur téléphone.
+              {fill(t.bigSplit, { n: zipParts.length })}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               {zipParts.map((part, i) => (
                 <a key={`${i}-${part.url}`} href={part.url} download className={btnOutline}>
                   <IconDownload className="h-4 w-4 shrink-0" />
                   <span>
-                    Partie {i + 1}
+                    {fill(t.part, { n: i + 1 })}
                     <span className="font-normal normal-case tracking-normal text-ink/60">
-                      {" "}· {part.count} photos · {formatBytes(part.bytes)}
+                      {" "}· {part.count} {t.photos} · {formatBytes(part.bytes, t)}
                     </span>
                   </span>
                 </a>
@@ -250,7 +255,7 @@ export default function PhotoGallery({
 
         {!zipParts && !downloadAllUrl && !canClientZip ? (
           <p className="mt-3 text-sm text-ink/65">
-            Galerie volumineuse : téléchargez les photos une à une avec le bouton sur chaque image.
+            {t.bigOneByOne}
           </p>
         ) : null}
       </div>
@@ -266,12 +271,12 @@ export default function PhotoGallery({
               type="button"
               onClick={() => setActive(i)}
               className="block w-full cursor-zoom-in"
-              aria-label={`Agrandir la photo ${i + 1}`}
+              aria-label={fill(t.enlarge, { n: i + 1 })}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={src}
-                alt={`Photo ${i + 1}`}
+                alt={fill(t.photoAlt, { n: i + 1 })}
                 loading="lazy"
                 decoding="async"
                 className="h-auto w-full object-cover transition duration-500 ease-out group-hover:scale-[1.04]"
@@ -284,7 +289,7 @@ export default function PhotoGallery({
                 e.stopPropagation();
                 downloadSingle(src, i);
               }}
-              aria-label={`Télécharger la photo ${i + 1}`}
+              aria-label={fill(t.downloadN, { n: i + 1 })}
               className="absolute right-2.5 top-2.5 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-ink opacity-100 shadow-sm backdrop-blur transition hover:bg-white hover:text-deep sm:opacity-0 sm:group-hover:opacity-100"
             >
               {busy.has(i) ? <Spinner className="h-[18px] w-[18px]" /> : <IconDownload className="h-[18px] w-[18px]" />}
@@ -300,7 +305,7 @@ export default function PhotoGallery({
             <div
               role="dialog"
               aria-modal="true"
-              aria-label={`Photo ${active + 1} sur ${images.length}`}
+              aria-label={fill(t.position, { n: active + 1, total: images.length })}
               className="fixed inset-0 z-[10000] flex h-[100dvh] flex-col overflow-hidden bg-black/95 backdrop-blur-sm"
               onTouchStart={(e) => {
                 const t = e.touches[0];
@@ -330,7 +335,7 @@ export default function PhotoGallery({
                     type="button"
                     onClick={() => downloadSingle(activeSrc, active)}
                     disabled={busy.has(active)}
-                    aria-label="Télécharger la photo"
+                    aria-label={t.download}
                     className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20 disabled:opacity-70"
                   >
                     {busy.has(active) ? <Spinner className="h-5 w-5" /> : <IconDownload className="h-5 w-5" />}
@@ -338,7 +343,7 @@ export default function PhotoGallery({
                   <button
                     type="button"
                     onClick={close}
-                    aria-label="Fermer"
+                    aria-label={t.close}
                     className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20"
                   >
                     <IconClose className="h-5 w-5" />
@@ -351,7 +356,7 @@ export default function PhotoGallery({
                 <button
                   type="button"
                   onClick={close}
-                  aria-label="Fermer"
+                  aria-label={t.close}
                   className="absolute inset-0 cursor-zoom-out"
                   tabIndex={-1}
                 />
@@ -359,7 +364,7 @@ export default function PhotoGallery({
                 <img
                   key={activeSrc}
                   src={activeSrc}
-                  alt={`Photo ${active + 1}`}
+                  alt={fill(t.photoAlt, { n: active + 1 })}
                   className="pointer-events-none relative h-full w-full object-contain"
                 />
                 {images.length > 1 && (
@@ -367,7 +372,7 @@ export default function PhotoGallery({
                     <button
                       type="button"
                       onClick={prev}
-                      aria-label="Photo précédente"
+                      aria-label={t.prev}
                       className="absolute left-5 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/40 text-white transition hover:bg-black/70 sm:flex"
                     >
                       <IconChevron dir="left" className="h-6 w-6" />
@@ -375,7 +380,7 @@ export default function PhotoGallery({
                     <button
                       type="button"
                       onClick={next}
-                      aria-label="Photo suivante"
+                      aria-label={t.next}
                       className="absolute right-5 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/40 text-white transition hover:bg-black/70 sm:flex"
                     >
                       <IconChevron dir="right" className="h-6 w-6" />
