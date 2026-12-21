@@ -12,13 +12,15 @@ type Props = {
   theme: PortfolioTheme;
   index: number;
   monoClass: string;
+  href: string;
+  photosLabel: string;
 };
 
 /**
  * Vignette d'un thème : diaporama en fondu avec zoom lent, lancé seulement
  * quand la vignette est à l'écran. Aucun texte sur l'image.
  */
-export default function ThemeCard({ theme, index, monoClass }: Props) {
+export default function ThemeCard({ theme, index, monoClass, href, photosLabel }: Props) {
   const frameRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [started, setStarted] = useState(false);
@@ -58,11 +60,11 @@ export default function ThemeCard({ theme, index, monoClass }: Props) {
 
   return (
     <Link
-      href={`/portfolio/${theme.slug}`}
+      href={href}
       className="pf-rise group/card block transition-opacity duration-500 group-hover/grid:opacity-70 hover:!opacity-100"
       style={{ animationDelay: `${index * 90}ms` }}
     >
-      <ViewTransition name={`theme-cover-${theme.slug}`}>
+      <ViewTransition name={`theme-cover-${theme.key}`}>
         <div
           ref={frameRef}
           className="relative aspect-[4/5] overflow-hidden rounded-[4px]"
@@ -97,7 +99,7 @@ export default function ThemeCard({ theme, index, monoClass }: Props) {
           {theme.title}
         </span>
         <span className={`${monoClass} text-[11px] uppercase tracking-[0.16em] text-[#5E655D]`}>
-          {theme.photos.length} photos
+          {theme.photos.length} {photosLabel}
         </span>
       </div>
     </Link>

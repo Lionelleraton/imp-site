@@ -11,9 +11,15 @@ import { useLayoutEffect, useRef } from "react";
 export default function ThemeBar({
   themes,
   monoClass,
+  allHref,
+  allLabel,
+  label,
 }: {
-  themes: { slug: string; title: string }[];
+  themes: { slug: string; title: string; href: string }[];
   monoClass: string;
+  allHref: string;
+  allLabel: string;
+  label: string;
 }) {
   const { slug } = useParams<{ slug: string }>();
   const listRef = useRef<HTMLDivElement>(null);
@@ -41,7 +47,7 @@ export default function ThemeBar({
 
   return (
     <nav
-      aria-label="Thèmes du portfolio"
+      aria-label={label}
       className="sticky top-[70px] z-30 border-b border-[rgba(31,39,36,0.1)] bg-[#F4F1E8]/90 backdrop-blur"
     >
       <div
@@ -49,15 +55,15 @@ export default function ThemeBar({
         className={`${monoClass} pf-scroll-x relative mx-auto flex max-w-[1440px] gap-7 overflow-x-auto px-[clamp(20px,5vw,64px)] text-[11.5px] uppercase tracking-[0.14em]`}
       >
         <Link
-          href="/portfolio"
+          href={allHref}
           className="shrink-0 py-4 text-[#5E655D] transition-colors hover:text-[#1F2724]"
         >
-          Tous
+          {allLabel}
         </Link>
         {themes.map((t) => (
           <Link
             key={t.slug}
-            href={`/portfolio/${t.slug}`}
+            href={t.href}
             data-slug={t.slug}
             aria-current={t.slug === slug ? "page" : undefined}
             className={`shrink-0 whitespace-nowrap py-4 transition-colors ${

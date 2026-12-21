@@ -3,11 +3,13 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { PortfolioTheme } from "@/data/portfolio-themes";
-import PortfolioViewer from "../PortfolioViewer";
+import PortfolioViewer, { type ViewerLabels } from "./PortfolioViewer";
 
 type Props = {
   theme: PortfolioTheme;
   monoClass: string;
+  enlargeLabel: string;
+  viewerLabels: ViewerLabels;
 };
 
 /**
@@ -15,7 +17,7 @@ type Props = {
  * au défilement. Les séries (page Marques) ont leur nom au-dessus du groupe,
  * jamais sur les photos.
  */
-export default function ThemeGallery({ theme, monoClass }: Props) {
+export default function ThemeGallery({ theme, monoClass, enlargeLabel, viewerLabels }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -74,7 +76,7 @@ export default function ThemeGallery({ theme, monoClass }: Props) {
                   key={photo.src}
                   type="button"
                   data-photo-index={index}
-                  aria-label={`Agrandir : ${photo.alt}`}
+                  aria-label={`${enlargeLabel}${photo.alt}`}
                   onClick={() => setOpenIndex(index)}
                   className="pf-photo group/tile mb-2 block w-full cursor-zoom-in overflow-hidden rounded-[3px] break-inside-avoid sm:mb-3"
                   style={{ backgroundColor: photo.color }}
@@ -102,6 +104,7 @@ export default function ThemeGallery({ theme, monoClass }: Props) {
           onClose={close}
           getSourceElement={getSourceElement}
           monoClass={monoClass}
+          labels={viewerLabels}
         />
       )}
     </div>

@@ -106,3 +106,54 @@ test("legacy hashes map to existing themes", () => {
   assert.equal(LEGACY_HASH_TO_THEME.marque, "marques");
   assert.equal(LEGACY_HASH_TO_THEME.trail, "trail-running");
 });
+
+// ── Version anglaise ──
+import { getPortfolioThemes } from "../src/data/portfolio-themes.ts";
+
+const EN_SLUGS = [
+  "biathlon-world-cup",
+  "biathlon-training-camp",
+  "trail-running",
+  "brands",
+  "events",
+  "mountain-wildlife",
+];
+
+test("English themes have English slugs, in the same order", () => {
+  assert.deepEqual(getPortfolioThemes("en").map((t) => t.slug), EN_SLUGS);
+  assert.deepEqual(
+    getPortfolioThemes("en").map((t) => t.key),
+    PORTFOLIO_THEMES.map((t) => t.slug),
+  );
+});
+
+test("English themes show exactly the same photos as French ones", () => {
+  const en = getPortfolioThemes("en");
+  PORTFOLIO_THEMES.forEach((fr, i) => {
+    assert.deepEqual(en[i].photos.map((p) => p.src), fr.photos.map((p) => p.src));
+  });
+});
+
+test("English copy is in English", () => {
+  const en = getPortfolioThemes("en");
+  assert.deepEqual(en.map((t) => t.title), [
+    "Biathlon · World Cup",
+    "Biathlon · Training camp",
+    "Trail & Running",
+    "Brands",
+    "Events",
+    "Mountain & Wildlife",
+  ]);
+  for (const t of en) {
+    assert.match(t.seoTitle, /photographer \| InMotion Performance$/);
+    assert.doesNotMatch(`${t.description} ${t.seoDescription}`, /\b(et|les|des|du|photographe)\b/i);
+    for (const p of t.photos) assert.doesNotMatch(p.alt, /^Shooting /);
+  }
+});
+
+test("English lookups use English slugs", () => {
+  assert.equal(getTheme("brands", "en")?.key, "marques");
+  assert.equal(getTheme("marques", "en"), undefined);
+  assert.equal(getNextTheme("brands", "en").slug, "events");
+  assert.equal(getTheme("marques")?.slug, "marques");
+});

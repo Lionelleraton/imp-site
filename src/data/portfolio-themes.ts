@@ -4,6 +4,8 @@
 
 import photosBySlug from "./portfolio-photos.json" with { type: "json" };
 import sources from "../../scripts/portfolio/sources.json" with { type: "json" };
+import type { Lang } from "../i18n/config.ts";
+import { THEME_SLUGS } from "../i18n/routes.ts";
 
 export type PortfolioPhoto = {
   src: string;
@@ -20,6 +22,9 @@ export type PortfolioSeries = {
 };
 
 export type PortfolioTheme = {
+  /** Slug français : identifiant stable du thème (dossier des images). */
+  key: string;
+  /** Slug de la langue de la page. */
   slug: string;
   number: string;
   title: string;
@@ -34,39 +39,77 @@ export type PortfolioTheme = {
 
 type RawPhoto = { file: string; src: string; width: number; height: number; color: string };
 
-const COPY: Record<string, { title: string; description: string; seoSubject: string }> = {
-  "biathlon-coupe-du-monde": {
-    title: "Biathlon · Coupe du monde",
-    description:
-      "La Coupe du monde du Grand-Bornand au plus près des athlètes : vitesse, tir, public et podiums.",
-    seoSubject: "biathlon, Coupe du monde",
+type ThemeCopy = { title: string; description: string; seoSubject: string };
+
+const COPY: Record<Lang, Record<string, ThemeCopy>> = {
+  fr: {
+    "biathlon-coupe-du-monde": {
+      title: "Biathlon · Coupe du monde",
+      description:
+        "La Coupe du monde du Grand-Bornand au plus près des athlètes : vitesse, tir, public et podiums.",
+      seoSubject: "biathlon, Coupe du monde",
+    },
+    "biathlon-training-camp": {
+      title: "Biathlon · Training camp",
+      description: "Stages d'entraînement de l'équipe de France à Bessans, séances de tir.",
+      seoSubject: "biathlon, training camp",
+    },
+    "trail-running": {
+      title: "Trail & Running",
+      description: "Courses en montagne, UTMB et événements running, de jour comme de nuit.",
+      seoSubject: "trail et running",
+    },
+    marques: {
+      title: "Marques",
+      description:
+        "Shootings pour Mynéral, Rossignol, Syncrom et Nordic Monster Test, produits portés sur le terrain.",
+      seoSubject: "de marques outdoor",
+    },
+    evenementiel: {
+      title: "Événementiel",
+      description: "Retour des champions : la scène, le public et les dédicaces.",
+      seoSubject: "événementiel",
+    },
+    "montagne-faune": {
+      title: "Montagne & Faune",
+      description:
+        "Ski de randonnée, glaciers, nuits étoilées et bouquetins du massif du Mont-Blanc.",
+      seoSubject: "montagne et faune",
+    },
   },
-  "biathlon-training-camp": {
-    title: "Biathlon · Training camp",
-    description: "Stages d'entraînement de l'équipe de France à Bessans, séances de tir.",
-    seoSubject: "biathlon, training camp",
-  },
-  "trail-running": {
-    title: "Trail & Running",
-    description: "Courses en montagne, UTMB et événements running, de jour comme de nuit.",
-    seoSubject: "trail et running",
-  },
-  marques: {
-    title: "Marques",
-    description:
-      "Shootings pour Mynéral, Rossignol, Syncrom et Nordic Monster Test, produits portés sur le terrain.",
-    seoSubject: "de marques outdoor",
-  },
-  evenementiel: {
-    title: "Événementiel",
-    description: "Retour des champions : la scène, le public et les dédicaces.",
-    seoSubject: "événementiel",
-  },
-  "montagne-faune": {
-    title: "Montagne & Faune",
-    description:
-      "Ski de randonnée, glaciers, nuits étoilées et bouquetins du massif du Mont-Blanc.",
-    seoSubject: "montagne et faune",
+  en: {
+    "biathlon-coupe-du-monde": {
+      title: "Biathlon · World Cup",
+      description:
+        "The Grand-Bornand World Cup, close to the athletes: speed, shooting, crowds and podiums.",
+      seoSubject: "Biathlon World Cup",
+    },
+    "biathlon-training-camp": {
+      title: "Biathlon · Training camp",
+      description: "French national team training camps in Bessans, shooting sessions.",
+      seoSubject: "Biathlon training camp",
+    },
+    "trail-running": {
+      title: "Trail & Running",
+      description: "Mountain races, UTMB and running events, by day and by night.",
+      seoSubject: "Trail running",
+    },
+    marques: {
+      title: "Brands",
+      description:
+        "Shoots for Mynéral, Rossignol, Syncrom and Nordic Monster Test, with products worn in the field.",
+      seoSubject: "Outdoor brand",
+    },
+    evenementiel: {
+      title: "Events",
+      description: "Return of the champions: the stage, the crowd and the signing sessions.",
+      seoSubject: "Event",
+    },
+    "montagne-faune": {
+      title: "Mountain & Wildlife",
+      description: "Ski touring, glaciers, starry nights and ibex in the Mont-Blanc massif.",
+      seoSubject: "Mountain and wildlife",
+    },
   },
 };
 
@@ -77,13 +120,35 @@ const SERIES_TITLES: Record<string, string> = {
   "nordic-monster-test": "Nordic Monster Test",
 };
 
+const TEXT: Record<
+  Lang,
+  {
+    alt: (subject: string, n: number, isSeries: boolean) => string;
+    seoTitle: (subject: string) => string;
+    seoDescription: (description: string) => string;
+  }
+> = {
+  fr: {
+    alt: (subject, n, isSeries) => (isSeries ? `Shooting ${subject}, photo ${n}` : `${subject}, photo ${n}`),
+    seoTitle: (subject) => `Photographe ${subject} | InMotion Performance`,
+    seoDescription: (d) => `${d} Photographe basé à Chamonix et Annecy.`,
+  },
+  en: {
+    alt: (subject, n, isSeries) => (isSeries ? `${subject} shoot, photo ${n}` : `${subject}, photo ${n}`),
+    seoTitle: (subject) => `${subject} photographer | InMotion Performance`,
+    seoDescription: (d) => `${d} Photographer based in Chamonix and Annecy, French Alps.`,
+  },
+};
+
 const manifest = photosBySlug as Record<string, Record<string, RawPhoto[]>>;
 
 function buildTheme(
+  lang: Lang,
   source: (typeof sources.themes)[number],
   index: number,
 ): PortfolioTheme {
-  const copy = COPY[source.slug];
+  const copy = COPY[lang][source.slug];
+  const text = TEXT[lang];
   const bySeries = manifest[source.slug];
   const byFile = new Map<string, PortfolioPhoto>();
 
@@ -95,7 +160,7 @@ function buildTheme(
         width: raw.width,
         height: raw.height,
         color: raw.color,
-        alt: title ? `Shooting ${title}, photo ${i + 1}` : `${copy.title}, photo ${i + 1}`,
+        alt: text.alt(title ?? copy.title, i + 1, title !== null),
       };
       byFile.set(raw.file, photo);
       return photo;
@@ -110,12 +175,13 @@ function buildTheme(
   };
 
   return {
-    slug: source.slug,
+    key: source.slug,
+    slug: lang === "en" ? (THEME_SLUGS[source.slug] ?? source.slug) : source.slug,
     number: String(index + 1).padStart(2, "0"),
     title: copy.title,
     description: copy.description,
-    seoTitle: `Photographe ${copy.seoSubject} | InMotion Performance`,
-    seoDescription: `${copy.description} Photographe basé à Chamonix et Annecy.`,
+    seoTitle: text.seoTitle(copy.seoSubject),
+    seoDescription: text.seoDescription(copy.description),
     cover: pick(source.cover),
     slides: source.slides.map(pick),
     series,
@@ -123,15 +189,27 @@ function buildTheme(
   };
 }
 
-export const PORTFOLIO_THEMES: PortfolioTheme[] = sources.themes.map(buildTheme);
+const THEMES_BY_LANG: Record<Lang, PortfolioTheme[]> = {
+  fr: sources.themes.map((source, i) => buildTheme("fr", source, i)),
+  en: sources.themes.map((source, i) => buildTheme("en", source, i)),
+};
 
-export function getTheme(slug: string): PortfolioTheme | undefined {
-  return PORTFOLIO_THEMES.find((t) => t.slug === slug);
+/** Thèmes dans une langue ; `slug` est le slug de cette langue, `key` le slug français. */
+export function getPortfolioThemes(lang: Lang): PortfolioTheme[] {
+  return THEMES_BY_LANG[lang];
 }
 
-export function getNextTheme(slug: string): PortfolioTheme {
-  const i = PORTFOLIO_THEMES.findIndex((t) => t.slug === slug);
-  return PORTFOLIO_THEMES[(i + 1) % PORTFOLIO_THEMES.length];
+/** Thèmes en français (compatibilité). */
+export const PORTFOLIO_THEMES: PortfolioTheme[] = THEMES_BY_LANG.fr;
+
+export function getTheme(slug: string, lang: Lang = "fr"): PortfolioTheme | undefined {
+  return THEMES_BY_LANG[lang].find((t) => t.slug === slug);
+}
+
+export function getNextTheme(slug: string, lang: Lang = "fr"): PortfolioTheme {
+  const themes = THEMES_BY_LANG[lang];
+  const i = themes.findIndex((t) => t.slug === slug);
+  return themes[(i + 1) % themes.length];
 }
 
 /** Anciennes ancres de l'ancien portfolio (`/portfolio#trail`, etc.). */

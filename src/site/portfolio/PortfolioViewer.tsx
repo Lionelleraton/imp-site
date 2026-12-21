@@ -13,7 +13,10 @@ type Props = {
   /** Tuile de la grille correspondant à la photo i (point de départ et d'arrivée de l'animation). */
   getSourceElement: (i: number) => HTMLElement | null;
   monoClass: string;
+  labels: ViewerLabels;
 };
+
+export type ViewerLabels = { dialog: string; close: string; prev: string; next: string };
 
 const EASE = "cubic-bezier(0.2, 0.7, 0.2, 1)";
 const SWIPE_RATIO = 0.2;
@@ -50,6 +53,7 @@ export default function PortfolioViewer({
   onClose,
   getSourceElement,
   monoClass,
+  labels,
 }: Props) {
   const backdropRef = useRef<HTMLDivElement>(null);
   const chromeRef = useRef<HTMLDivElement>(null);
@@ -325,7 +329,7 @@ export default function PortfolioViewer({
       className="fixed inset-0 z-[10000] flex h-[100dvh] touch-none select-none flex-col overscroll-none"
       role="dialog"
       aria-modal="true"
-      aria-label="Photo en plein écran"
+      aria-label={labels.dialog}
     >
       <div ref={backdropRef} className="absolute inset-0 bg-[#0B0D0C]" />
 
@@ -339,7 +343,7 @@ export default function PortfolioViewer({
         <button
           type="button"
           onClick={requestClose}
-          aria-label="Fermer"
+          aria-label={labels.close}
           className="flex h-11 w-11 items-center justify-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
@@ -400,7 +404,7 @@ export default function PortfolioViewer({
         <button
           type="button"
           onClick={() => go(-1)}
-          aria-label="Photo précédente"
+          aria-label={labels.prev}
           disabled={index === 0}
           className="absolute left-4 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white disabled:opacity-0 [@media(hover:hover)]:flex"
         >
@@ -411,7 +415,7 @@ export default function PortfolioViewer({
         <button
           type="button"
           onClick={() => go(1)}
-          aria-label="Photo suivante"
+          aria-label={labels.next}
           disabled={index === photos.length - 1}
           className="absolute right-4 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white disabled:opacity-0 [@media(hover:hover)]:flex"
         >
