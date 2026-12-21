@@ -46,12 +46,12 @@ const COPY: Record<Lang, Record<string, ThemeCopy>> = {
     "biathlon-coupe-du-monde": {
       title: "Biathlon · Coupe du monde",
       description:
-        "La Coupe du monde du Grand-Bornand au plus près des athlètes : vitesse, tir, public et podiums.",
+        "Coupe du monde du Grand-Bornand 2026, photographe accrédité de l'équipe de Grande-Bretagne : les athlètes en course, au tir et sur le podium.",
       seoSubject: "biathlon, Coupe du monde",
     },
     "biathlon-training-camp": {
       title: "Biathlon · Training camp",
-      description: "Stages d'entraînement de l'équipe de France à Bessans, séances de tir.",
+      description: "Reportages pendant les stages du Comité Mont-Blanc, dont un à Bessans aux côtés de l'équipe de France en stage : entraînements et séances de tir.",
       seoSubject: "biathlon, training camp",
     },
     "trail-running": {
@@ -81,12 +81,12 @@ const COPY: Record<Lang, Record<string, ThemeCopy>> = {
     "biathlon-coupe-du-monde": {
       title: "Biathlon · World Cup",
       description:
-        "The Grand-Bornand World Cup, close to the athletes: speed, shooting, crowds and podiums.",
+        "2026 Grand-Bornand World Cup, accredited photographer for the Great Britain team: athletes racing, on the shooting range and on the podium.",
       seoSubject: "Biathlon World Cup",
     },
     "biathlon-training-camp": {
       title: "Biathlon · Training camp",
-      description: "French national team training camps in Bessans, shooting sessions.",
+      description: "Photo stories from Comité Mont-Blanc training camps, including one in Bessans alongside the French national team: training and shooting sessions.",
       seoSubject: "Biathlon training camp",
     },
     "trail-running": {
