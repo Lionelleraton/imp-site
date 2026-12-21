@@ -243,7 +243,7 @@ function values(lang: Lang): Record<string, string> {
     footerNav,
     footerContactTitle: esc(t.footer.contactTitle),
     footerCall: esc(t.footer.call),
-    copyright: "© 2025-2026 InMotion Performance",
+    copyright: "© 2026 InMotion Performance",
     footerPhotos: esc(t.footer.photos),
     footerLegalLabel: esc(t.footer.legalLabel),
     legalNotice: esc(c.footer.legalNotice),

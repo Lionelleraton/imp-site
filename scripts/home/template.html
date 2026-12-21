@@ -74,7 +74,7 @@ h1,h2,h3{margin:0; text-wrap:balance}
   background:linear-gradient(180deg, rgba(11,16,21,.82) 0%, rgba(11,16,21,.42) 45%, rgba(11,16,21,0) 100%); transition:opacity .45s}
 .nav.scrolled{background:rgba(244,241,232,.88); backdrop-filter:blur(16px) saturate(1.1); border-bottom:1px solid var(--line)}
 .nav.scrolled::before{opacity:0}
-.logo{display:flex; align-items:center; gap:10px; color:var(--onhero)}
+.logo{display:flex; align-items:center; gap:10px; min-height:44px; color:var(--onhero)}
 .logo svg{height:24px; width:141.4px; display:block; transition:color .3s}
 .logo:hover{color:var(--sky-hi)}
 .nav.scrolled .logo{color:var(--text)}
@@ -99,7 +99,7 @@ h1,h2,h3{margin:0; text-wrap:balance}
 .nav-cta{font-family:var(--mono); font-size:11.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--cream);
   background:var(--steel); padding:10px 18px; border-radius:100px; transition:transform .2s, background .2s; white-space:nowrap; box-shadow:0 6px 18px rgba(31,39,36,.20)}
 .nav-cta:hover{transform:translateY(-1px); background:var(--accent-deep)}
-.menu-btn{display:none; background:none; border:1px solid rgba(251,249,243,.42); color:var(--onhero); width:40px;height:36px;border-radius:8px;cursor:pointer; align-items:center; justify-content:center}
+.menu-btn{display:none; background:none; border:1px solid rgba(251,249,243,.42); color:var(--onhero); width:44px;height:44px;border-radius:8px;cursor:pointer; align-items:center; justify-content:center}
 .nav.scrolled .menu-btn{border-color:var(--line-2); color:var(--text)}
 .menu-btn svg{width:18px;height:18px}
 .mobile-menu{position:fixed; inset:0; z-index:55; background:rgba(244,241,232,.98); backdrop-filter:blur(8px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; opacity:0; pointer-events:none; transition:opacity .3s}
@@ -172,7 +172,7 @@ h1,h2,h3{margin:0; text-wrap:balance}
 .svc-body{padding:24px 24px 26px; display:flex; flex-direction:column; flex:1}
 .svc-body h3{font-weight:800; font-size:23px; text-transform:uppercase; letter-spacing:-.01em}
 .svc-body p{color:var(--muted); font-size:15px; line-height:1.65; margin:12px 0 20px; flex:1}
-.svc-link{font-family:var(--mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--text); display:inline-flex; align-items:center; gap:8px; transition:gap .25s, color .25s; cursor:pointer}
+.svc-link{font-family:var(--mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--text); display:inline-flex; align-items:center; min-height:44px; gap:8px; transition:gap .25s, color .25s; cursor:pointer}
 .svc:hover .svc-link{color:var(--sky); gap:14px}
 .svc-link svg{width:14px;height:14px}
 /* data mock (web/ios) */
@@ -252,6 +252,7 @@ h1,h2,h3{margin:0; text-wrap:balance}
 .channel{text-align:center; min-width:130px}
 .channel .k{font-family:var(--mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--faint); margin-bottom:8px}
 .channel a,.channel .v{font-size:15.5px; color:var(--text); transition:color .25s}
+.channel a{display:inline-flex; align-items:center; min-height:44px}
 .channel a:hover{color:var(--sky)}
 .channel .v.muted{color:var(--muted)}
 
@@ -264,7 +265,7 @@ footer .brandcol svg{height:22px; width:auto; color:var(--text); margin-bottom:1
 footer .brandcol .tl{font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--sky)}
 footer .brandcol p{color:var(--muted); font-size:13.5px; margin:12px 0 0; max-width:34ch}
 footer .col h4{font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint); margin:0 0 14px; font-weight:400}
-footer .col a{display:block; color:var(--muted); font-size:14px; padding:5px 0; cursor:pointer; transition:color .2s}
+footer .col a{display:flex; align-items:center; min-height:44px; color:var(--muted); font-size:14px; padding:0; cursor:pointer; transition:color .2s}
 footer .col a:hover{color:var(--sky)}
 footer .bar{max-width:var(--maxw); margin:0 auto; padding:20px clamp(20px,5vw,64px); border-top:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px}
 footer .bar span{font-family:var(--mono); font-size:11px; letter-spacing:.08em; color:var(--faint)}
@@ -374,7 +375,7 @@ footer .brandcol .langs{margin-top:10px}
 {{formules}}
         </ul>
         <p style="font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--faint);margin:14px 0 0">{{pricingVat}}</p>
-        <a href="{{pricingPath}}" style="display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text);text-decoration:none">{{pricingAll}} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="{{pricingPath}}" style="display:inline-flex;align-items:center;min-height:44px;gap:8px;margin-top:10px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text);text-decoration:none">{{pricingAll}} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </div></div></section>
@@ -493,14 +494,14 @@ if(scBtn)scBtn.addEventListener('click',async()=>{
 });
 
 /* années du copyright */
-(function(){var y=new Date().getFullYear(),el=document.getElementById('copyYears');if(el)el.textContent='\u00A9 '+(y>2025?'2025-'+y:'2025')+' InMotion Performance';})();
+(function(){var y=new Date().getFullYear(),el=document.getElementById('copyYears');if(el)el.textContent='\u00A9 '+y+' InMotion Performance';})();
 checkReveals();
 </script>
 
 <!-- ================= LÉGAL + COOKIES ================= -->
 <style>
   .legalbar{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,64px) 26px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;border-top:1px solid var(--line);padding-top:18px}
-  .legalbar a,.legalbar button{font-family:inherit;font-size:12px;letter-spacing:.02em;color:var(--faint);text-decoration:none;background:none;border:0;padding:0;cursor:pointer;transition:color .2s}
+  .legalbar a,.legalbar button{display:inline-flex;align-items:center;min-height:44px;font-family:inherit;font-size:12px;letter-spacing:.02em;color:var(--faint);text-decoration:none;background:none;border:0;padding:0;cursor:pointer;transition:color .2s}
   .legalbar a:hover,.legalbar button:hover{color:var(--text)}
   #cookieBanner{position:fixed;inset:auto 0 0 0;z-index:9999;padding:0 16px 16px;display:none}
   #cookieBanner.show{display:block}

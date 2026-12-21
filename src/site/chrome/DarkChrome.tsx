@@ -29,8 +29,8 @@ export function navLinks(lang: Lang) {
   ];
 }
 
-const year = new Date().getFullYear();
-const COPYRIGHT_YEARS = year > CONTACT.foundingYear ? `${CONTACT.foundingYear}-${year}` : `${CONTACT.foundingYear}`;
+// Année en cours seulement (choix de Lionel).
+const COPYRIGHT_YEAR = new Date().getFullYear();
 
 /**
  * Habillage commun (en-tête + pied de page) de toutes les pages App Router,
@@ -54,7 +54,7 @@ export default function DarkChrome({ children, lang }: { children: ReactNode; la
     <div className={`${archivo.className} min-h-screen bg-[#F4F1E8] text-[#1F2724]`}>
       <header className="sticky top-0 z-40 border-b border-[rgba(31,39,36,0.12)] bg-[#F4F1E8]/85 backdrop-blur">
         <div className="mx-auto flex h-[70px] max-w-[1300px] items-center justify-between gap-4 px-[clamp(20px,5vw,64px)]">
-          <Link href={pathFor("home", lang)} aria-label={t.homeLabel} className="flex shrink-0 items-center">
+          <Link href={pathFor("home", lang)} aria-label={t.homeLabel} className="flex min-h-11 shrink-0 items-center">
             <Image
               src="/brand/logo-black.svg"
               alt="InMotion Performance"
@@ -106,36 +106,36 @@ export default function DarkChrome({ children, lang }: { children: ReactNode; la
               className="h-5 w-auto"
             />
             <p className={`${mono} mt-3 text-[11px] uppercase tracking-[0.13em] text-[#8A8475]`}>
-              © {COPYRIGHT_YEARS} InMotion Performance · {t.footer.tagline}
+              © {COPYRIGHT_YEAR} InMotion Performance · {t.footer.tagline}
             </p>
-            <address className="mt-5 flex flex-col gap-1 text-[15px] not-italic text-[#5E655D]">
-              <a href={`mailto:${CONTACT.email}`} className="w-fit py-1 transition hover:text-[#B15F38]">
+            <address className="mt-4 flex flex-col text-[15px] not-italic text-[#5E655D]">
+              <a href={`mailto:${CONTACT.email}`} className="inline-flex min-h-11 w-fit items-center transition hover:text-[#B15F38]">
                 {CONTACT.email}
               </a>
-              <a href={`tel:${CONTACT.phoneE164}`} className="w-fit py-1 transition hover:text-[#B15F38]">
+              <a href={`tel:${CONTACT.phoneE164}`} className="inline-flex min-h-11 w-fit items-center transition hover:text-[#B15F38]">
                 {CONTACT.phone}
               </a>
-              <a href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer" className="w-fit py-1 transition hover:text-[#B15F38]">
+              <a href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 w-fit items-center transition hover:text-[#B15F38]">
                 @{CONTACT.instagramHandle}
               </a>
             </address>
             <p className="mt-3 text-[14px] text-[#5E655D]">{t.footer.languages}</p>
           </div>
           <nav
-            className={`${mono} flex flex-wrap items-center gap-x-5 gap-y-1 text-[11px] uppercase tracking-[0.13em] sm:justify-end`}
+            className={`${mono} flex flex-wrap items-center gap-x-5 gap-y-0 text-[11px] uppercase tracking-[0.13em] sm:justify-end`}
           >
-            <Link href={pathFor("legalNotice", lang)} className="py-2 text-[#5E655D] transition hover:text-[#1F2724]">
+            <Link href={pathFor("legalNotice", lang)} className="inline-flex min-h-11 items-center text-[#5E655D] transition hover:text-[#1F2724]">
               {t.footer.legalNotice}
             </Link>
-            <Link href={pathFor("terms", lang)} className="py-2 text-[#5E655D] transition hover:text-[#1F2724]">
+            <Link href={pathFor("terms", lang)} className="inline-flex min-h-11 items-center text-[#5E655D] transition hover:text-[#1F2724]">
               {t.footer.terms}
             </Link>
-            <Link href={pathFor("privacy", lang)} className="py-2 text-[#5E655D] transition hover:text-[#1F2724]">
+            <Link href={pathFor("privacy", lang)} className="inline-flex min-h-11 items-center text-[#5E655D] transition hover:text-[#1F2724]">
               {t.footer.privacy}
             </Link>
             <CookiePreferencesButton
               label={t.footer.cookies}
-              className="py-2 uppercase tracking-[0.13em] text-[#5E655D] transition hover:text-[#1F2724]"
+              className="inline-flex min-h-11 items-center uppercase tracking-[0.13em] text-[#5E655D] transition hover:text-[#1F2724]"
             />
           </nav>
         </div>

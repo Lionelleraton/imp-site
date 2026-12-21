@@ -56,7 +56,7 @@ export default function ThemeBar({
       >
         <Link
           href={allHref}
-          className="shrink-0 py-4 text-[#5E655D] transition-colors hover:text-[#1F2724]"
+          className="inline-flex min-w-11 shrink-0 justify-center py-4 text-[#5E655D] transition-colors hover:text-[#1F2724]"
         >
           {allLabel}
         </Link>

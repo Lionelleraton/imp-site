@@ -54,6 +54,11 @@ for (const lang of LANGS) {
     assert.doesNotMatch(html, /—/);
   });
 
+  test(`${lang}: copyright shows a single year`, () => {
+    assert.ok(html.includes("© 2026 InMotion Performance"));
+    assert.doesNotMatch(html, /2025-/);
+  });
+
   test(`${lang}: hero photo has a srcset and is preloaded with high priority`, () => {
     assert.match(html, /<link rel="preload" as="image"[^>]*imagesrcset="[^"]*hero-champions-640\.jpg 640w/);
     assert.match(html, /<img[^>]*class="kenburns"[^>]*srcset="[^"]*1600w/);

@@ -49,7 +49,7 @@ const INITIAL_SELECTION: DevisSelection = {
 };
 
 const fieldClass =
-  "mt-1 w-full rounded-xl border border-[rgba(31,39,36,0.14)] bg-[#E3DBC8] px-3.5 py-3 text-[15px] text-[#1F2724] outline-none transition placeholder:text-[#8A8475] focus:border-[#B15F38] focus:ring-2 focus:ring-[#B15F38]/25";
+  "mt-1 w-full rounded-xl border border-[rgba(31,39,36,0.14)] bg-[#E3DBC8] px-3.5 py-3 text-[16px] text-[#1F2724] outline-none transition placeholder:text-[#8A8475] focus:border-[#B15F38] focus:ring-2 focus:ring-[#B15F38]/25";
 const labelClass = "text-[13px] font-medium text-[#44504A]";
 
 // Distances aller-retour indicatives depuis Chamonix (30 km inclus),
@@ -262,7 +262,7 @@ export default function DevisForm({ lang, t }: { lang: Lang; t: QuoteFormText })
                   max={2000}
                   value={selection.kmAllerRetour || ""}
                   onChange={(e) => setSel("kmAllerRetour", Number(e.target.value))}
-                  className="w-32 rounded-lg border border-[rgba(31,39,36,0.14)] bg-[#E3DBC8] px-3 py-2 text-[14px] text-[#1F2724] outline-none transition placeholder:text-[#8A8475] focus:border-[#B15F38]"
+                  className="min-h-11 w-32 rounded-lg border border-[rgba(31,39,36,0.14)] bg-[#E3DBC8] px-3 py-2 text-[16px] text-[#1F2724] outline-none transition placeholder:text-[#8A8475] focus:border-[#B15F38]"
                   placeholder={t.kmOther}
                 />
                 <span className={`${mono} text-[11px] uppercase tracking-[0.1em] text-[#8A8475]`}>
