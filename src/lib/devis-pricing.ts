@@ -61,6 +61,47 @@ export const FORMULES: Formule[] = [
   },
 ];
 
+type FormuleText = Pick<Formule, "name" | "tag" | "target" | "deliver">;
+
+const FORMULE_TEXT_EN: Record<FormuleId, FormuleText> = {
+  "seance-courte": {
+    name: "Short session · 2 h on location",
+    tag: "2 h on location",
+    target: "Athletes, clubs, small brands",
+    deliver: "30 to 40 edited photos",
+  },
+  "demi-journee": {
+    name: "Half day · up to 4 h",
+    tag: "Up to 4 h",
+    target: "Races, events, brands",
+    deliver: "100 to 150 edited photos",
+  },
+  journee: {
+    name: "Full day · up to 8 h",
+    tag: "Up to 8 h",
+    target: "Races, campaigns, major events",
+    deliver: "250 to 400 edited photos · 15 photos delivered the same evening",
+  },
+  "shooting-produits": {
+    name: "Product shoot · half day",
+    tag: "Half day on location",
+    target: "Outdoor brands and gear makers",
+    deliver: "Products worn or used in action · 30 edited visuals",
+  },
+  "soiree-marque": {
+    name: "Brand evening · 4 h",
+    tag: "4 h",
+    target: "Launches, partner evenings, trade shows",
+    deliver: "About 100 edited photos",
+  },
+};
+
+/** Formules avec leurs textes dans la langue demandée (prix identiques). */
+export function localizedFormules(lang: "fr" | "en"): Formule[] {
+  if (lang === "fr") return FORMULES;
+  return FORMULES.map((f) => ({ ...f, ...FORMULE_TEXT_EN[f.id] }));
+}
+
 export const EXPRESS_PRICE = 100;
 export const HOUR_PRICE = 100;
 export const LICENCE_RATE = 0.3; // +30 % du prix de la formule
