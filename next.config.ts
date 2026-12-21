@@ -21,6 +21,9 @@ const nextConfig: NextConfig = {
   // (composant <ViewTransition> de React).
   experimental: {
     viewTransition: true,
+    // Deux mises en page racines (une par langue) : les adresses inconnues
+    // utilisent src/app/global-not-found.tsx.
+    globalNotFound: true,
   },
   images: {
     formats: ["image/avif", "image/webp"],
@@ -35,9 +38,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
-  // Site recentré 100 % photo : les anciennes pages non-photo renvoient vers
-  // l'accueil. Redirections temporaires (307) pour rester réversibles ;
-  // basculer en `permanent: true` une fois la décision figée (meilleur SEO).
+  // Site recentré 100 % photo : les anciennes pages renvoient vers l'accueil.
+  // Redirections permanentes (308) : Google transfère leur ancienneté.
   async redirects() {
     const toHome = [
       "/services",
@@ -52,10 +54,12 @@ const nextConfig: NextConfig = {
       ...toHome.map((source) => ({
         source,
         destination: "/",
-        permanent: false,
+        permanent: true,
       })),
       // L'ancienne page /contact est remplacée par la section contact de la home.
-      { source: "/contact", destination: "/#contact", permanent: false },
+      { source: "/contact", destination: "/#contact", permanent: true },
+      // L'ancienne page service photo est remplacée par la page Marques & agences.
+      { source: "/services/photo", destination: "/marques-et-agences", permanent: true },
     ];
   },
   // Serve the new static homepage (public/home.html) at "/".

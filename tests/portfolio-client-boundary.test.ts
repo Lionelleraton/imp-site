@@ -14,7 +14,8 @@ function files(dir: string): string[] {
 test("les composants client du portfolio n'embarquent pas le fichier de données", () => {
   // portfolio-themes.ts importe les 157 photos et sources.json (chemin local du Mac) :
   // un import de valeur dans un fichier "use client" les envoie dans le JavaScript public.
-  const offenders = files("src/app/portfolio")
+  // Tous les composants clients du site, où qu'ils soient rangés.
+  const offenders = [...files("src/app"), ...files("src/site")]
     .filter((f) => readFileSync(f, "utf8").startsWith('"use client"'))
     .filter((f) => /^import (?!type )[^;]*from "@\/data\/portfolio-themes"/m.test(readFileSync(f, "utf8")));
   assert.deepEqual(offenders, []);
