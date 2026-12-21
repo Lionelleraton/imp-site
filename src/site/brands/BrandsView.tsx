@@ -163,9 +163,8 @@ export default function BrandsView({ lang }: { lang: Lang }) {
                 ) : (
                   <span />
                 )}
-                <span className="flex flex-col py-1">
+                <span className="flex flex-col justify-between py-1">
                   <span className="text-[19px] font-extrabold uppercase tracking-[-0.01em]">{c.brand}</span>
-                  <span className="mt-2 flex-1 text-[14px] leading-[1.55] text-[#5E655D]">{c.body}</span>
                   <span className={`${mono} mt-3 text-[11px] uppercase tracking-[0.16em] text-[#B15F38]`}>
                     {t.references.seeSeries} →
                   </span>

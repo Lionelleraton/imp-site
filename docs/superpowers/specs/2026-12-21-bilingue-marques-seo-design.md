@@ -220,6 +220,14 @@ que les fichiers générés sont à jour. `/en` est servi par une réécriture v
 Le découpage exact des dictionnaires, le nom des composants, le format du gabarit de
 l'accueil, la formulation finale des textes dans le respect des règles ci-dessus.
 
+## Réalisations sans description (décision de Lionel, 21/12/2026)
+
+Les quatre réalisations de la page Marques n'ont plus de texte descriptif : les
+descriptions déduites des photos étaient inexactes (Mynéral : uniquement des
+casquettes ; Rossignol : shooting d'une athlète sponsorisée par Rossignol). Chaque
+carte montre le nom de la marque, une photo et le lien vers sa série. Le texte du
+thème Marques du portfolio cite seulement les marques.
+
 ## Adresse mail (décision de Lionel)
 
 Une seule adresse partout : `lioneljouannaud@gmail.com` (accueil, pied de page, pages

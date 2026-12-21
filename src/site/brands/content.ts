@@ -36,7 +36,7 @@ export function brandsFaq(lang: Lang): { q: string; a: string }[] {
 }
 
 /** Les quatre réalisations, chacune liée à sa série du portfolio Marques. */
-export function brandCases(lang: Lang): { series: string; brand: string; body: string; href: string }[] {
+export function brandCases(lang: Lang): { series: string; brand: string; href: string }[] {
   const theme = pathFor("theme", lang, { slug: "marques" });
   return brands[lang].cases.map((c) => ({ ...c, href: `${theme}#${c.series}` }));
 }

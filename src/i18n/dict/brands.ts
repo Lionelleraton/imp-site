@@ -5,7 +5,7 @@ import type { Lang } from "../config.ts";
 
 type Item = { title: string; body: string };
 type Faq = { q: string; a: string };
-type Case = { series: string; brand: string; body: string };
+type Case = { series: string; brand: string };
 
 export type BrandsDict = {
   metaTitle: string;
@@ -95,22 +95,18 @@ export const brands: Record<Lang, BrandsDict> = {
       {
         series: "myneral",
         brand: "Mynéral",
-        body: "Casquettes et tenues de running portées en montagne face au massif du Mont-Blanc, en été : scènes de pique-nique et de course sur les alpages.",
       },
       {
         series: "rossignol",
         brand: "Rossignol",
-        body: "Vestes et gilets d'hydratation de trail photographiés en automne autour de chalets d'alpage, avec des visuels produits mis en scène.",
       },
       {
         series: "syncrom",
         brand: "Syncrom",
-        body: "Collection textile photographiée en pleine nature, au milieu d'un troupeau de vaches, avec un rendu argentique.",
       },
       {
         series: "nordic-monster-test",
         brand: "Nordic Monster Test",
-        body: "Reportage sur un test de matériel de ski de fond en station, entre les stands des marques et la neige fraîche.",
       },
     ],
     faq: {
@@ -215,22 +211,18 @@ export const brands: Record<Lang, BrandsDict> = {
       {
         series: "myneral",
         brand: "Mynéral",
-        body: "Caps and running outfits worn in the mountains facing the Mont-Blanc massif, in summer: picnic and running scenes on alpine pastures.",
       },
       {
         series: "rossignol",
         brand: "Rossignol",
-        body: "Trail jackets and hydration vests photographed in autumn around alpine chalets, with styled product shots.",
       },
       {
         series: "syncrom",
         brand: "Syncrom",
-        body: "A clothing collection photographed in open nature, among a herd of cows, with a film look.",
       },
       {
         series: "nordic-monster-test",
         brand: "Nordic Monster Test",
-        body: "Coverage of a cross-country ski gear test at a resort, between brand stands and fresh snow.",
       },
     ],
     faq: {

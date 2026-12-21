@@ -62,7 +62,7 @@ const COPY: Record<Lang, Record<string, ThemeCopy>> = {
     marques: {
       title: "Marques",
       description:
-        "Shootings pour Mynéral, Rossignol, Syncrom et Nordic Monster Test, produits portés sur le terrain.",
+        "Shootings pour Mynéral, Rossignol, Syncrom et Nordic Monster Test.",
       seoSubject: "de marques outdoor",
     },
     evenementiel: {
@@ -97,7 +97,7 @@ const COPY: Record<Lang, Record<string, ThemeCopy>> = {
     marques: {
       title: "Brands",
       description:
-        "Shoots for Mynéral, Rossignol, Syncrom and Nordic Monster Test, with products worn in the field.",
+        "Shoots for Mynéral, Rossignol, Syncrom and Nordic Monster Test.",
       seoSubject: "Outdoor brand",
     },
     evenementiel: {
