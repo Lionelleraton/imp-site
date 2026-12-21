@@ -4,8 +4,10 @@ import { OPEN_PREFERENCES_EVENT } from "./CookieConsent";
 
 export default function CookiePreferencesButton({
   className,
+  label,
 }: {
   className?: string;
+  label: string;
 }) {
   return (
     <button
@@ -13,7 +15,7 @@ export default function CookiePreferencesButton({
       onClick={() => window.dispatchEvent(new Event(OPEN_PREFERENCES_EVENT))}
       className={className}
     >
-      Gérer les cookies
+      {label}
     </button>
   );
 }

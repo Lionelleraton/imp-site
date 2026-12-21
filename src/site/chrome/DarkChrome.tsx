@@ -3,40 +3,58 @@ import Image from "next/image";
 import { Archivo, Space_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import type { Lang } from "@/i18n/config";
+import { pathFor } from "@/i18n/routes";
+import { chrome } from "@/i18n/dict/chrome";
+import { CONTACT } from "@/site/contact";
 import CookiePreferencesButton from "./CookiePreferencesButton";
+import LangSwitch from "./LangSwitch";
 import PhotoMobileMenu from "./PhotoMobileMenu";
 
-// Typographie de la DA sombre (cf. public/home.html) : Archivo + Space Mono.
+// Typographie de la DA (cf. public/home.html) : Archivo + Space Mono.
 export const archivo = Archivo({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800", "900"],
 });
 export const spaceMono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"] });
 
-const navLinks = [
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "/tarifs", label: "Tarifs" },
-  { href: "/services/photo/galerie", label: "Espace client" },
-  { href: "/#contact", label: "Contact" },
-];
+/** Liens du menu, identiques sur toutes les pages (accueil compris). */
+export function navLinks(lang: Lang) {
+  const t = chrome[lang].nav;
+  return [
+    { href: pathFor("portfolio", lang), label: t.portfolio },
+    { href: pathFor("brands", lang), label: t.brands },
+    { href: pathFor("about", lang), label: t.about },
+    { href: pathFor("pricing", lang), label: t.pricing },
+    { href: pathFor("clientArea", lang), label: t.clientArea },
+  ];
+}
 
-const legalLinks = [
-  { href: "/mentions-legales", label: "Mentions légales" },
-  { href: "/cgu", label: "CGU" },
-  { href: "/confidentialite", label: "Confidentialité" },
-];
+const year = new Date().getFullYear();
+const COPYRIGHT_YEARS = year > CONTACT.foundingYear ? `${CONTACT.foundingYear}-${year}` : `${CONTACT.foundingYear}`;
 
 /**
- * Habillage sombre (header + footer) commun aux pages App Router alignées sur
- * la nouvelle DA photo (Tarifs, pages légales). Le header/footer clairs globaux
- * sont masqués sur ces routes via HideOnDarkRoutes.
+ * Habillage commun (en-tête + pied de page) de toutes les pages App Router,
+ * dans les deux langues.
  */
-export default function DarkChrome({ children }: { children: ReactNode; lang?: Lang }) {
+export default function DarkChrome({ children, lang }: { children: ReactNode; lang: Lang }) {
+  const t = chrome[lang];
+  const links = navLinks(lang);
+  const quoteHref = pathFor("quote", lang);
+  const mono = spaceMono.className;
+  const langSwitch = (
+    <LangSwitch
+      lang={lang}
+      label={t.lang.label}
+      names={{ fr: t.lang.fr, en: t.lang.en }}
+      className={`${mono} text-[12px] uppercase tracking-[0.13em]`}
+    />
+  );
+
   return (
     <div className={`${archivo.className} min-h-screen bg-[#F4F1E8] text-[#1F2724]`}>
       <header className="sticky top-0 z-40 border-b border-[rgba(31,39,36,0.12)] bg-[#F4F1E8]/85 backdrop-blur">
-        <div className="mx-auto flex h-[70px] max-w-[1300px] items-center justify-between px-[clamp(20px,5vw,64px)]">
-          <Link href="/" aria-label="InMotion Performance, accueil" className="flex items-center">
+        <div className="mx-auto flex h-[70px] max-w-[1300px] items-center justify-between gap-4 px-[clamp(20px,5vw,64px)]">
+          <Link href={pathFor("home", lang)} aria-label={t.homeLabel} className="flex shrink-0 items-center">
             <Image
               src="/brand/logo-black.svg"
               alt="InMotion Performance"
@@ -46,11 +64,11 @@ export default function DarkChrome({ children }: { children: ReactNode; lang?: L
               priority
             />
           </Link>
-          <div className="flex items-center gap-5 sm:gap-6">
+          <div className="flex items-center gap-3 min-[1100px]:gap-6">
             <nav
-              className={`${spaceMono.className} hidden items-center gap-6 text-[12px] uppercase tracking-[0.13em] min-[901px]:flex`}
+              className={`${mono} hidden items-center gap-6 text-[12px] uppercase tracking-[0.13em] min-[1100px]:flex`}
             >
-              {navLinks.map((link) => (
+              {links.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -61,12 +79,16 @@ export default function DarkChrome({ children }: { children: ReactNode; lang?: L
               ))}
             </nav>
             <Link
-              href="/devis"
-              className={`${spaceMono.className} hidden whitespace-nowrap rounded-full bg-[#9E5230] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#FBF9F3] shadow-[0_6px_18px_rgba(31,39,36,0.2)] transition hover:-translate-y-px hover:bg-[#8A4A2B] min-[901px]:inline-flex`}
+              href={quoteHref}
+              className={`${mono} hidden whitespace-nowrap rounded-full bg-[#9E5230] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#FBF9F3] shadow-[0_6px_18px_rgba(31,39,36,0.2)] transition hover:-translate-y-px hover:bg-[#8A4A2B] min-[1100px]:inline-flex`}
             >
-              Faire un devis
+              {t.quote}
             </Link>
-            <PhotoMobileMenu />
+            {langSwitch}
+            <PhotoMobileMenu
+              links={[...links, { href: quoteHref, label: t.quote }, { href: `${pathFor("home", lang)}#contact`, label: t.contact }]}
+              labels={t.menu}
+            />
           </div>
         </div>
       </header>
@@ -74,7 +96,7 @@ export default function DarkChrome({ children }: { children: ReactNode; lang?: L
       {children}
 
       <footer className="border-t border-[rgba(31,39,36,0.12)] bg-[#F4F1E8]">
-        <div className="mx-auto flex max-w-[1300px] flex-col gap-6 px-[clamp(20px,5vw,64px)] py-10 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto grid max-w-[1300px] gap-8 px-[clamp(20px,5vw,64px)] py-10 sm:grid-cols-[1.2fr_1fr] sm:items-end">
           <div>
             <Image
               src="/brand/logo-black.svg"
@@ -83,25 +105,38 @@ export default function DarkChrome({ children }: { children: ReactNode; lang?: L
               height={34}
               className="h-5 w-auto"
             />
-            <p
-              className={`${spaceMono.className} mt-3 text-[11px] uppercase tracking-[0.13em] text-[#8A8475]`}
-            >
-              © {new Date().getFullYear() > 2025 ? `2025-${new Date().getFullYear()}` : "2025"} InMotion Performance · Chamonix Mont-Blanc
+            <p className={`${mono} mt-3 text-[11px] uppercase tracking-[0.13em] text-[#8A8475]`}>
+              © {COPYRIGHT_YEARS} InMotion Performance · {t.footer.tagline}
             </p>
+            <address className="mt-5 flex flex-col gap-1 text-[15px] not-italic text-[#5E655D]">
+              <a href={`mailto:${CONTACT.email}`} className="w-fit py-1 transition hover:text-[#B15F38]">
+                {CONTACT.email}
+              </a>
+              <a href={`tel:${CONTACT.phoneE164}`} className="w-fit py-1 transition hover:text-[#B15F38]">
+                {CONTACT.phone}
+              </a>
+              <a href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer" className="w-fit py-1 transition hover:text-[#B15F38]">
+                @{CONTACT.instagramHandle}
+              </a>
+            </address>
+            <p className="mt-3 text-[14px] text-[#5E655D]">{t.footer.languages}</p>
           </div>
           <nav
-            className={`${spaceMono.className} flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.13em]`}
+            className={`${mono} flex flex-wrap items-center gap-x-5 gap-y-1 text-[11px] uppercase tracking-[0.13em] sm:justify-end`}
           >
-            {legalLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-[#5E655D] transition hover:text-[#1F2724]"
-              >
-                {link.label}
-              </Link>
-            ))}
-            <CookiePreferencesButton className="uppercase tracking-[0.13em] text-[#5E655D] transition hover:text-[#1F2724]" />
+            <Link href={pathFor("legalNotice", lang)} className="py-2 text-[#5E655D] transition hover:text-[#1F2724]">
+              {t.footer.legalNotice}
+            </Link>
+            <Link href={pathFor("terms", lang)} className="py-2 text-[#5E655D] transition hover:text-[#1F2724]">
+              {t.footer.terms}
+            </Link>
+            <Link href={pathFor("privacy", lang)} className="py-2 text-[#5E655D] transition hover:text-[#1F2724]">
+              {t.footer.privacy}
+            </Link>
+            <CookiePreferencesButton
+              label={t.footer.cookies}
+              className="py-2 uppercase tracking-[0.13em] text-[#5E655D] transition hover:text-[#1F2724]"
+            />
           </nav>
         </div>
       </footer>

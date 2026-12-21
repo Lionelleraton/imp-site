@@ -47,7 +47,7 @@ const jsonLd = {
 
 export default function PortfolioPage() {
   return (
-    <DarkChrome>
+    <DarkChrome lang="fr">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

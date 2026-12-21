@@ -22,8 +22,11 @@ export default function LegalShell({
   children,
 }: LegalShellProps) {
   return (
-    <DarkChrome>
+    <DarkChrome lang="fr">
       <section className="mx-auto w-full max-w-[820px] px-5 pb-24 pt-14 sm:px-6 sm:pt-20">
+        <p lang="en" className="mb-8 text-[14px] text-[#5E655D]">
+          This page is available in French only.
+        </p>
         <p className={`${mono} text-[12px] uppercase tracking-[0.26em] text-[#B15F38]`}>
           Informations légales
         </p>
@@ -45,7 +48,7 @@ export default function LegalShell({
           <p className={`${mono} text-[13px] text-[#5E655D]`}>
             Une question sur ce document&nbsp;?{" "}
             <Link
-              href="/contact"
+              href="/#contact"
               className="text-[#B15F38] underline underline-offset-4 transition hover:text-[#B15F38]"
             >
               Contactez-nous
