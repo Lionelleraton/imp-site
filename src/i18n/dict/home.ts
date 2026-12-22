@@ -99,13 +99,13 @@ export const home: Record<Lang, HomeDict> = {
       athletesV: "Images reprises par des biathlètes de l'équipe de France et de jeunes athlètes français.",
     },
     portfolio: {
-      label: "01 · Portfolio",
+      label: "02 · Portfolio",
       titleHtml: "Le travail, <em>par thème</em>",
       sub: "{count} photos, rangées en six thèmes.",
       more: "Tout le portfolio",
     },
     feature: {
-      label: "02 · À la une",
+      label: "01 · À la une",
       titleHtml: "Coupe du monde de biathlon <em>Grand-Bornand 2026</em>",
       text: "Photographe accrédité sur la Coupe du monde du Grand-Bornand : un reportage exclusif des athlètes et du staff autour de la course.",
       button: "Voir les {count} photos",
@@ -212,13 +212,13 @@ export const home: Record<Lang, HomeDict> = {
       athletesV: "Images shared by French national team biathletes and young French athletes.",
     },
     portfolio: {
-      label: "01 · Portfolio",
+      label: "02 · Portfolio",
       titleHtml: "The work, <em>by theme</em>",
       sub: "{count} photos, sorted into six themes.",
       more: "The whole portfolio",
     },
     feature: {
-      label: "02 · Featured",
+      label: "01 · Featured",
       titleHtml: "Biathlon World Cup <em>Grand-Bornand 2026</em>",
       text: "Accredited photographer at the Grand-Bornand World Cup: an exclusive story of the athletes and staff around the race.",
       button: "See the {count} photos",

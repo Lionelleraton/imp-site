@@ -109,6 +109,20 @@ test("home: hero photo preloaded with high priority, references, portrait, Pulsa
   }
 });
 
+test("home: sections in order, « À la une » first, then the portfolio, then the rest", () => {
+  for (const lang of ["fr", "en"] as const) {
+    const page = html.get(lang === "fr" ? "/" : "/en")!;
+    const ids = ["t-case", "t-portfolio", "t-terrain", "t-brands", "t-about"];
+    const at = ids.map((id) => page.indexOf(`aria-labelledby="${id}"`));
+    assert.ok(at.every((i) => i > 0), `${lang}: ${at}`);
+    assert.deepEqual([...at].sort((a, b) => a - b), at, lang);
+  }
+  assert.equal(home.fr.feature.label, "01 · À la une");
+  assert.equal(home.fr.portfolio.label, "02 · Portfolio");
+  assert.equal(home.en.feature.label, "01 · Featured");
+  assert.equal(home.en.portfolio.label, "02 · Portfolio");
+});
+
 test("home on phone: every theme has its own row of three photos, loaded only when needed", () => {
   for (const lang of ["fr", "en"] as const) {
     const page = html.get(lang === "fr" ? "/" : "/en")!;

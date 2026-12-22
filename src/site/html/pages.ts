@@ -207,17 +207,6 @@ function homePage(page: StaticPage): string {
 </div>
 ${marquee()}
 </section>
-<section class="sec pf" aria-labelledby="t-portfolio">
-<div class="wrap">
-<div class="sec-head">
-<p class="label" data-reveal>${esc(t.portfolio.label)}</p>
-<h2 id="t-portfolio" class="h2" data-reveal>${withEm(t.portfolio.titleHtml)}</h2>
-<p class="sec-sub" data-reveal>${esc(fill(t.portfolio.sub, { count: total }))}</p>
-</div>
-${portfolioIndex(lang)}
-<a class="link more" href="${pathFor("portfolio", lang)}" data-reveal>${esc(t.portfolio.more)} ${ARR}</a>
-</div>
-</section>
 <section class="case" aria-labelledby="t-case">
 <div class="case-grid">
 <div class="case-intro">
@@ -236,6 +225,17 @@ ${portfolioIndex(lang)}
 <span class="car-hint">${esc(t.feature.hint)}</span>
 </div>
 </div>
+</div>
+</section>
+<section class="sec pf" aria-labelledby="t-portfolio">
+<div class="wrap">
+<div class="sec-head">
+<p class="label" data-reveal>${esc(t.portfolio.label)}</p>
+<h2 id="t-portfolio" class="h2" data-reveal>${withEm(t.portfolio.titleHtml)}</h2>
+<p class="sec-sub" data-reveal>${esc(fill(t.portfolio.sub, { count: total }))}</p>
+</div>
+${portfolioIndex(lang)}
+<a class="link more" href="${pathFor("portfolio", lang)}" data-reveal>${esc(t.portfolio.more)} ${ARR}</a>
 </div>
 </section>
 <section class="sec terrain" aria-labelledby="t-terrain">
