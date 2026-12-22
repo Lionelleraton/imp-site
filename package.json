@@ -10,7 +10,8 @@
     "lint": "eslint",
     "portfolio:build": "node scripts/portfolio/build.mjs",
     "test": "node --test \"tests/**/*.test.ts\"",
-    "site:build": "node scripts/site/build.mjs"
+    "site:build": "node scripts/site/build.mjs",
+    "indexnow": "node scripts/site/indexnow.mjs"
   },
   "dependencies": {
     "next": "16.1.6",
