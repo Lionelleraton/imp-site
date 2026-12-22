@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { STATIC_DIR, staticRewrites } from "./src/site/static-routes.ts";
+import { VCARD_PATH } from "./src/site/vcard.ts";
 
 // En-têtes de sécurité appliqués à toutes les réponses.
 // HSTS force HTTPS côté navigateur (Vercel redirige déjà HTTP -> HTTPS).
@@ -29,6 +30,17 @@ const nextConfig: NextConfig = {
       // Les fichiers générés ne s'affichent que sous leur adresse publique :
       // Google ne doit pas indexer /_site/... (les en-têtes suivent l'adresse demandée).
       { source: `${STATIC_DIR}/:path*`, headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      // Fiches contact : servies en vCard, le téléphone propose d'enregistrer
+      // le contact. « inline » et non « attachment » : sinon l'iPhone range le
+      // fichier dans Téléchargements au lieu d'ouvrir la fiche.
+      ...Object.values(VCARD_PATH).map((source) => ({
+        source,
+        headers: [
+          { key: "Content-Type", value: "text/vcard; charset=utf-8" },
+          { key: "Content-Disposition", value: 'inline; filename="Lionel-Jouannaud.vcf"' },
+          { key: "X-Robots-Tag", value: "noindex" },
+        ],
+      })),
     ];
   },
   // Site recentré 100 % photo : les anciennes pages renvoient vers l'accueil.

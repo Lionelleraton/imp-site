@@ -11,6 +11,8 @@ export type ChromeDict = {
   navLabel: string;
   nav: { portfolio: string; brands: string; about: string; pricing: string };
   quote: string;
+  /** Bouton qui ouvre la fiche contact (.vcf) dans l'app Contacts. */
+  saveContact: string;
   menu: { open: string; close: string; nav: string };
   lang: { label: string; fr: string; en: string };
   contact: {
@@ -69,6 +71,7 @@ export const chrome: Record<Lang, ChromeDict> = {
       pricing: "Tarifs",
     },
     quote: "Estimer mon devis",
+    saveContact: "Enregistrer le contact",
     menu: { open: "Ouvrir le menu", close: "Fermer le menu", nav: "Menu mobile" },
     lang: { label: "Langue du site", fr: "Français", en: "English" },
     contact: {
@@ -125,6 +128,7 @@ export const chrome: Record<Lang, ChromeDict> = {
       pricing: "Pricing",
     },
     quote: "Get an estimate",
+    saveContact: "Save contact",
     menu: { open: "Open the menu", close: "Close the menu", nav: "Mobile menu" },
     lang: { label: "Site language", fr: "Français", en: "English" },
     contact: {

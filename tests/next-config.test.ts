@@ -49,3 +49,14 @@ test("the generated files are never indexed under their raw address", async () =
   assert.ok(raw, "missing header rule for /_site");
   assert.deepEqual(raw.headers, [{ key: "X-Robots-Tag", value: "noindex" }]);
 });
+
+test("contact cards are served as vCard, so the phone offers to save the contact", async () => {
+  const headers = await nextConfig.headers!();
+  for (const path of ["/lionel-jouannaud.vcf", "/lionel-jouannaud-en.vcf"]) {
+    const rule = headers.find((h) => h.source === path);
+    assert.ok(rule, `no headers for ${path}`);
+    const get = (key: string) => rule.headers.find((h) => h.key === key)?.value;
+    assert.equal(get("Content-Type"), "text/vcard; charset=utf-8");
+    assert.match(get("Content-Disposition") ?? "", /^inline; filename="Lionel-Jouannaud\.vcf"$/);
+  }
+});

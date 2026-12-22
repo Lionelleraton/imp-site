@@ -32,7 +32,7 @@ import { faqJsonLd, PERSON_ID } from "../seo.ts";
 import { CONTACT } from "../contact.ts";
 import { SITE_URL } from "../../app/site-url.ts";
 import type { StaticPage } from "../static-routes.ts";
-import { contactHtml } from "./chrome.ts";
+import { contactHtml, saveContactLink } from "./chrome.ts";
 import { documentHtml } from "./document.ts";
 import { ARR, ARROW_L, ARROW_R, esc, euro, fill, img, pad, themeNameHtml, withEm } from "./util.ts";
 
@@ -277,6 +277,7 @@ ${disc(t.field.items)}
 <a class="map-open" href="https://www.google.com/maps/search/?api=1&amp;query=Chamonix-Mont-Blanc" target="_blank" rel="noopener">${esc(t.about.mapOpen)} <span aria-hidden="true">↗</span></a>
 <p class="map-hint" aria-hidden="true">${esc(t.about.mapHint)}</p>
 </div>
+${saveContactLink(lang, "btn-ink about-vcard")}
 </div>
 </div>
 </section>
@@ -567,6 +568,7 @@ function aboutPage(page: StaticPage): string {
 <div><dt>${esc(t.facts.langK)}</dt><dd>${esc(t.facts.langV)}</dd></div>
 <div><dt>${esc(t.facts.sinceK)}</dt><dd>2022</dd></div>
 </dl>
+<div class="actions" data-reveal>${saveContactLink(lang, "btn-ink")}</div>
 </div>
 </div>
 </section>

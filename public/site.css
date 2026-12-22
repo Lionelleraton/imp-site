@@ -51,6 +51,7 @@ svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-l
 .btn:active{transform:scale(.97)}
 .arr{display:inline-block;transition:transform .35s var(--ease)}
 .btn:hover .arr,.link:hover .arr{transform:translateX(4px)}
+.btn .ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:2px;align-self:flex-start;transition:color .25s}
 .link:hover{color:var(--signal)}
 .link.more{margin-top:clamp(28px,4vw,48px)}
@@ -294,7 +295,7 @@ svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-l
 .about-home{align-items:stretch}
 .about-home .about-img{align-self:stretch;aspect-ratio:auto;min-height:560px}
 .about-home .about-txt{display:flex;flex-direction:column;gap:24px}
-.about-map{position:relative;flex:1 1 auto;min-height:300px;overflow:hidden;background:var(--paper-2);border:1px solid var(--line)}
+.about-map{position:relative;flex:1 1 auto;min-height:228px;overflow:hidden;background:var(--paper-2);border:1px solid var(--line)}
 .map-canvas{position:absolute;inset:0;z-index:0;background:var(--paper-2)}
 .about-map .map-canvas img.leaflet-tile{mix-blend-mode:normal}
 .map-canvas .leaflet-tile-pane{filter:grayscale(1) sepia(.1) contrast(.98) brightness(1.02)}
@@ -315,6 +316,7 @@ svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-l
 .map-hint{display:none;left:12px;top:50px;background:rgba(15,17,16,.8);color:var(--paper);padding:8px 10px;font-size:10px;pointer-events:none;white-space:nowrap;transition:opacity .4s}
 @media (pointer:coarse){.about-map.is-live .map-hint{display:block}.about-map.is-active .map-hint{opacity:0}}
 .about-txt{display:grid;gap:24px}
+.about-vcard{width:100%;flex:none}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid var(--line);padding-top:18px}
 .facts-4{grid-template-columns:repeat(4,1fr)}
 .facts dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
@@ -469,6 +471,8 @@ svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-l
 .foot nav,.foot-legal{display:flex;flex-direction:column;gap:2px;font-size:14px}
 .foot nav a,.foot-legal a{padding:8px 0;color:var(--paper)}
 .foot nav a:hover,.foot-legal a:hover{color:var(--signal)}
+.foot-legal .foot-vcard{align-self:flex-start;margin-top:12px;padding:0 18px;border:1px solid var(--line-light);color:var(--paper)}
+.foot-legal .foot-vcard:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
 .foot-legal p{margin-top:8px}
 
 /* Visionneuse plein écran */

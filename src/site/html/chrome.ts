@@ -7,6 +7,7 @@ import type { Lang } from "../../i18n/config.ts";
 import { pathFor } from "../../i18n/routes.ts";
 import { chrome } from "../../i18n/dict/chrome.ts";
 import { CONTACT } from "../contact.ts";
+import { VCARD_PATH } from "../vcard.ts";
 import { ARR, esc } from "./util.ts";
 
 export type Active = "portfolio" | "brands" | "about" | "pricing" | "quote" | null;
@@ -69,6 +70,18 @@ ${langSwitch(lang, altHref)}
 </div>`;
 }
 
+const CONTACT_ICON =
+  '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M19 8v6M16 11h6"/></svg>';
+
+/**
+ * Bouton « Enregistrer le contact » : ouvre la fiche .vcf, que le téléphone
+ * propose d'ajouter à ses contacts. Pas d'attribut download : sur iPhone,
+ * il enverrait le fichier dans Téléchargements au lieu d'ouvrir la fiche.
+ */
+export function saveContactLink(lang: Lang, cls: string): string {
+  return `<a class="btn ${cls}" href="${VCARD_PATH[lang]}" type="text/vcard">${CONTACT_ICON}${esc(chrome[lang].saveContact)}</a>`;
+}
+
 /** Bloc « Un projet ? Parlons-en. » en bas de page. `n` : numéro de section (accueil). */
 export function contactHtml(lang: Lang, n?: string): string {
   const t = chrome[lang].contact;
@@ -113,6 +126,7 @@ ${nav}
 <a href="mailto:${CONTACT.email}">${CONTACT.email}</a>
 <a href="tel:${CONTACT.phoneE164}">${phone}</a>
 <a href="${CONTACT.instagramUrl}" target="_blank" rel="noopener">Instagram @${CONTACT.instagramHandle}</a>
+${saveContactLink(lang, "btn-sm foot-vcard")}
 </div>
 <div class="foot-legal">
 <a href="${pathFor("legalNotice", lang)}">${esc(f.legalNotice)}</a>

@@ -123,6 +123,30 @@ test("home: sections in order, « À la une » first, then the portfolio, then t
   assert.equal(home.en.portfolio.label, "02 · Portfolio");
 });
 
+test("« Enregistrer le contact »: in the footer of every page, under the map on the home page, on the about page", () => {
+  const vcf = (lang: string) => (lang === "fr" ? "/lionel-jouannaud.vcf" : "/lionel-jouannaud-en.vcf");
+  for (const p of PAGES) {
+    const page = html.get(p.path)!;
+    const footer = page.slice(page.indexOf("<footer"));
+    assert.ok(footer.includes(`href="${vcf(p.lang)}"`), p.path);
+    assert.ok(!page.includes(`${vcf(p.lang)}" download`), `${p.path}: download breaks the iPhone contact sheet`);
+  }
+  for (const [path, lang, label] of [["/", "fr", "Enregistrer le contact"], ["/en", "en", "Save contact"]] as const) {
+    const page = html.get(path)!;
+    const about = page.slice(page.indexOf('aria-labelledby="t-about"'));
+    const section = about.slice(0, about.indexOf("</section>"));
+    const map = section.indexOf('class="about-map"');
+    const btn = section.indexOf(`href="${vcf(lang)}"`);
+    assert.ok(map > 0 && btn > map, `${path}: button under the map`);
+    assert.ok(section.includes(label), path);
+  }
+  for (const [path, lang] of [["/a-propos", "fr"], ["/en/about", "en"]] as const) {
+    const page = html.get(path)!;
+    const top = page.slice(page.indexOf('class="ph-about"'));
+    assert.ok(top.slice(0, top.indexOf("</section>")).includes(`href="${vcf(lang)}"`), path);
+  }
+});
+
 test("home on phone: every theme has its own row of three photos, loaded only when needed", () => {
   for (const lang of ["fr", "en"] as const) {
     const page = html.get(lang === "fr" ? "/" : "/en")!;

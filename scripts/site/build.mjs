@@ -5,12 +5,13 @@
 // Les pages sont écrites dans public/_site/ ; next.config réécrit chaque
 // adresse publique vers son fichier (voir src/site/static-routes.ts).
 
-import { mkdirSync, writeFileSync, copyFileSync, rmSync, readdirSync } from "node:fs";
+import { mkdirSync, writeFileSync, copyFileSync, rmSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, basename, join } from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { staticPages, STATIC_DIR } from "../../src/site/static-routes.ts";
 import { renderStaticPage } from "../../src/site/html/pages.ts";
+import { vcard, VCARD_PATH, VCARD_PHOTO } from "../../src/site/vcard.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const pub = (p) => join(root, "public", p);
@@ -41,9 +42,14 @@ for (const page of pages) {
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, renderStaticPage(page));
 }
+// Fiches contact (bouton « Enregistrer le contact »), une par langue.
+const contactPhoto = readFileSync(join(root, VCARD_PHOTO)).toString("base64");
+for (const lang of /** @type {const} */ (["fr", "en"])) {
+  writeFileSync(pub(VCARD_PATH[lang]), vcard(lang, contactPhoto));
+}
 const count = (dir) =>
   readdirSync(dir, { withFileTypes: true }).reduce(
     (n, e) => n + (e.isDirectory() ? count(join(dir, e.name)) : 1),
     0,
   );
-console.log(`${pages.length} pages générées (${count(pub(STATIC_DIR))} fichiers) et ${FONT_FILES.length} polices.`);
+console.log(`${pages.length} pages générées (${count(pub(STATIC_DIR))} fichiers), 2 fiches contact et ${FONT_FILES.length} polices.`);
