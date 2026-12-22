@@ -16,6 +16,8 @@ const TEXT = {
     description:
       "Photographe outdoor et sport pour les marques et les agences, basé à Chamonix dans les Alpes. Photographe accrédité de l'équipe de Grande-Bretagne à la Coupe du monde de biathlon du Grand-Bornand 2026. Campagnes, athlètes en action, produits en conditions réelles et événements, en français et en anglais.",
     jobTitle: "Photographe outdoor, sport et événementiel",
+    personDescription:
+      "Lionel Jouannaud, photographe sport, outdoor et événementiel basé à Chamonix Mont-Blanc, fondateur d'InMotion Performance en 2025. Photographe accrédité de l'équipe de Grande-Bretagne à la Coupe du monde de biathlon du Grand-Bornand 2026.",
     knowsAbout: [
       "Photographie outdoor",
       "Photographie de marque",
@@ -32,6 +34,8 @@ const TEXT = {
     description:
       "Outdoor and sports photographer for brands and agencies, based in Chamonix in the French Alps. Accredited photographer for the Great Britain team at the 2026 Biathlon World Cup in Le Grand-Bornand. Campaigns, athletes in action, products in real conditions and events, in English and French.",
     jobTitle: "Outdoor, sports and event photographer",
+    personDescription:
+      "Lionel Jouannaud, sports, outdoor and event photographer based in Chamonix Mont-Blanc, who founded InMotion Performance in 2025. Accredited photographer for the Great Britain team at the 2026 Biathlon World Cup in Le Grand-Bornand.",
     knowsAbout: [
       "Outdoor photography",
       "Brand photography",
@@ -100,9 +104,12 @@ export function siteJsonLd(lang: Lang): JsonLdNode[] {
       "@type": "Person",
       "@id": PERSON_ID,
       name: CONTACT.founder,
+      url: lang === "en" ? `${SITE_URL}/en/about` : `${SITE_URL}/a-propos`,
       jobTitle: t.jobTitle,
+      description: t.personDescription,
       image: `${SITE_URL}/imp-images/lionel-jouannaud.jpg`,
       worksFor: { "@id": BUSINESS_ID },
+      knowsAbout: t.knowsAbout,
       knowsLanguage: ["fr", "en"],
       homeLocation: { "@type": "Place", name: "Chamonix-Mont-Blanc" },
       sameAs: [CONTACT.instagramUrl],

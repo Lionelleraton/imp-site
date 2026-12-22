@@ -122,6 +122,31 @@ test("home on phone: every theme has its own row of three photos, loaded only wh
   }
 });
 
+test("home, « Je monte avec vous »: the photo recentred on the skier, 9:16, framed on him on computer too", () => {
+  const file = new URL("../public/imp-images/ski-de-randonnee.jpg", import.meta.url);
+  assert.ok(existsSync(file), "public/imp-images/ski-de-randonnee.jpg missing");
+  for (const lang of ["fr", "en"] as const) {
+    const page = html.get(lang === "fr" ? "/" : "/en")!;
+    const fig = page.match(/<figure class="terrain-img"[^>]*>(<img [^>]*>)<\/figure>/)![1];
+    assert.match(fig, /style="object-position:50% 73%"/);
+    assert.match(fig, /src="\/imp-images\/ski-de-randonnee\.jpg"[^>]*width="1125" height="2000"/);
+  }
+});
+
+test("home: Lionel Jouannaud named in the page title and in the first sentence, Person data complete", () => {
+  for (const lang of ["fr", "en"] as const) {
+    const page = html.get(lang === "fr" ? "/" : "/en")!;
+    const title = page.match(/<title>([^<]*)<\/title>/)![1];
+    assert.match(title, lang === "fr" ? /^Lionel Jouannaud, photographe sport et outdoor à Chamonix/ : /^Lionel Jouannaud, sports and outdoor photographer in Chamonix/);
+    assert.match(home[lang].hero.side, /Lionel Jouannaud/);
+    const ld = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => JSON.parse(m[1]));
+    const person = ld.find((n: { "@type": string }) => n["@type"] === "Person");
+    assert.equal(person.url, `${SITE}${lang === "fr" ? "/a-propos" : "/en/about"}`);
+    assert.match(person.description, /Chamonix/);
+    assert.ok(Array.isArray(person.knowsAbout) && person.knowsAbout.length >= 4, lang);
+  }
+});
+
 test("home: the chosen titles and the field disciplines", () => {
   assert.equal(home.fr.hero.line1, "Au plus près");
   assert.equal(home.fr.field.titleHtml, "Je monte <em>avec vous</em>");

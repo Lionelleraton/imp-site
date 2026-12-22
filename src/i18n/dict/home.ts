@@ -67,10 +67,10 @@ export type HomeDict = {
 export const home: Record<Lang, HomeDict> = {
   fr: {
     meta: {
-      title: "Photographe outdoor et sport à Chamonix Mont-Blanc, pour les marques | InMotion Performance",
+      title: "Lionel Jouannaud, photographe sport et outdoor à Chamonix Mont-Blanc | InMotion Performance",
       description:
         "Lionel Jouannaud, photographe outdoor, sport et événementiel basé à Chamonix Mont-Blanc, partout dans le monde. Campagnes de marque, athlètes en action, produits en conditions réelles, courses et événements. Bilingue français et anglais.",
-      ogTitle: "Photographe outdoor et sport pour les marques, Chamonix Mont-Blanc | InMotion Performance",
+      ogTitle: "Lionel Jouannaud, photographe sport et outdoor pour les marques, Chamonix Mont-Blanc | InMotion Performance",
       ogDescription:
         "Campagnes, athlètes, produits, courses et événements. Basé à Chamonix Mont-Blanc, je photographie partout dans le monde.",
     },
@@ -78,7 +78,7 @@ export const home: Record<Lang, HomeDict> = {
       kicker: "Photographe sport et outdoor · Chamonix Mont-Blanc",
       line1: "Au plus près",
       line2Html: "de <em>l'action</em>",
-      side: "Basé à Chamonix Mont-Blanc, je photographie le sport partout dans le monde, pour les marques outdoor, les agences et les événements.",
+      side: "Je suis Lionel Jouannaud, photographe basé à Chamonix Mont-Blanc. Je photographie le sport partout dans le monde, pour les marques outdoor, les agences et les événements.",
       quote: "Estimer mon devis",
       portfolio: "Voir le portfolio",
       alts: [
@@ -180,10 +180,10 @@ export const home: Record<Lang, HomeDict> = {
   },
   en: {
     meta: {
-      title: "Outdoor and sports photographer in Chamonix Mont-Blanc, for brands | InMotion Performance",
+      title: "Lionel Jouannaud, sports and outdoor photographer in Chamonix Mont-Blanc | InMotion Performance",
       description:
         "Lionel Jouannaud, outdoor, sports and event photographer based in Chamonix Mont-Blanc, working worldwide. Brand campaigns, athletes in action, products in real conditions, races and events. Fluent in English and French.",
-      ogTitle: "Outdoor and sports photographer for brands, Chamonix Mont-Blanc | InMotion Performance",
+      ogTitle: "Lionel Jouannaud, sports and outdoor photographer for brands, Chamonix Mont-Blanc | InMotion Performance",
       ogDescription:
         "Campaigns, athletes, products, races and events. Based in Chamonix Mont-Blanc, working worldwide.",
     },
@@ -191,7 +191,7 @@ export const home: Record<Lang, HomeDict> = {
       kicker: "Sports and outdoor photographer · Chamonix Mont-Blanc",
       line1: "Close to",
       line2Html: "the <em>action</em>",
-      side: "Based in Chamonix Mont-Blanc, I photograph sport all over the world, for outdoor brands, agencies and events.",
+      side: "I'm Lionel Jouannaud, a photographer based in Chamonix Mont-Blanc. I photograph sport all over the world, for outdoor brands, agencies and events.",
       quote: "Get an estimate",
       portfolio: "See the portfolio",
       alts: [

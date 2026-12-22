@@ -79,6 +79,12 @@ function photo(themeKey: string, num: string, lang: Lang): PortfolioPhoto {
 }
 
 const PORTRAIT = { src: "/imp-images/lionel-jouannaud.jpg", width: 900, height: 1600 };
+/**
+ * « Je monte avec vous » : recadrage 9:16 de l'original (montagne-faune 11, DSC06281-2)
+ * centré sur le skieur, 72 % de la largeur d'origine, calé en bas pour garder les skis.
+ * Sur ordinateur, le cadre plus large montre le skieur au milieu (object-position).
+ */
+const FIELD_PHOTO = { src: "/imp-images/ski-de-randonnee.jpg", width: 1125, height: 2000 };
 
 // ---------- Morceaux partagés ----------
 
@@ -234,7 +240,7 @@ ${portfolioIndex(lang)}
 </section>
 <section class="sec terrain" aria-labelledby="t-terrain">
 <div class="wrap terrain-grid">
-<figure class="terrain-img" data-reveal="clip">${img(photo("montagne-faune", "11", lang), { alt: t.field.alt })}</figure>
+<figure class="terrain-img" data-reveal="clip">${img({ ...FIELD_PHOTO, alt: t.field.alt }, { style: "object-position:50% 73%" })}</figure>
 <div class="terrain-txt">
 <p class="label" data-reveal>${esc(t.field.label)}</p>
 <h2 id="t-terrain" class="h2" data-reveal>${withEm(t.field.titleHtml)}</h2>
