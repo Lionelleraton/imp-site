@@ -28,7 +28,19 @@ test("the reference row lists the brands Lionel named, in order", () => {
     "Comité Mont-Blanc",
     "Syncrom",
     "Nordic Monster Test",
+    "Ravanel & Co",
   ]);
+});
+
+test("about: Ravanel & Co comes with the Nordic Monster Test, and no claim of working mostly in the mountains", () => {
+  const fr = about.fr.paragraphs.join(" ");
+  const en = about.en.paragraphs.join(" ");
+  assert.match(fr, /Nordic Monster Test avec Ravanel & Co/);
+  assert.match(en, /Nordic Monster Test with Ravanel & Co/);
+  assert.doesNotMatch(fr, /surtout en montagne/);
+  assert.doesNotMatch(en, /mostly in the mountains|Most of my work happens in the mountains/i);
+  assert.match(fr, /Je travaille là où l'on me demande/);
+  assert.match(en, /I work wherever I am needed/);
 });
 
 for (const lang of LANGS) {

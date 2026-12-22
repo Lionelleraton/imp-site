@@ -152,7 +152,7 @@ export const home: Record<Lang, HomeDict> = {
         {
           title: "Événements et activations",
           body: "Social runs, tests produits, rassemblements : des images prêtes pour vos réseaux.",
-          refs: "Shokz avec Püls Agency, Rossignol, Nordic Monster Test",
+          refs: "Shokz avec Püls Agency, Rossignol, Nordic Monster Test avec Ravanel & Co",
           alt: "Nordic Monster Test, ambiance de l'événement",
         },
         {
@@ -265,7 +265,7 @@ export const home: Record<Lang, HomeDict> = {
         {
           title: "Events and activations",
           body: "Social runs, product tests, gatherings: images ready for your social media.",
-          refs: "Shokz with Püls Agency, Rossignol, Nordic Monster Test",
+          refs: "Shokz with Püls Agency, Rossignol, Nordic Monster Test with Ravanel & Co",
           alt: "Nordic Monster Test, the event atmosphere",
         },
         {

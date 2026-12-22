@@ -109,7 +109,8 @@ export const brands: Record<Lang, BrandsDict> = {
         "British Biathlon": "Coupe du monde du Grand-Bornand 2026, photographe accrédité de l'équipe de Grande-Bretagne",
         "Comité Mont-Blanc": "Reportages photo pendant les stages",
         Syncrom: "Shooting d'une nouvelle collection",
-        "Nordic Monster Test": "Shooting de l'événement",
+        "Nordic Monster Test": "Shooting de l'événement, avec Ravanel & Co",
+        "Ravanel & Co": "Shooting du Nordic Monster Test",
       },
     },
     cases: [
@@ -225,7 +226,8 @@ export const brands: Record<Lang, BrandsDict> = {
         "British Biathlon": "2026 Grand-Bornand World Cup, accredited photographer for the Great Britain team",
         "Comité Mont-Blanc": "Photo stories at training camps",
         Syncrom: "New collection shoot",
-        "Nordic Monster Test": "Event shoot",
+        "Nordic Monster Test": "Event shoot, with Ravanel & Co",
+        "Ravanel & Co": "Nordic Monster Test shoot",
       },
     },
     cases: [

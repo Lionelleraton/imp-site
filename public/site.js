@@ -120,9 +120,10 @@
     cycle(); mobile.addEventListener("change", cycle);
   }
 
-  /* Accueil : liste des thèmes + collage.
+  /* Accueil : liste des thèmes + collage (ordinateur et tablette).
      Chaque thème affiché passe au-dessus des autres et rejoue son entrée,
-     même quand on revient sur un thème déjà vu. */
+     même quand on revient sur un thème déjà vu. Sur téléphone, le collage est
+     caché : chaque thème montre ses propres photos, rien à précharger ici. */
   d.querySelectorAll(".pf-grid").forEach(function (grid) {
     var rows = [].slice.call(grid.querySelectorAll(".pf-row"));
     var sets = [].slice.call(grid.querySelectorAll(".pf-set"));
@@ -149,6 +150,7 @@
     });
     var imgs = [].slice.call(viewer.querySelectorAll("img"));
     function warm() {
+      if (mobile.matches) return;
       imgs.forEach(function (img) { img.loading = "eager"; if (img.decode) img.decode().catch(function () {}); });
     }
     if ("IntersectionObserver" in window && !reduce) {
@@ -162,9 +164,9 @@
         shown = true; play(cur); vio.disconnect();
       }, { threshold: 0.2 });
       vio.observe(viewer);
-      /* Téléphone : le thème au centre de l'écran s'affiche */
+      /* Tablette (écran large sans souris) : le thème au centre de l'écran s'affiche */
       var rio = new IntersectionObserver(function (entries) {
-        if (fine.matches && !mobile.matches) return;
+        if (fine.matches || mobile.matches) return;
         entries.forEach(function (en) { if (en.isIntersecting) activate(rows.indexOf(en.target)); });
       }, { rootMargin: "-64% 0px -30% 0px" });
       rows.forEach(function (r) { rio.observe(r); });

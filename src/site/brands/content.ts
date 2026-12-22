@@ -16,6 +16,7 @@ export const REFERENCES: string[] = [
   "Comité Mont-Blanc",
   "Syncrom",
   "Nordic Monster Test",
+  "Ravanel & Co",
 ];
 
 function price(id: FormuleId, lang: Lang): string {

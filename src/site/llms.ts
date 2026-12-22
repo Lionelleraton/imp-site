@@ -38,7 +38,7 @@ ${CONTACT.founder} photographs brand campaigns, athletes in action, products in 
 - 2026 Biathlon World Cup in Le Grand-Bornand: accredited photographer for the Great Britain team (British Biathlon), photographing its athletes.
 - Biathlon training camps: many photo stories at Comité Mont-Blanc camps, including one in Bessans at the same time as the French national team. French national team biathletes and young French athletes share his photos on their accounts.
 - 2026 Return of the Champions in Chamonix, the homecoming of the Chamonix athletes after the Olympic Games. Several photos published in Pulsation, the town of Chamonix magazine.
-- Brands: Rossignol, Mynéral, Shokz with Püls Agency, Moov 360, Syncrom, Nordic Monster Test (see References).
+- Brands: Rossignol, Mynéral, Shokz with Püls Agency, Moov 360, Syncrom, Nordic Monster Test with Ravanel & Co (see References).
 
 - [Brands & agencies](${url("brands", "en")}): what he produces for brands, how a project runs, usage rights, references and FAQ
 - [Portfolio](${url("portfolio", "en")}): photos by theme

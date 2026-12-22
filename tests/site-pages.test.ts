@@ -100,12 +100,25 @@ test("home: hero photo preloaded with high priority, references, portrait, Pulsa
     const page = html.get(lang === "fr" ? "/" : "/en")!;
     assert.match(page, /<link rel="preload" as="image" href="\/portfolio\/biathlon-coupe-du-monde\/01\.jpg" fetchpriority="high">/);
     assert.match(page, /<img[^>]*fetchpriority="high"[^>]*src="\/portfolio\/biathlon-coupe-du-monde\/01\.jpg"/);
-    for (const name of REFERENCES) assert.ok(page.includes(`<span>${name}</span>`), name);
+    for (const name of REFERENCES) assert.ok(page.includes(`<span>${name.replace(/&/g, "&amp;")}</span>`), name);
     assert.match(page, /src="\/imp-images\/lionel-jouannaud\.jpg"/);
     assert.match(page, /href="https:\/\/chamonixsport\.com\/data\/doc\/6a3535f0ca707\/PulsationsN40\.pdf#page=8"/);
     const ld = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => JSON.parse(m[1]));
     const types = ld.map((n: { "@type": string | string[] }) => n["@type"]).flat();
     assert.ok(types.includes("ProfessionalService") && types.includes("Person") && types.includes("WebSite"), lang);
+  }
+});
+
+test("home on phone: every theme has its own row of three photos, loaded only when needed", () => {
+  for (const lang of ["fr", "en"] as const) {
+    const page = html.get(lang === "fr" ? "/" : "/en")!;
+    const strips = [...page.matchAll(/<span class="pf-strip" aria-hidden="true">([\s\S]*?)<\/span><\/a>/g)].map((m) => m[1]);
+    assert.equal(strips.length, 6, lang);
+    for (const strip of strips) {
+      const imgs = strip.match(/<img [^>]*>/g) ?? [];
+      assert.equal(imgs.length, 3, strip);
+      for (const tag of imgs) assert.match(tag, /loading="lazy"[^>]*src="\/portfolio\/[^"]+" alt="" width="\d+" height="\d+"/, tag);
+    }
   }
 });
 

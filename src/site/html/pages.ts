@@ -110,7 +110,10 @@ function themeCount(theme: PortfolioTheme, lang: Lang): string {
   return `${theme.photos.length} ${esc(portfolio[lang].theme.photos)}`;
 }
 
-/** Liste des thèmes avec le collage qui change au survol (accueil). */
+/**
+ * Liste des thèmes (accueil). Sur ordinateur, un collage change au survol ;
+ * sur téléphone, chaque thème montre ses trois photos en entier sous son titre.
+ */
 function portfolioIndex(lang: Lang): string {
   const themes = getPortfolioThemes(lang);
   const sets = themes
@@ -120,12 +123,17 @@ function portfolioIndex(lang: Lang): string {
     })
     .join("");
   const rows = themes
-    .map(
-      (t, i) =>
+    .map((t, i) => {
+      const strip = COVERS[t.key]
+        .map((n, k) => `<span class="pf-shot" data-reveal="clip" style="--i:${k}">${img(photo(t.key, n, lang), { alt: "" })}</span>`)
+        .join("");
+      return (
         `<li><a class="pf-row${i === 0 ? " is-active" : ""}" href="${pathFor("theme", lang, { slug: t.key })}" data-i="${i}">` +
         `<span class="pf-n">${pad(i + 1)}</span><span class="pf-name">${themeNameHtml(t.title)}</span>` +
-        `<span class="pf-meta">${themeCount(t, lang)}</span><span class="pf-arr" aria-hidden="true">${ARROW_R}</span></a></li>`,
-    )
+        `<span class="pf-meta">${themeCount(t, lang)}</span><span class="pf-arr" aria-hidden="true">${ARROW_R}</span>` +
+        `<span class="pf-strip" aria-hidden="true">${strip}</span></a></li>`
+      );
+    })
     .join("");
   return `<div class="pf-grid">
 <div class="pf-viewer" aria-hidden="true">${sets}</div>
