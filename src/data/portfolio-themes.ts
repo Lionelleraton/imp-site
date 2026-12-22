@@ -46,7 +46,7 @@ const COPY: Record<Lang, Record<string, ThemeCopy>> = {
     "biathlon-coupe-du-monde": {
       title: "Biathlon · Coupe du monde",
       description:
-        "Coupe du monde du Grand-Bornand 2026, photographe accrédité de l'équipe de Grande-Bretagne : les athlètes en course, au tir et sur le podium.",
+        "Coupe du monde du Grand-Bornand 2026, photographe accrédité : un reportage exclusif des athlètes et du staff, en course et autour de la course.",
       seoSubject: "biathlon, Coupe du monde",
     },
     "biathlon-training-camp": {
@@ -81,7 +81,7 @@ const COPY: Record<Lang, Record<string, ThemeCopy>> = {
     "biathlon-coupe-du-monde": {
       title: "Biathlon · World Cup",
       description:
-        "2026 Grand-Bornand World Cup, accredited photographer for the Great Britain team: athletes racing, on the shooting range and on the podium.",
+        "2026 Grand-Bornand World Cup, accredited photographer: an exclusive story of the athletes and staff, during and around the race.",
       seoSubject: "Biathlon World Cup",
     },
     "biathlon-training-camp": {
@@ -131,12 +131,12 @@ const TEXT: Record<
   fr: {
     alt: (subject, n, isSeries) => (isSeries ? `Shooting ${subject}, photo ${n}` : `${subject}, photo ${n}`),
     seoTitle: (subject) => `Photographe ${subject} | InMotion Performance`,
-    seoDescription: (d) => `${d} Photographe basé à Chamonix et Annecy.`,
+    seoDescription: (d) => `${d} Photographe basé à Chamonix Mont-Blanc, partout dans le monde.`,
   },
   en: {
     alt: (subject, n, isSeries) => (isSeries ? `${subject} shoot, photo ${n}` : `${subject}, photo ${n}`),
     seoTitle: (subject) => `${subject} photographer | InMotion Performance`,
-    seoDescription: (d) => `${d} Photographer based in Chamonix and Annecy, French Alps.`,
+    seoDescription: (d) => `${d} Photographer based in Chamonix Mont-Blanc, working worldwide.`,
   },
 };
 

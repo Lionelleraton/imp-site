@@ -26,7 +26,7 @@ export default function ConfidentialitePage() {
       </LegalSection>
 
       <LegalSection heading="Données que nous collectons">
-        <ul className="list-disc space-y-1 pl-5">
+        <ul>
           <li>
             <strong>Formulaire de contact</strong>&nbsp;: nom, email, téléphone
             (facultatif) et le contenu de votre message.
@@ -44,7 +44,7 @@ export default function ConfidentialitePage() {
       </LegalSection>
 
       <LegalSection heading="Finalités et bases légales">
-        <ul className="list-disc space-y-1 pl-5">
+        <ul>
           <li>
             Répondre à vos demandes via le formulaire de contact — base légale&nbsp;:
             votre consentement et notre intérêt légitime à traiter votre demande.
@@ -62,7 +62,7 @@ export default function ConfidentialitePage() {
 
       <LegalSection heading="Destinataires et sous-traitants">
         <p>Vos données peuvent être traitées par les prestataires suivants&nbsp;:</p>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul>
           <li>Vercel Inc. — hébergement du site.</li>
           <li>
             Google (Google Ireland Ltd) — mesure d&apos;audience via Google Analytics,
@@ -107,7 +107,7 @@ export default function ConfidentialitePage() {
           réclamation auprès de la CNIL (
           <a
             href="https://www.cnil.fr"
-            className="font-medium text-deep underline underline-offset-2"
+           
             rel="noopener noreferrer"
             target="_blank"
           >

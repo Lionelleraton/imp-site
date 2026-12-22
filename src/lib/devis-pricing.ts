@@ -128,29 +128,28 @@ export type Quote = {
   valid: boolean;
 };
 
-const LINE_TEXT: Record<
+/**
+ * Libellés des lignes du devis. `{n}` et `{km}` sont remplacés par les
+ * valeurs choisies. Exportés pour que le simulateur du site affiche
+ * exactement les mêmes lignes que le devis envoyé.
+ */
+export const LINE_TEXT: Record<
   Lang,
-  {
-    associatif: string;
-    hours: (n: number) => string;
-    express: string;
-    licence: string;
-    travel: (km: number) => string;
-  }
+  { associatif: string; hours: string; express: string; licence: string; travel: string }
 > = {
   fr: {
     associatif: "Tarif associatif (−15 %)",
-    hours: (n) => `Heures supplémentaires × ${n}`,
+    hours: "Heures supplémentaires × {n}",
     express: "Livraison express (20 photos le soir même)",
     licence: "Licence publicité / print (+30 %)",
-    travel: (km) => `Déplacement A/R depuis Chamonix (${km} km)`,
+    travel: "Déplacement A/R depuis Chamonix ({km} km)",
   },
   en: {
     associatif: "Non-profit rate (−15%)",
-    hours: (n) => `Extra hours × ${n}`,
+    hours: "Extra hours × {n}",
     express: "Express delivery (20 photos the same evening)",
     licence: "Advertising / print licence (+30%)",
-    travel: (km) => `Travel, return trip from Chamonix (${km} km)`,
+    travel: "Travel, return trip from Chamonix ({km} km)",
   },
 };
 
@@ -183,7 +182,7 @@ export function computeQuote(sel: DevisSelection, lang: Lang = "fr"): Quote {
   const hours = Math.max(0, Math.min(12, Math.floor(sel.extraHours || 0)));
   if (hours > 0) {
     lines.push({
-      label: text.hours(hours),
+      label: text.hours.replace("{n}", String(hours)),
       amount: hours * HOUR_PRICE,
     });
   }
@@ -203,7 +202,7 @@ export function computeQuote(sel: DevisSelection, lang: Lang = "fr"): Quote {
   const billableKm = Math.max(0, km - KM_INCLUDED);
   if (billableKm > 0) {
     lines.push({
-      label: text.travel(km),
+      label: text.travel.replace("{km}", String(km)),
       amount: round2(billableKm * KM_PRICE),
     });
   }

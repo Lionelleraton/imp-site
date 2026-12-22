@@ -1,7 +1,6 @@
-import Link from "next/link";
 import type { Lang } from "@/i18n/config";
 import { pathFor } from "@/i18n/routes";
-import DarkChrome, { spaceMono } from "./DarkChrome";
+import SiteChrome from "./SiteChrome";
 
 const TEXT = {
   fr: {
@@ -23,30 +22,20 @@ const TEXT = {
 export default function NotFoundView({ lang }: { lang: Lang }) {
   const t = TEXT[lang];
   return (
-    <DarkChrome lang={lang}>
-      <main className="mx-auto flex min-h-[60vh] w-full max-w-[820px] flex-col items-center justify-center px-[clamp(20px,5vw,64px)] py-20 text-center">
-        <p className={`${spaceMono.className} text-[12px] uppercase tracking-[0.26em] text-[#B15F38]`}>
-          {t.eyebrow}
-        </p>
-        <h1 className="mt-5 text-[clamp(2.2rem,6.5vw,4rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.02em]">
-          {t.title}
-        </h1>
-        <p className="mt-6 max-w-md text-[17px] leading-[1.7] text-[#5E655D]">{t.body}</p>
-        <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <Link
-            href={pathFor("home", lang)}
-            className={`${spaceMono.className} inline-flex min-h-11 items-center rounded-full bg-[#9E5230] px-6 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-[#FBF9F3] transition hover:bg-[#8A4A2B]`}
-          >
+    <SiteChrome lang={lang} altHref={pathFor("home", lang === "fr" ? "en" : "fr")}>
+      <section className="nf wrap">
+        <p className="label">{t.eyebrow}</p>
+        <h1 className="h1-page">{t.title}</h1>
+        <p>{t.body}</p>
+        <div className="actions">
+          <a className="btn btn-ink" href={pathFor("home", lang)}>
             {t.home}
-          </Link>
-          <Link
-            href={pathFor("portfolio", lang)}
-            className={`${spaceMono.className} inline-flex min-h-11 items-center rounded-full border border-[#1F2724]/20 px-6 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-[#1F2724] transition hover:border-[#B15F38] hover:text-[#B15F38]`}
-          >
+          </a>
+          <a className="btn btn-line" href={pathFor("portfolio", lang)}>
             {t.portfolio}
-          </Link>
+          </a>
         </div>
-      </main>
-    </DarkChrome>
+      </section>
+    </SiteChrome>
   );
 }

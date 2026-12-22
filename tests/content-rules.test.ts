@@ -7,16 +7,12 @@ function files(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const full = path.join(dir, name);
     if (statSync(full).isDirectory()) return files(full);
-    return /\.(tsx?|html|mjs)$/.test(full) ? [full] : [];
+    return /\.(tsx?|html|mjs|js)$/.test(full) ? [full] : [];
   });
 }
 
-const SITE_FILES = [
-  ...files("src"),
-  ...files("scripts/home").filter(() => true),
-  "public/home.html",
-  ...(statSync("public/en", { throwIfNoEntry: false }) ? ["public/en/home.html"] : []),
-].filter((f) => statSync(f, { throwIfNoEntry: false }));
+// Sources, générateur et pages générées (public/_site), plus les scripts du site.
+const SITE_FILES = [...files("src"), ...files("scripts/site"), ...files("public/_site"), "public/site.js", "public/quote-calc.js"];
 
 // Adresses techniques qui ne sont jamais affichées comme contact :
 // expéditeurs par défaut du service d'envoi de mails, exemple de saisie.

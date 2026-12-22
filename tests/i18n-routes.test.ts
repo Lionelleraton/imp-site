@@ -16,7 +16,6 @@ test("every page with two languages round-trips through the language switch", ()
     ["/a-propos", "/en/about"],
     ["/tarifs", "/en/pricing"],
     ["/devis", "/en/quote"],
-    ["/services/photo/galerie", "/en/client-area"],
   ];
   for (const [fr, en] of pairs) {
     assert.equal(switchLangPath(fr, "en"), en, `${fr} -> en`);
@@ -34,15 +33,10 @@ test("theme pages switch to the translated slug and back", () => {
   }
 });
 
-test("a client gallery keeps its code when switching language", () => {
-  assert.equal(switchLangPath("/services/photo/galerie/ABC-1", "en"), "/en/client-area/ABC-1");
-  assert.equal(switchLangPath("/en/client-area/ABC-1", "fr"), "/services/photo/galerie/ABC-1");
-});
-
 test("pages without an equivalent lead to the home page of the other language", () => {
   assert.equal(switchLangPath("/cgu", "en"), "/en");
   assert.equal(switchLangPath("/mentions-legales", "en"), "/en");
-  assert.equal(switchLangPath("/services/photo/galerie/admin", "en"), "/en");
+  assert.equal(switchLangPath("/services/photo/galerie", "en"), "/en");
   assert.equal(switchLangPath("/nimporte-quoi", "en"), "/en");
   assert.equal(switchLangPath("/en/whatever", "fr"), "/");
   assert.equal(switchLangPath("/en/portfolio/unknown", "fr"), "/");
@@ -69,7 +63,6 @@ test("language is read from the path", () => {
 test("pathFor builds localized paths, legal pages stay French", () => {
   assert.equal(pathFor("theme", "en", { slug: "evenementiel" }), "/en/portfolio/events");
   assert.equal(pathFor("theme", "fr", { slug: "evenementiel" }), "/portfolio/evenementiel");
-  assert.equal(pathFor("clientGallery", "en", { code: "A B" }), "/en/client-area/A%20B");
   assert.equal(pathFor("terms", "en"), "/cgu");
 });
 

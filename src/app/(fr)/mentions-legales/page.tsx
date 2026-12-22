@@ -18,7 +18,7 @@ export default function MentionsLegalesPage() {
     >
       <LegalSection heading="Éditeur du site">
         <p>Le site inmotionperformance.com est édité par&nbsp;:</p>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul>
           <li>Nom commercial&nbsp;: InMotion Performance</li>
           <li>Forme juridique&nbsp;: micro-entreprise (entrepreneur individuel)</li>
           <li>Responsable de la publication&nbsp;: Lionel Jouannaud</li>
@@ -34,14 +34,14 @@ export default function MentionsLegalesPage() {
 
       <LegalSection heading="Hébergeur">
         <p>Le site est hébergé par&nbsp;:</p>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul>
           <li>Vercel Inc.</li>
           <li>340 S Lemon Ave #4133, Walnut, CA 91789, États-Unis</li>
           <li>
             Site&nbsp;:{" "}
             <a
               href="https://vercel.com"
-              className="font-medium text-deep underline underline-offset-2"
+             
               rel="noopener noreferrer"
               target="_blank"
             >

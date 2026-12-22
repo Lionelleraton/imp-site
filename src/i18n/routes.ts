@@ -13,8 +13,6 @@ export type RouteKey =
   | "about"
   | "pricing"
   | "quote"
-  | "clientArea"
-  | "clientGallery"
   | "legalNotice"
   | "terms"
   | "privacy";
@@ -28,8 +26,6 @@ export const ROUTES: Record<RouteKey, { fr: string; en: string | null }> = {
   about: { fr: "/a-propos", en: "/en/about" },
   pricing: { fr: "/tarifs", en: "/en/pricing" },
   quote: { fr: "/devis", en: "/en/quote" },
-  clientArea: { fr: "/services/photo/galerie", en: "/en/client-area" },
-  clientGallery: { fr: "/services/photo/galerie/[code]", en: "/en/client-area/[code]" },
   legalNotice: { fr: "/mentions-legales", en: null },
   terms: { fr: "/cgu", en: null },
   privacy: { fr: "/confidentialite", en: null },
@@ -49,10 +45,7 @@ const THEME_SLUGS_FR: Record<string, string> = Object.fromEntries(
   Object.entries(THEME_SLUGS).map(([fr, en]) => [en, fr]),
 );
 
-/** Codes réservés sous l'espace client (pages qui ne sont pas des galeries). */
-const RESERVED_GALLERY_CODES = new Set(["admin"]);
-
-export type RouteParams = { slug?: string; code?: string };
+export type RouteParams = { slug?: string };
 
 /**
  * Chemin d'une page dans une langue. Pour `theme`, `slug` est le slug français.
@@ -63,9 +56,7 @@ export function pathFor(key: RouteKey, lang: Lang, params: RouteParams = {}): st
   const pattern = (lang === "en" ? route.en : null) ?? route.fr;
   let slug = params.slug ?? "";
   if (key === "theme" && lang === "en") slug = THEME_SLUGS[slug] ?? slug;
-  return pattern
-    .replace("[slug]", slug)
-    .replace("[code]", encodeURIComponent(params.code ?? ""));
+  return pattern.replace("[slug]", slug);
 }
 
 export function langFromPath(pathname: string): Lang {
@@ -87,7 +78,7 @@ export function matchRoute(
     const pattern = ROUTES[key][lang];
     if (!pattern) continue;
     const regex = new RegExp(
-      "^" + pattern.replace("[slug]", "([^/]+)").replace("[code]", "([^/]+)") + "$",
+      "^" + pattern.replace("[slug]", "([^/]+)") + "$",
     );
     const m = path.match(regex);
     if (!m) continue;
@@ -96,11 +87,6 @@ export function matchRoute(
       const slug = lang === "en" ? THEME_SLUGS_FR[raw] : raw in THEME_SLUGS ? raw : undefined;
       if (!slug) return null;
       return { key, lang, params: { slug } };
-    }
-    if (key === "clientGallery") {
-      const code = decodeURIComponent(m[1]);
-      if (RESERVED_GALLERY_CODES.has(code.toLowerCase())) return null;
-      return { key, lang, params: { code } };
     }
     return { key, lang, params: {} };
   }

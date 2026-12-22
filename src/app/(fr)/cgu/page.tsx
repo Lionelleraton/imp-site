@@ -61,7 +61,7 @@ export default function CguPage() {
           dans notre{" "}
           <a
             href="/confidentialite"
-            className="font-medium text-deep underline underline-offset-2"
+           
           >
             politique de confidentialité
           </a>

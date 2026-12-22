@@ -45,6 +45,10 @@ export type QuoteFormText = {
   disclaimerStrong: string;
   disclaimer: string;
   chooseFirst: string;
+  missing: string;
+  kmPlaceholder: string;
+  travelIncluded: string;
+  barLabel: string;
   sendFailed: string;
   network: string;
   success: { label: string; title: string; before: string; after: string };
@@ -55,7 +59,7 @@ export type QuoteDict = {
     metaTitle: string;
     metaDescription: string;
     eyebrow: string;
-    title: string;
+    titleHtml: string;
     intro: string;
     noticeStrong: string;
     notice: string;
@@ -68,14 +72,14 @@ export const quote: Record<Lang, QuoteDict> = {
     page: {
       metaTitle: "Devis photo en ligne, estimez votre prestation",
       metaDescription:
-        "Estimez en 1 minute le prix d'un photographe outdoor, sport et événementiel : choisissez votre formule et vos options, recevez votre estimation par e-mail. Chamonix, Pays du Mont-Blanc, Annecy.",
+        "Estimez en 1 minute le prix d'un photographe outdoor, sport et événementiel basé à Chamonix Mont-Blanc : choisissez votre formule et vos options, recevez votre estimation par e-mail.",
       eyebrow: "Simulateur d'estimation · sans engagement",
-      title: "Estimez votre devis",
+      titleHtml: "Estimez <em>votre devis</em>",
       intro:
         "Choisissez votre formule et vos options : le montant se calcule en direct. Laissez vos coordonnées et recevez votre estimation par e-mail. Je reviens vers vous sous 24 h ouvrées pour établir le devis définitif ensemble.",
       noticeStrong: "Ceci est une estimation indicative",
       notice:
-        ", pas un devis définitif. Le montant peut varier selon les contraintes réelles (durée, déplacement, droits…) ; je confirme toujours le devis final avec vous avant toute réservation.",
+        ", pas un devis définitif. Le montant peut varier selon les contraintes réelles (durée, déplacement, droits) ; je confirme toujours le devis final avec vous avant toute réservation.",
     },
     form: {
       step1: "1 · Votre formule",
@@ -124,7 +128,11 @@ export const quote: Record<Lang, QuoteDict> = {
       disclaimerStrong: "Estimation indicative, pas un devis définitif.",
       disclaimer:
         "Le devis final vous est confirmé sous 24 h ouvrées. Remontées, hébergement et repas éventuels facturés au réel.",
-      chooseFirst: "Choisissez d'abord une formule.",
+      chooseFirst: "Choisissez d'abord une formule à l'étape 1.",
+      missing: "Indiquez votre nom et votre e-mail pour recevoir l'estimation.",
+      kmPlaceholder: "ex. 320",
+      travelIncluded: "30 km inclus",
+      barLabel: "Voir le détail de l'estimation",
       sendFailed: "Envoi impossible pour le moment.",
       network: "Erreur réseau. Réessayez dans un instant.",
       success: {
@@ -140,14 +148,14 @@ export const quote: Record<Lang, QuoteDict> = {
     page: {
       metaTitle: "Online photo quote, estimate your shoot",
       metaDescription:
-        "Estimate the cost of an outdoor, sports and event photographer in 1 minute: choose your package and options, receive your estimate by email. Chamonix, Mont-Blanc area, Annecy, French Alps.",
+        "Estimate the cost of an outdoor, sports and event photographer based in Chamonix Mont-Blanc in 1 minute: choose your package and options, receive your estimate by email.",
       eyebrow: "Estimate simulator · no commitment",
-      title: "Estimate your quote",
+      titleHtml: "Estimate <em>your quote</em>",
       intro:
         "Choose your package and options: the amount updates live. Leave your details and receive your estimate by email. I get back to you within 24 working hours to draw up the final quote together.",
       noticeStrong: "This is an indicative estimate",
       notice:
-        ", not a final quote. The amount may change with the real constraints (duration, travel, usage rights…); I always confirm the final quote with you before any booking.",
+        ", not a final quote. The amount may change with the real constraints (duration, travel, usage rights); I always confirm the final quote with you before any booking.",
     },
     form: {
       step1: "1 · Your package",
@@ -196,7 +204,11 @@ export const quote: Record<Lang, QuoteDict> = {
       disclaimerStrong: "Indicative estimate, not a final quote.",
       disclaimer:
         "The final quote is confirmed within 24 working hours. Lift passes, accommodation and meals, if any, are charged at cost.",
-      chooseFirst: "Please choose a package first.",
+      chooseFirst: "Please choose a package in step 1 first.",
+      missing: "Please enter your name and email to receive the estimate.",
+      kmPlaceholder: "e.g. 320",
+      travelIncluded: "30 km included",
+      barLabel: "See the estimate details",
       sendFailed: "Sending is not possible right now.",
       network: "Network error. Please try again in a moment.",
       success: {

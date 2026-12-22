@@ -30,7 +30,7 @@ export function buildLlmsTxt(): string {
 
 ## English
 
-${CONTACT.founder} photographs brand campaigns, athletes in action, products in real conditions, social media content, races and brand events, in Chamonix, the Mont-Blanc area, Annecy and across the Alps. He has the fitness to follow athletes trail running, hiking, ski touring, cross-country skiing and on multi-day treks, camera gear on his back. Delivery times depend on each project and are agreed in the quote.
+${CONTACT.founder} photographs brand campaigns, athletes in action, products in real conditions, social media content, races and brand events. Based in Chamonix Mont-Blanc, he works across the Alps and all over the world. He has the fitness to follow athletes trail running, hiking, cross-country skiing, ski touring, climbing and on multi-day treks, camera gear on his back. Delivery times depend on each project and are agreed in the quote.
 
 ### Experience
 

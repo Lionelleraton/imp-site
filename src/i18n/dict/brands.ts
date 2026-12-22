@@ -1,39 +1,46 @@
 // Textes de la page « Marques & agences ».
 // Dans la FAQ, `{product}`, `{day}` et `{km}` sont remplacés par les prix de la grille.
+// Les champs « Html » contiennent un <em> pour la partie en italique fine.
 
 import type { Lang } from "../config.ts";
 
 type Item = { title: string; body: string };
 type Faq = { q: string; a: string };
 type Case = { series: string; brand: string };
+type Six<T> = [T, T, T, T, T, T];
 
 export type BrandsDict = {
   metaTitle: string;
   metaDescription: string;
   eyebrow: string;
-  title: string;
+  titleHtml: string;
   intro: string;
-  produce: { title: string; items: [Item, Item, Item, Item, Item] };
-  field: { title: string; intro: string; items: [string, string, string, string, string] };
-  process: { title: string; steps: [Item, Item, Item, Item, Item, Item] };
-  rights: { title: string; body: string; licence: string };
-  references: { title: string; intro: string; seeSeries: string; lines: Record<string, string> };
+  quote: string;
+  seeBrandShoots: string;
+  produce: { label: string; titleHtml: string; alt: string; items: [Item, Item, Item, Item, Item] };
+  field: { label: string; titleHtml: string; intro: string; items: Six<string> };
+  process: { label: string; titleHtml: string; steps: Six<Item> };
+  rights: { label: string; body: string; licence: string; licenceStrong: string };
+  references: { label: string; titleHtml: string; intro: string; lines: Record<string, string> };
   cases: [Case, Case, Case, Case];
-  faq: { title: string; items: [Faq, Faq, Faq, Faq, Faq, Faq, Faq] };
-  cta: { title: string; body: string; quote: string; contact: string };
+  faq: { label: string; titleHtml: string; items: [Faq, Faq, Faq, Faq, Faq, Faq, Faq] };
 };
 
 export const brands: Record<Lang, BrandsDict> = {
   fr: {
-    metaTitle: "Photographe pour marques outdoor et agences · Chamonix, Alpes",
+    metaTitle: "Photographe pour marques outdoor et agences · Chamonix Mont-Blanc",
     metaDescription:
-      "Photographe outdoor pour les marques et les agences, basé à Chamonix : campagnes, athlètes en action, produits en conditions réelles, contenus pour les réseaux sociaux. Bilingue français et anglais.",
+      "Photographe outdoor pour les marques et les agences, basé à Chamonix Mont-Blanc, partout dans le monde : campagnes, athlètes en action, produits en conditions réelles, contenus pour les réseaux sociaux. Bilingue français et anglais.",
     eyebrow: "Marques & agences",
-    title: "Photographe outdoor pour les marques et les agences",
+    titleHtml: "Photographe outdoor <em>pour les marques</em>",
     intro:
-      "Basé à Chamonix, au cœur des Alpes, je photographie vos produits et vos athlètes là où ils sont utilisés : en montagne, sur les sentiers et sur la neige. Je travaille en français et en anglais, avec les marques comme avec les agences qui les accompagnent.",
+      "Basé à Chamonix Mont-Blanc, je photographie vos produits et vos athlètes là où ils sont utilisés, dans les Alpes comme partout dans le monde : en montagne, sur les sentiers et sur la neige. Je travaille en français et en anglais, avec les marques comme avec les agences qui les accompagnent.",
+    quote: "Estimer mon devis",
+    seeBrandShoots: "Voir les shootings de marque",
     produce: {
-      title: "Ce que je produis",
+      label: "01 · Ce que je produis",
+      titleHtml: "Des images <em>prises sur le terrain</em>",
+      alt: "Coureuse en casquette Mynéral face au soleil, sommets enneigés",
       items: [
         {
           title: "Campagnes",
@@ -58,13 +65,15 @@ export const brands: Record<Lang, BrandsDict> = {
       ],
     },
     field: {
-      title: "Sur le terrain",
+      label: "02 · Sur le terrain",
+      titleHtml: "Je monte <em>avec vous</em>",
       intro:
-        "J'ai le niveau physique pour suivre vos athlètes et vos équipes, matériel photo sur le dos, dans ces pratiques :",
-      items: ["Trail", "Randonnée", "Ski de randonnée", "Ski de fond", "Itinérance sur plusieurs jours"],
+        "J'ai le niveau physique pour suivre vos athlètes, vos équipes et vos invités, matériel photo sur le dos, dans ces pratiques :",
+      items: ["Trail", "Randonnée", "Ski de fond", "Ski de randonnée", "Escalade", "Itinérance sur plusieurs jours"],
     },
     process: {
-      title: "Déroulé d'un projet",
+      label: "03 · Déroulé d'un projet",
+      titleHtml: "Du brief <em>à la livraison</em>",
       steps: [
         { title: "Brief", body: "Vous me présentez le produit, le public visé et les usages prévus des images." },
         { title: "Repérage", body: "Je choisis les lieux selon la lumière, l'accès et ce que vous voulez montrer." },
@@ -81,15 +90,15 @@ export const brands: Record<Lang, BrandsDict> = {
       ],
     },
     rights: {
-      title: "Droits d'utilisation",
+      label: "04 · Droits d'utilisation",
       body: "Les droits pour votre communication sont inclus : site, réseaux sociaux et presse, en France, pendant 2 ans.",
-      licence:
-        "Pour la publicité, le print, le catalogue ou l'affichage, une licence est proposée en option : +30 % du prix de la formule.",
+      licence: "Pour la publicité, le print, le catalogue ou l'affichage, une licence est proposée en option :",
+      licenceStrong: "+30 % du prix de la formule",
     },
     references: {
-      title: "Références",
-      intro: "Marques, agences et fédérations avec lesquelles j'ai travaillé :",
-      seeSeries: "Voir la série",
+      label: "05 · Références",
+      titleHtml: "Ils m'ont fait <em>confiance</em>",
+      intro: "Marques, agences et fédérations avec lesquelles j'ai travaillé.",
       // Une ligne par référence, dans les mots de Lionel (21/12/2026).
       lines: {
         Rossignol: "Social runs et shooting en boutique",
@@ -104,25 +113,14 @@ export const brands: Record<Lang, BrandsDict> = {
       },
     },
     cases: [
-      {
-        series: "myneral",
-        brand: "Mynéral",
-      },
-      {
-        series: "rossignol",
-        brand: "Rossignol",
-      },
-      {
-        series: "syncrom",
-        brand: "Syncrom",
-      },
-      {
-        series: "nordic-monster-test",
-        brand: "Nordic Monster Test",
-      },
+      { series: "myneral", brand: "Mynéral" },
+      { series: "rossignol", brand: "Rossignol" },
+      { series: "syncrom", brand: "Syncrom" },
+      { series: "nordic-monster-test", brand: "Nordic Monster Test" },
     ],
     faq: {
-      title: "Questions fréquentes",
+      label: "06 · Questions fréquentes",
+      titleHtml: "Vos <em>questions</em>",
       items: [
         {
           q: "Combien coûte un shooting pour une marque ?",
@@ -134,7 +132,7 @@ export const brands: Record<Lang, BrandsDict> = {
         },
         {
           q: "Vous déplacez-vous en dehors de Chamonix ?",
-          a: "Oui. Les 30 premiers kilomètres sont inclus, puis le déplacement est facturé {km} par kilomètre aller-retour depuis Chamonix. Hébergement et remontées mécaniques sont facturés au réel si la mission l'exige.",
+          a: "Oui, partout dans le monde. Les 30 premiers kilomètres sont inclus, puis le déplacement est facturé {km} par kilomètre aller-retour depuis Chamonix. Hébergement et remontées mécaniques sont facturés au réel si la mission l'exige.",
         },
         {
           q: "Que se passe-t-il en cas de mauvais temps ?",
@@ -142,7 +140,7 @@ export const brands: Record<Lang, BrandsDict> = {
         },
         {
           q: "Pouvez-vous suivre des athlètes en altitude ou sur plusieurs jours ?",
-          a: "Oui. J'ai le niveau physique pour suivre en trail, en randonnée, en ski de randonnée, en ski de fond et en itinérance sur plusieurs jours, avec mon matériel photo.",
+          a: "Oui. J'ai le niveau physique pour suivre en trail, en randonnée, en ski de fond, en ski de randonnée, en escalade et en itinérance sur plusieurs jours, avec mon matériel photo.",
         },
         {
           q: "Travaillez-vous en anglais avec des agences étrangères ?",
@@ -154,23 +152,21 @@ export const brands: Record<Lang, BrandsDict> = {
         },
       ],
     },
-    cta: {
-      title: "Un projet pour votre marque ?",
-      body: "Estimez votre budget en ligne ou écrivez-moi directement pour en parler.",
-      quote: "Faire mon devis",
-      contact: "Me contacter",
-    },
   },
   en: {
-    metaTitle: "Outdoor photographer for brands and agencies · Chamonix, French Alps",
+    metaTitle: "Outdoor photographer for brands and agencies · Chamonix Mont-Blanc",
     metaDescription:
-      "Outdoor photographer for brands and agencies, based in Chamonix in the French Alps: campaigns, athletes in action, products in real conditions, social media content. Fluent in English and French.",
+      "Outdoor photographer for brands and agencies, based in Chamonix Mont-Blanc and working worldwide: campaigns, athletes in action, products in real conditions, social media content. Fluent in English and French.",
     eyebrow: "Brands & agencies",
-    title: "Outdoor photographer for brands and agencies",
+    titleHtml: "Outdoor photographer <em>for brands</em>",
     intro:
-      "Based in Chamonix, in the heart of the Alps, I photograph your products and athletes where they are used: in the mountains, on the trails and on the snow. I work in English and French, with brands and with the agencies that support them.",
+      "Based in Chamonix Mont-Blanc, I photograph your products and athletes where they are used, in the Alps and all over the world: in the mountains, on the trails and on the snow. I work in English and French, with brands and with the agencies that support them.",
+    quote: "Get an estimate",
+    seeBrandShoots: "See the brand shoots",
     produce: {
-      title: "What I produce",
+      label: "01 · What I produce",
+      titleHtml: "Images <em>shot in the field</em>",
+      alt: "Runner in a Mynéral cap facing the sun, snowy peaks",
       items: [
         { title: "Campaigns", body: "Brand imagery for your launches, catalogues and website, shot outdoors." },
         { title: "Athletes in action", body: "Your ambassadors photographed mid-effort, at the pace of their sport." },
@@ -189,13 +185,15 @@ export const brands: Record<Lang, BrandsDict> = {
       ],
     },
     field: {
-      title: "In the field",
+      label: "02 · In the field",
+      titleHtml: "I climb <em>with you</em>",
       intro:
-        "I have the fitness to keep up with your athletes and teams, camera gear on my back, in these activities:",
-      items: ["Trail running", "Hiking", "Ski touring", "Cross-country skiing", "Multi-day trekking"],
+        "I have the fitness to keep up with your athletes, teams and guests, camera gear on my back, in these activities:",
+      items: ["Trail running", "Hiking", "Cross-country skiing", "Ski touring", "Climbing", "Multi-day trekking"],
     },
     process: {
-      title: "How a project runs",
+      label: "03 · How a project runs",
+      titleHtml: "From brief <em>to delivery</em>",
       steps: [
         { title: "Brief", body: "You present the product, the target audience and how the images will be used." },
         { title: "Scouting", body: "I choose locations for the light, the access and what you want to show." },
@@ -209,15 +207,15 @@ export const brands: Record<Lang, BrandsDict> = {
       ],
     },
     rights: {
-      title: "Usage rights",
+      label: "04 · Usage rights",
       body: "Rights for your communication are included: website, social media and press, in France, for 2 years.",
-      licence:
-        "For advertising, print, catalogues or billboards, a licence is available as an option: +30% of the package price.",
+      licence: "For advertising, print, catalogues or billboards, a licence is available as an option:",
+      licenceStrong: "+30% of the package price",
     },
     references: {
-      title: "References",
-      intro: "Brands, agencies and federations I have worked with:",
-      seeSeries: "See the series",
+      label: "05 · References",
+      titleHtml: "They <em>trusted me</em>",
+      intro: "Brands, agencies and federations I have worked with.",
       lines: {
         Rossignol: "Social runs and an in-store shoot",
         Mynéral: "Outdoor shoot for the caps",
@@ -231,25 +229,14 @@ export const brands: Record<Lang, BrandsDict> = {
       },
     },
     cases: [
-      {
-        series: "myneral",
-        brand: "Mynéral",
-      },
-      {
-        series: "rossignol",
-        brand: "Rossignol",
-      },
-      {
-        series: "syncrom",
-        brand: "Syncrom",
-      },
-      {
-        series: "nordic-monster-test",
-        brand: "Nordic Monster Test",
-      },
+      { series: "myneral", brand: "Mynéral" },
+      { series: "rossignol", brand: "Rossignol" },
+      { series: "syncrom", brand: "Syncrom" },
+      { series: "nordic-monster-test", brand: "Nordic Monster Test" },
     ],
     faq: {
-      title: "Frequently asked questions",
+      label: "06 · Frequently asked questions",
+      titleHtml: "Your <em>questions</em>",
       items: [
         {
           q: "How much does a brand shoot cost?",
@@ -261,7 +248,7 @@ export const brands: Record<Lang, BrandsDict> = {
         },
         {
           q: "Do you travel outside Chamonix?",
-          a: "Yes. The first 30 km are included, then travel is charged {km} per kilometre, return trip from Chamonix. Accommodation and lift passes are charged at cost when the assignment requires it.",
+          a: "Yes, anywhere in the world. The first 30 km are included, then travel is charged {km} per kilometre, return trip from Chamonix. Accommodation and lift passes are charged at cost when the assignment requires it.",
         },
         {
           q: "What happens in bad weather?",
@@ -269,7 +256,7 @@ export const brands: Record<Lang, BrandsDict> = {
         },
         {
           q: "Can you follow athletes at altitude or over several days?",
-          a: "Yes. I have the fitness to follow trail running, hiking, ski touring, cross-country skiing and multi-day treks, carrying my camera gear.",
+          a: "Yes. I have the fitness to follow trail running, hiking, cross-country skiing, ski touring, climbing and multi-day treks, carrying my camera gear.",
         },
         {
           q: "Do you work in English with agencies abroad?",
@@ -280,12 +267,6 @@ export const brands: Record<Lang, BrandsDict> = {
           a: "They depend on the project: number of images, editing required, your campaign schedule. The timeframe is agreed with you when we set the quote.",
         },
       ],
-    },
-    cta: {
-      title: "A project for your brand?",
-      body: "Estimate your budget online or write to me directly to talk it through.",
-      quote: "Get my quote",
-      contact: "Contact me",
     },
   },
 };

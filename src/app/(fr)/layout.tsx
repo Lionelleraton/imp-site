@@ -1,4 +1,3 @@
-import "../globals.css";
 import RootDocument from "@/site/RootDocument";
 import { rootMetadata } from "@/site/root-metadata";
 
