@@ -67,7 +67,8 @@ const COPY: Record<Lang, Record<string, ThemeCopy>> = {
     },
     evenementiel: {
       title: "Événementiel",
-      description: "Retour des champions : la scène, le public et les dédicaces.",
+      description:
+        "Le Retour des champions, avec la scène, le public et les dédicaces, et un événement de marque.",
       seoSubject: "événementiel",
     },
     "montagne-faune": {
@@ -102,7 +103,8 @@ const COPY: Record<Lang, Record<string, ThemeCopy>> = {
     },
     evenementiel: {
       title: "Events",
-      description: "Return of the champions: the stage, the crowd and the signing sessions.",
+      description:
+        "The Return of the champions, with the stage, the crowd and the signing sessions, and a brand event.",
       seoSubject: "Event",
     },
     "montagne-faune": {
@@ -113,28 +115,34 @@ const COPY: Record<Lang, Record<string, ThemeCopy>> = {
   },
 };
 
-const SERIES_TITLES: Record<string, string> = {
-  myneral: "Mynéral",
-  rossignol: "Rossignol",
-  syncrom: "Syncrom",
-  "nordic-monster-test": "Nordic Monster Test",
+/** Titres des séries. `shoot` : séance pour une marque (texte alternatif « Shooting X, photo n »). */
+const SERIES: Record<string, { title: Record<Lang, string>; shoot: boolean }> = {
+  myneral: { title: { fr: "Mynéral", en: "Mynéral" }, shoot: true },
+  rossignol: { title: { fr: "Rossignol", en: "Rossignol" }, shoot: true },
+  syncrom: { title: { fr: "Syncrom", en: "Syncrom" }, shoot: true },
+  "nordic-monster-test": { title: { fr: "Nordic Monster Test", en: "Nordic Monster Test" }, shoot: true },
+  "retour-des-champions": {
+    title: { fr: "Retour des champions", en: "Return of the champions" },
+    shoot: false,
+  },
+  "evenement-de-marque": { title: { fr: "Événement de marque", en: "Brand event" }, shoot: false },
 };
 
 const TEXT: Record<
   Lang,
   {
-    alt: (subject: string, n: number, isSeries: boolean) => string;
+    alt: (subject: string, n: number, shoot: boolean) => string;
     seoTitle: (subject: string) => string;
     seoDescription: (description: string) => string;
   }
 > = {
   fr: {
-    alt: (subject, n, isSeries) => (isSeries ? `Shooting ${subject}, photo ${n}` : `${subject}, photo ${n}`),
+    alt: (subject, n, shoot) => (shoot ? `Shooting ${subject}, photo ${n}` : `${subject}, photo ${n}`),
     seoTitle: (subject) => `Photographe ${subject} | InMotion Performance`,
     seoDescription: (d) => `${d} Photographe basé à Chamonix Mont-Blanc, partout dans le monde.`,
   },
   en: {
-    alt: (subject, n, isSeries) => (isSeries ? `${subject} shoot, photo ${n}` : `${subject}, photo ${n}`),
+    alt: (subject, n, shoot) => (shoot ? `${subject} shoot, photo ${n}` : `${subject}, photo ${n}`),
     seoTitle: (subject) => `${subject} photographer | InMotion Performance`,
     seoDescription: (d) => `${d} Photographer based in Chamonix Mont-Blanc, working worldwide.`,
   },
@@ -153,14 +161,15 @@ function buildTheme(
   const byFile = new Map<string, PortfolioPhoto>();
 
   const series: PortfolioSeries[] = source.series.map(({ key }) => {
-    const title = SERIES_TITLES[key] ?? null;
+    const known = SERIES[key];
+    const title = known?.title[lang] ?? null;
     const photos = bySeries[key].map((raw, i) => {
       const photo: PortfolioPhoto = {
         src: raw.src,
         width: raw.width,
         height: raw.height,
         color: raw.color,
-        alt: text.alt(title ?? copy.title, i + 1, title !== null),
+        alt: text.alt(title ?? copy.title, i + 1, known?.shoot ?? false),
       };
       byFile.set(raw.file, photo);
       return photo;

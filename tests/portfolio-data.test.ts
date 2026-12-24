@@ -33,10 +33,10 @@ test("the second theme is the biathlon training camp", () => {
 
 test("photo counts match the spec", () => {
   const counts = PORTFOLIO_THEMES.map((t) => t.photos.length);
-  assert.deepEqual(counts, [48, 20, 18, 42, 7, 22]);
+  assert.deepEqual(counts, [48, 20, 18, 42, 18, 22]);
   assert.equal(
     counts.reduce((a, b) => a + b, 0),
-    157,
+    168,
   );
 });
 
@@ -55,6 +55,35 @@ test("marques series order and counts", () => {
     marques.series.map((s) => s.title),
     ["Mynéral", "Rossignol", "Syncrom", "Nordic Monster Test"],
   );
+});
+
+test("événementiel: the Retour des champions, then the brand event", () => {
+  const fr = getTheme("evenementiel");
+  assert.ok(fr);
+  assert.deepEqual(
+    fr.series.map((s) => s.key),
+    ["retour-des-champions", "evenement-de-marque"],
+  );
+  assert.deepEqual(
+    fr.series.map((s) => s.photos.length),
+    [7, 11],
+  );
+  assert.deepEqual(
+    fr.series.map((s) => s.title),
+    ["Retour des champions", "Événement de marque"],
+  );
+  assert.equal(fr.series[0].photos[0].alt, "Retour des champions, photo 1");
+  assert.equal(fr.series[1].photos[10].alt, "Événement de marque, photo 11");
+  assert.match(fr.description, /événement de marque/);
+
+  const en = getTheme("events", "en");
+  assert.ok(en);
+  assert.deepEqual(
+    en.series.map((s) => s.title),
+    ["Return of the champions", "Brand event"],
+  );
+  assert.equal(en.series[1].photos[0].alt, "Brand event, photo 1");
+  assert.match(en.description, /brand event/);
 });
 
 test("every photo file exists", () => {

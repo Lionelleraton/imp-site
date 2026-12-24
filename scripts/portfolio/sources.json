@@ -223,7 +223,7 @@
       ],
       "series": [
         {
-          "key": "main",
+          "key": "retour-des-champions",
           "files": [
             "DSC04580.jpg",
             "DSC04498.jpg",
@@ -232,6 +232,23 @@
             "DSC04506.jpg",
             "DSC04173.jpg",
             "DSC04617-2.jpg"
+          ]
+        },
+        {
+          "key": "evenement-de-marque",
+          "dir": "/Users/lioneljouannaud/Desktop/EVENEMENTIEL",
+          "files": [
+            "DSC06408.jpg",
+            "DSC06451.jpg",
+            "DSC06420.jpg",
+            "DSC06431.jpg",
+            "DSC06427.jpg",
+            "DSC06393.jpg",
+            "DSC06401-Dupliquer.jpg",
+            "DSC06375.jpg",
+            "DSC06573.jpg",
+            "DSC06736.jpg",
+            "DSC06759.jpg"
           ]
         }
       ]

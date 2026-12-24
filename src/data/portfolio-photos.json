@@ -918,7 +918,7 @@
     ]
   },
   "evenementiel": {
-    "main": [
+    "retour-des-champions": [
       {
         "file": "DSC04580.jpg",
         "src": "/portfolio/evenementiel/01.jpg",
@@ -967,6 +967,85 @@
         "width": 2000,
         "height": 1125,
         "color": "#8b4d54"
+      }
+    ],
+    "evenement-de-marque": [
+      {
+        "file": "DSC06408.jpg",
+        "src": "/portfolio/evenementiel/08.jpg",
+        "width": 2000,
+        "height": 1125,
+        "color": "#45647e"
+      },
+      {
+        "file": "DSC06451.jpg",
+        "src": "/portfolio/evenementiel/09.jpg",
+        "width": 1125,
+        "height": 2000,
+        "color": "#603932"
+      },
+      {
+        "file": "DSC06420.jpg",
+        "src": "/portfolio/evenementiel/10.jpg",
+        "width": 1125,
+        "height": 2000,
+        "color": "#35414e"
+      },
+      {
+        "file": "DSC06431.jpg",
+        "src": "/portfolio/evenementiel/11.jpg",
+        "width": 1125,
+        "height": 2000,
+        "color": "#2d1e20"
+      },
+      {
+        "file": "DSC06427.jpg",
+        "src": "/portfolio/evenementiel/12.jpg",
+        "width": 1125,
+        "height": 2000,
+        "color": "#83868b"
+      },
+      {
+        "file": "DSC06393.jpg",
+        "src": "/portfolio/evenementiel/13.jpg",
+        "width": 1125,
+        "height": 2000,
+        "color": "#42505d"
+      },
+      {
+        "file": "DSC06401-Dupliquer.jpg",
+        "src": "/portfolio/evenementiel/14.jpg",
+        "width": 1125,
+        "height": 2000,
+        "color": "#5d656c"
+      },
+      {
+        "file": "DSC06375.jpg",
+        "src": "/portfolio/evenementiel/15.jpg",
+        "width": 2000,
+        "height": 1125,
+        "color": "#707170"
+      },
+      {
+        "file": "DSC06573.jpg",
+        "src": "/portfolio/evenementiel/16.jpg",
+        "width": 1125,
+        "height": 2000,
+        "color": "#33302e"
+      },
+      {
+        "file": "DSC06736.jpg",
+        "src": "/portfolio/evenementiel/17.jpg",
+        "width": 2000,
+        "height": 1125,
+        "color": "#413b31"
+      },
+      {
+        "file": "DSC06759.jpg",
+        "src": "/portfolio/evenementiel/18.jpg",
+        "width": 1124,
+        "height": 2000,
+        "color": "#685d5d"
       }
     ]
   },

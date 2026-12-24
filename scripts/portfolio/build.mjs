@@ -1,6 +1,7 @@
 // Génère les copies web du portfolio à partir des originaux de Lionel.
 // Usage : npm run portfolio:build
 // Entrée : scripts/portfolio/sources.json (dossier source + répartition par thème).
+// Une série peut indiquer son propre dossier (« dir ») ; sinon, le dossier source commun.
 // Sorties : public/portfolio/<slug>/<nn>.jpg et src/data/portfolio-photos.json.
 // Les originaux ne sont jamais modifiés.
 
@@ -19,6 +20,7 @@ const QUALITY = 82;
 
 const sources = JSON.parse(readFileSync(SOURCES, "utf8"));
 const sourceDir = process.env.PORTFOLIO_SOURCE_DIR || sources.sourceDir;
+const sourcePath = (series, file) => path.join(series.dir ?? sourceDir, file);
 
 // Vérifications avant de toucher au dossier de sortie.
 const seen = new Map();
@@ -26,9 +28,10 @@ const problems = [];
 for (const theme of sources.themes) {
   for (const series of theme.series) {
     for (const file of series.files) {
-      if (seen.has(file)) problems.push(`en double : ${file} (${seen.get(file)} et ${theme.slug})`);
-      seen.set(file, theme.slug);
-      if (!existsSync(path.join(sourceDir, file))) problems.push(`introuvable : ${file}`);
+      const src = sourcePath(series, file);
+      if (seen.has(src)) problems.push(`en double : ${file} (${seen.get(src)} et ${theme.slug})`);
+      seen.set(src, theme.slug);
+      if (!existsSync(src)) problems.push(`introuvable : ${src}`);
     }
   }
   const files = theme.series.flatMap((s) => s.files);
@@ -58,7 +61,7 @@ for (const theme of sources.themes) {
     for (const file of series.files) {
       n += 1;
       const name = `${String(n).padStart(2, "0")}.jpg`;
-      const { data, info } = await sharp(path.join(sourceDir, file))
+      const { data, info } = await sharp(sourcePath(series, file))
         .rotate()
         .resize({ width: MAX_SIDE, height: MAX_SIDE, fit: "inside", withoutEnlargement: true })
         .toColorspace("srgb")
