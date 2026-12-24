@@ -33,10 +33,10 @@ test("the second theme is the biathlon training camp", () => {
 
 test("photo counts match the spec", () => {
   const counts = PORTFOLIO_THEMES.map((t) => t.photos.length);
-  assert.deepEqual(counts, [48, 20, 18, 42, 18, 22]);
+  assert.deepEqual(counts, [48, 20, 18, 41, 18, 22]);
   assert.equal(
     counts.reduce((a, b) => a + b, 0),
-    168,
+    167,
   );
 });
 
@@ -49,7 +49,7 @@ test("marques series order and counts", () => {
   );
   assert.deepEqual(
     marques.series.map((s) => s.photos.length),
-    [15, 16, 7, 4],
+    [15, 16, 6, 4],
   );
   assert.deepEqual(
     marques.series.map((s) => s.title),

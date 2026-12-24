@@ -56,7 +56,7 @@ const HERO: { n: string; k: number; position?: string }[] = [
 const FEATURE = ["17", "12", "29", "22", "10", "07", "30", "05", "42", "37", "45", "19", "08"];
 const OFFERS: [string, string][] = [
   ["marques", "17"],
-  ["marques", "41"],
+  ["marques", "40"],
   ["biathlon-training-camp", "01"],
 ];
 const WORLD_CUP = "biathlon-coupe-du-monde";

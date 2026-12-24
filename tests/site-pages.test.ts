@@ -214,3 +214,26 @@ test("theme pages list every photo of the theme with a size, for the lightbox", 
   assert.equal(page.match(/class="gal-item"/g)?.length, 48);
   assert.doesNotMatch(page, /<img(?![^>]*width=)[^>]*>/);
 });
+
+// Les photos choisies à la main sont repérées par leur numéro dans le thème :
+// retirer une photo décale les numéros. On vérifie qu'elles montrent toujours
+// la même photo d'origine (celle que décrit leur texte alternatif).
+import photosBySlug from "../src/data/portfolio-photos.json" with { type: "json" };
+
+test("home: the hand-picked offer photos still show the same original photos", () => {
+  const manifest = photosBySlug as Record<string, Record<string, { file: string; src: string }[]>>;
+  const srcOf = (theme: string, file: string) => {
+    const found = Object.values(manifest[theme]).flat().find((p) => p.file === file);
+    assert.ok(found, `${theme}: ${file}`);
+    return found.src;
+  };
+  const picks: [string, string, string, string][] = [
+    ["Portrait d'une athlète en veste Rossignol", "Portrait of an athlete in a Rossignol jacket", "marques", "DSC06312.jpg"],
+    ["Nordic Monster Test, ambiance de l'événement", "Nordic Monster Test, the event atmosphere", "marques", "Sans titre-1.png"],
+  ];
+  for (const [fr, en, theme, file] of picks) {
+    const src = srcOf(theme, file);
+    assert.ok(html.get("/")!.includes(`src="${src}" alt="${fr}"`), `FR ${fr} → ${src}`);
+    assert.ok(html.get("/en")!.includes(`src="${src}" alt="${en}"`), `EN ${en} → ${src}`);
+  }
+});
