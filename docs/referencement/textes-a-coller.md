@@ -50,14 +50,15 @@ Portfolio : https://www.inmotionperformance.com
 
 - **Nom** : `InMotion Performance` (Google interdit d'ajouter des mots-clés dans le nom).
 - **Catégorie principale** : Photographe. Ajoute aussi une catégorie photo commerciale ou événementielle si Google en propose une.
-- **Adresse** : ne l'affiche pas. Choisis « zone desservie » : Chamonix-Mont-Blanc, Haute-Savoie, Annecy.
+- **Type d'activité** : « Prestataire de services » uniquement (pas « Magasin local »). L'adresse demandée sert à la vérification et n'est pas affichée.
+- **Zones desservies** : Chamonix-Mont-Blanc, Annecy, Haute-Savoie, Savoie.
 - **Site** : `https://www.inmotionperformance.com`
 - **Photos** : ton portrait, puis 10 à 20 photos du portfolio.
 
-**Description** (750 caractères maximum, celle-ci en fait environ 560) :
+**Description** (750 caractères maximum, celle-ci en fait 717) :
 
 ```
-Lionel Jouannaud, photographe sport, outdoor et événementiel basé à Chamonix Mont-Blanc. InMotion Performance photographie les campagnes des marques outdoor, les athlètes en action, les produits en conditions réelles, les courses et les événements, en Haute-Savoie et partout dans le monde, en français et en anglais. Photographe accrédité de l'équipe de Grande-Bretagne à la Coupe du monde de biathlon du Grand-Bornand 2026. Trail, ski de fond, ski de randonnée, escalade et itinérance : je suis les athlètes sur le terrain. Devis sur demande.
+Je suis Lionel Jouannaud, photographe sport, outdoor et événementiel basé à Chamonix Mont-Blanc. Avec InMotion Performance, je photographie les campagnes des marques outdoor, les athlètes en action, les produits en conditions réelles, les courses et les événements, en Haute-Savoie et partout dans le monde, en français comme en anglais. Photographe accrédité à la Coupe du monde de biathlon du Grand-Bornand 2026, photos publiées dans Pulsation, le magazine de la ville de Chamonix. J'ai travaillé avec Rossignol, Mynéral, Shokz, Syncrom, Moov 360, Püls Agency, la fédération britannique de biathlon et Ravanel & Co. Trail, ski de fond, ski de randonnée, escalade, itinérance : je monte avec vous. Devis sur demande.
 ```
 
 Une fois la fiche validée, Bing Places (bingplaces.com) peut l'importer en un clic.
