@@ -82,3 +82,10 @@ test("llms.txt presents the business in both languages with the contact and key 
   }
   assert.doesNotMatch(txt, /—|72\s?h/);
 });
+
+test("the hidden quotes and invoices tool is listed nowhere", () => {
+  assert.ok(!entries.some((e) => e.url.includes("facturation")), "not in the sitemap");
+  // robots.txt est public : y citer l'adresse la révélerait.
+  assert.doesNotMatch(JSON.stringify(robots()), /imp-facturation/);
+  assert.doesNotMatch(buildLlmsTxt(), /facturation/);
+});

@@ -30,6 +30,14 @@ const nextConfig: NextConfig = {
       // Les fichiers générés ne s'affichent que sous leur adresse publique :
       // Google ne doit pas indexer /_site/... (les en-têtes suivent l'adresse demandée).
       { source: `${STATIC_DIR}/:path*`, headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      // Outil caché de devis et factures : jamais indexé, jamais mis en cache.
+      ...["/imp-facturation", "/api/facturation/:path*"].map((source) => ({
+        source,
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Cache-Control", value: "no-store" },
+        ],
+      })),
       // Fiches contact : servies en vCard, le téléphone propose d'enregistrer
       // le contact. « inline » et non « attachment » : sinon l'iPhone range le
       // fichier dans Téléchargements au lieu d'ouvrir la fiche.

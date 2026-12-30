@@ -64,6 +64,10 @@ export const RIGHTS_ZONES: Record<RightsZone, Record<Lang, string>> = {
 
 const DUE_DEFAULT: Record<Lang, string> = { fr: "À réception", en: "On receipt" };
 
+export function defaultDue(lang: Lang): string {
+  return DUE_DEFAULT[lang];
+}
+
 const TERMS: Record<DocType, Record<Lang, string[]>> = {
   devis: {
     fr: [

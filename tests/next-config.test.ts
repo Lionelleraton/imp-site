@@ -60,3 +60,13 @@ test("contact cards are served as vCard, so the phone offers to save the contact
     assert.match(get("Content-Disposition") ?? "", /^inline; filename="Lionel-Jouannaud\.vcf"$/);
   }
 });
+
+test("the hidden tool is never indexed nor cached", async () => {
+  const headers = await nextConfig.headers!();
+  const find = (source: string) => headers.find((h) => h.source === source)?.headers ?? [];
+  for (const source of ["/imp-facturation", "/api/facturation/:path*"]) {
+    const h = find(source);
+    assert.ok(h.some((x) => x.key === "X-Robots-Tag" && /noindex/.test(x.value) && /nofollow/.test(x.value)), `${source}: X-Robots-Tag`);
+    assert.ok(h.some((x) => x.key === "Cache-Control" && x.value === "no-store"), `${source}: Cache-Control`);
+  }
+});
