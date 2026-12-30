@@ -3,17 +3,8 @@
 
 import { rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import { CONTACT } from "../site/contact.ts";
-import { NUMBER_LOCALE, type Lang } from "../i18n/config.ts";
 
-// Montants toujours en 2 décimales sur le PDF (format facture : « 660,00 € »).
-export function formatEuro(n: number, lang: Lang): string {
-  return new Intl.NumberFormat(NUMBER_LOCALE[lang], {
-    style: "currency",
-    currency: "EUR",
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(n);
-}
+export { formatEuro } from "./euro.ts";
 
 export const EMETTEUR = {
   name: "InMotion Performance",
