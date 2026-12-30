@@ -64,6 +64,7 @@ const rejections: [string, unknown, RegExp][] = [
   ["unknown use", { ...sample(), rights: { ...sample().rights, supports: ["cinema"] } }, /usage/i],
   ["rights without any use", { ...sample(), rights: { ...sample().rights, enabled: true, supports: [] } }, /au moins un usage/i],
   ["unknown type", { ...sample(), type: "avoir" }, /type/i],
+  ["terms too long", { ...sample(), terms: Array.from({ length: 5 }, () => "x".repeat(400)) }, /conditions sont trop longues/i],
 ];
 for (const [name, input, message] of rejections) {
   test(`a document is refused: ${name}`, () => {

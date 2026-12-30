@@ -35,6 +35,7 @@ export type FactDoc = {
 };
 
 export const MAX_LINES = 60;
+export const MAX_TERMS_CHARS = 1500;
 
 // ── Libellés des droits d'utilisation (écran et PDF) ──
 export const RIGHTS_SUPPORTS: Record<RightsSupport, Record<Lang, string>> = {
@@ -253,6 +254,8 @@ export function validateDoc(input: unknown): Result {
     .map((t) => str(t, 400))
     .filter(Boolean)
     .slice(0, 10);
+  // Les termes vont en bas de la dernière page : ils doivent y tenir.
+  if (terms.join("").length > MAX_TERMS_CHARS) return fail("Les conditions sont trop longues (1 500 caractères au plus).");
 
   return {
     ok: true,

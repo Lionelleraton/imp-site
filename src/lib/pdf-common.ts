@@ -90,3 +90,24 @@ export function drawParagraphs(
   }
   return t;
 }
+
+// Caractères de Windows-1252 hors Latin-1 que les polices standard savent dessiner.
+const CP1252_EXTRA = new Set(
+  "\u20ac\u201a\u0192\u201e\u2026\u2020\u2021\u02c6\u2030\u0160\u2039\u0152\u017d\u2018\u2019\u201c\u201d\u2022\u2013\u2014\u02dc\u2122\u0161\u203a\u0153\u017e\u0178"
+);
+
+/**
+ * Texte saisi librement (client, lignes) rendu dessinable : les caractères que
+ * les polices standard ne connaissent pas (émojis, autres alphabets) sont retirés
+ * au lieu de faire échouer le PDF.
+ */
+export function winAnsi(s: string): string {
+  return Array.from(san(s).replace(/[\t\r\n]/g, " "))
+    .filter((ch) => {
+      const c = ch.codePointAt(0)!;
+      return (c >= 0x20 && c <= 0x7e) || (c >= 0xa0 && c <= 0xff) || CP1252_EXTRA.has(ch);
+    })
+    .join("")
+    .replace(/ {2,}/g, " ")
+    .trim();
+}
