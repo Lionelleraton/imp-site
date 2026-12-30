@@ -1,18 +1,8 @@
-import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
+import { PDFDocument, StandardFonts, type PDFFont } from "pdf-lib";
 import { computeQuote, type DevisSelection } from "./devis-pricing.ts";
 import { IMP_LOGO_PATH, IMP_LOGO_VIEWBOX } from "./imp-logo-path.ts";
-import { CONTACT } from "../site/contact.ts";
 import { NUMBER_LOCALE, type Lang } from "../i18n/config.ts";
-
-// Montants toujours en 2 décimales sur le PDF (format facture : « 660,00 € »).
-function formatEuro(n: number, lang: Lang): string {
-  return new Intl.NumberFormat(NUMBER_LOCALE[lang], {
-    style: "currency",
-    currency: "EUR",
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(n);
-}
+import { A4, BG, BORDER, CM, CMR, EMETTEUR, GREY, INK, LINE, drawParagraphs, formatEuro, san } from "./pdf-common.ts";
 
 export type DevisPdfData = {
   /** Langue du PDF (celle du client). Français par défaut. */
@@ -26,17 +16,6 @@ export type DevisPdfData = {
   eventDate: string;
   place: string;
   selection: DevisSelection;
-};
-
-const EMETTEUR = {
-  name: "InMotion Performance",
-  contact: "Lionel Jouannaud",
-  address: "215 chemin des Favrands, 74400 Chamonix-Mont-Blanc",
-  email: CONTACT.email,
-  phone: "+33 6 65 62 00 84",
-  bank: "Boursorama",
-  iban: "FR76 4061 8804 1800 0405 5915 142",
-  bic: "BOUS FRPP XXX",
 };
 
 // Textes du PDF. Le français reproduit le modèle de devis de Lionel.
@@ -134,27 +113,6 @@ const PDF_TEXT: Record<
     ],
   },
 };
-
-// ── Palette (identique à la DA du site : crème + encre) ──
-const BG = rgb(0.957, 0.945, 0.91); // crème #F4F1E8
-const BORDER = rgb(0.8, 0.78, 0.72); // liseré
-const INK = rgb(0.11, 0.12, 0.12); // quasi-noir
-const GREY = rgb(0.42, 0.43, 0.44); // texte secondaire
-const LINE = rgb(0.8, 0.78, 0.72); // filets de tableau
-
-const A4 = { w: 595.28, h: 841.89 };
-const CM = 47; // marge de contenu gauche
-const CMR = A4.w - CM; // marge de contenu droite
-
-// pdf-lib (WinAnsi) ne gère pas certains caractères Unicode : on les remplace.
-function san(s: string): string {
-  return (s ?? "")
-    .replace(/[   ]/g, " ")
-    .replace(/≈/g, "~")
-    .replace(/−/g, "-")
-    .replace(/[→✓⚠]/g, "-")
-    .replace(/€/g, "€"); // € supporté par WinAnsi
-}
 
 export async function buildDevisPdf(data: DevisPdfData): Promise<Uint8Array> {
   const lang: Lang = data.lang ?? "fr";
@@ -351,54 +309,4 @@ export async function buildDevisPdf(data: DevisPdfData): Promise<Uint8Array> {
   });
 
   return doc.save();
-}
-
-// Rend une liste de paragraphes avec retour à la ligne automatique.
-function drawParagraphs(
-  page: PDFPage,
-  font: PDFFont,
-  paragraphs: string[],
-  opts: {
-    x: number;
-    fromTop: number;
-    maxWidth: number;
-    size: number;
-    lh: number;
-    color: ReturnType<typeof rgb>;
-    gap: number;
-    Y: (t: number) => number;
-  }
-) {
-  let t = opts.fromTop;
-  for (const para of paragraphs) {
-    const words = san(para).split(/\s+/);
-    let line = "";
-    for (const w of words) {
-      const test = line ? `${line} ${w}` : w;
-      if (font.widthOfTextAtSize(test, opts.size) > opts.maxWidth && line) {
-        page.drawText(line, {
-          x: opts.x,
-          y: opts.Y(t),
-          size: opts.size,
-          font,
-          color: opts.color,
-        });
-        t += opts.lh;
-        line = w;
-      } else {
-        line = test;
-      }
-    }
-    if (line) {
-      page.drawText(line, {
-        x: opts.x,
-        y: opts.Y(t),
-        size: opts.size,
-        font,
-        color: opts.color,
-      });
-      t += opts.lh;
-    }
-    t += opts.gap;
-  }
 }
