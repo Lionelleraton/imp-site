@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { SESSION_COOKIE, createSessionToken } from "../src/lib/facturation/auth.ts";
 import { emptyDoc, type DocType } from "../src/lib/facturation/document.ts";
 import { facturationHandlers } from "../src/lib/facturation/handlers.ts";
+import { HistoryUnreadable } from "../src/lib/facturation/history.ts";
 import { StoreUnavailable, memoryStore, type DocStore } from "../src/lib/facturation/store.ts";
 
 const PASSWORD = "un-mot-de-passe-de-test-assez-long";
@@ -158,6 +159,32 @@ test("documents: a storage failure gets a readable error", async () => {
     const res = await setup(broken).documents(req("GET"));
     assert.equal(res.status, 502);
     assert.match(String((await json(res)).error), /stockage/);
+  } finally {
+    console.error = original;
+  }
+});
+
+test("documents: an unreadable history file is never overwritten", async () => {
+  let writes = 0;
+  const broken: DocStore = {
+    kind: "blob-token",
+    read: async () => {
+      throw new HistoryUnreadable();
+    },
+    write: async () => {
+      writes += 1;
+    },
+  };
+  const original = console.error;
+  console.error = () => {};
+  try {
+    const h = setup(broken);
+    const list = await h.documents(req("GET"));
+    assert.equal(list.status, 500);
+    assert.match(String((await json(list)).error), /illisible/);
+    const save = await h.documents(req("POST", { doc: doc("devis", "1203") }));
+    assert.equal(save.status, 500);
+    assert.equal(writes, 0);
   } finally {
     console.error = original;
   }

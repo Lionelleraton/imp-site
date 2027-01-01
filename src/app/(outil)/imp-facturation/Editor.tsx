@@ -128,7 +128,11 @@ export default function Editor() {
       const res = await fetch(API, { cache: "no-store" });
       if (res.status === 401) return setHistory((h) => ({ ...h, state: "expired" }));
       if (res.status === 503) return setHistory((h) => ({ ...h, state: "off" }));
-      if (!res.ok) return setHistory((h) => ({ ...h, state: "error", message: "Le suivi n'a pas pu être chargé." }));
+      if (!res.ok) {
+        const info = (await res.json().catch(() => null)) as { error?: unknown } | null;
+        const message = typeof info?.error === "string" ? info.error : "Le suivi n'a pas pu être chargé.";
+        return setHistory((h) => ({ ...h, state: "error", message }));
+      }
       const body = (await res.json()) as { documents: StoredDoc[]; lastNumbers: LastNumbers };
       const before = knownRef.current;
       const after = mergeLast(readLocalLast(), body.lastNumbers);

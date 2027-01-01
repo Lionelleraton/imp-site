@@ -230,9 +230,13 @@ test("the list filters by type, period and text, newest first", () => {
   assert.deepEqual(filterDocs(docs, { text: "2621" }).map((d) => d.id), ["b"]);
 });
 
-test("a history file that is broken or partly wrong is read safely", () => {
-  assert.deepEqual(parseStoredDocs("pas du json"), []);
-  assert.deepEqual(parseStoredDocs(JSON.stringify({ documents: "x" })), []);
+test("an unreadable history file is refused instead of being read as empty", () => {
+  assert.throws(() => parseStoredDocs("pas du json"), /illisible/);
+  assert.throws(() => parseStoredDocs(JSON.stringify({ documents: "x" })), /illisible/);
+  assert.throws(() => parseStoredDocs(JSON.stringify([1, 2])), /illisible/);
+});
+
+test("entries that make no sense are skipped, the others are kept", () => {
   const good = stored("a", doc("devis", "1203"));
   const raw = JSON.stringify({
     version: 1,
@@ -241,4 +245,11 @@ test("a history file that is broken or partly wrong is read safely", () => {
   const docs = parseStoredDocs(raw);
   assert.deepEqual(docs.map((d) => d.id), ["a"]);
   assert.equal(docs[0].doc.client.name, "Rossignol");
+});
+
+test("a stored document that today's rules would refuse is kept, never dropped", () => {
+  const old = stored("old", doc("facture", "2600", { terms: ["x".repeat(2000)] }));
+  const docs = parseStoredDocs(JSON.stringify({ version: 1, documents: [old] }));
+  assert.deepEqual(docs.map((d) => d.id), ["old"]);
+  assert.equal(docs[0].doc.terms[0].length, 2000);
 });

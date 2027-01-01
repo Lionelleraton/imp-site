@@ -15,7 +15,7 @@ import {
 import { getVercelOidcToken } from "@vercel/oidc";
 
 import { pdfFileName, validateDoc } from "./document.ts";
-import { deleteDoc, lastNumbers, saveDoc, setStatus, type DocStatus } from "./history.ts";
+import { HistoryUnreadable, deleteDoc, lastNumbers, saveDoc, setStatus, type DocStatus } from "./history.ts";
 import { buildFactPdf } from "./pdf.ts";
 import { StoreConflict, StoreUnavailable, mutate, storeFromEnv, type DocStore } from "./store.ts";
 
@@ -187,6 +187,10 @@ export function facturationHandlers(overrides: Partial<HandlerEnv> = {}) {
     } catch (err) {
       if (err instanceof StoreUnavailable) return json(503, { error: "not-enabled" });
       if (err instanceof StoreConflict) return json(409, { error: "Le suivi a changé pendant l'enregistrement. Réessaie." });
+      if (err instanceof HistoryUnreadable) {
+        console.error("[facturation] fichier du suivi illisible", err);
+        return json(500, { error: "Le fichier du suivi est illisible : rien n'a été modifié. Les PDF restent disponibles." });
+      }
       console.error("[facturation] stockage", err);
       return json(502, { error: "Le stockage ne répond pas. Réessaie dans un instant." });
     }

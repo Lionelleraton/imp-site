@@ -288,25 +288,58 @@ export function serializeDocs(docs: StoredDoc[]): string {
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 const idOk = (v: unknown): v is string => typeof v === "string" && /^[\w-]{1,64}$/.test(v);
 
-/** Lit le fichier de l'historique ; ce qui est abîmé est ignoré au lieu de tout bloquer. */
+/** Le fichier existe mais ne se lit pas : on refuse d'écrire par-dessus. */
+export class HistoryUnreadable extends Error {
+  constructor() {
+    super("Le fichier du suivi est illisible.");
+    this.name = "HistoryUnreadable";
+  }
+}
+
+const num = (v: unknown) => typeof v === "number" && Number.isFinite(v);
+
+/**
+ * Forme d'un document déjà enregistré. Il a passé validateDoc quand il a été enregistré :
+ * si les règles changent plus tard, on le garde tel quel au lieu de le perdre ou de le couper.
+ */
+function storedShape(d: unknown): d is FactDoc {
+  if (!isObj(d) || (d.type !== "devis" && d.type !== "facture") || (d.lang !== "fr" && d.lang !== "en")) return false;
+  if (typeof d.number !== "string" || !isIsoDate(d.date) || typeof d.due !== "string" || typeof d.subject !== "string") return false;
+  const c = d.client;
+  if (!isObj(c) || !["name", "contact", "address", "email", "phone"].every((k) => typeof c[k] === "string")) return false;
+  if (!Array.isArray(d.lines) || !d.lines.every((l) => isObj(l) && typeof l.description === "string" && typeof l.detail === "string" && num(l.qty) && num(l.unitPrice))) return false;
+  const r = d.rights;
+  if (!isObj(r) || !Array.isArray(r.supports) || typeof r.notes !== "string") return false;
+  return Array.isArray(d.terms) && d.terms.every((t) => typeof t === "string");
+}
+
+/**
+ * Lit le fichier de l'historique. Un fichier illisible lève HistoryUnreadable (pour ne
+ * jamais repartir d'un suivi vide) ; une entrée sans queue ni tête est ignorée.
+ */
 export function parseStoredDocs(raw: string): StoredDoc[] {
   let data: unknown;
   try {
     data = JSON.parse(raw);
   } catch {
-    return [];
+    throw new HistoryUnreadable();
   }
-  if (!isObj(data) || !Array.isArray(data.documents)) return [];
+  if (!isObj(data) || !Array.isArray(data.documents)) throw new HistoryUnreadable();
   const seen = new Set<string>();
   const out: StoredDoc[] = [];
   for (const item of data.documents) {
     if (!isObj(item) || !idOk(item.id) || seen.has(item.id)) continue;
-    const valid = validateDoc(item.doc);
-    if (!valid.ok) continue;
+    // Déjà validé à l'enregistrement : on le garde à l'identique. Sinon (ancien format), validateDoc complète.
+    let doc: FactDoc | null = storedShape(item.doc) ? item.doc : null;
+    if (!doc) {
+      const valid = validateDoc(item.doc);
+      doc = valid.ok ? valid.doc : null;
+    }
+    if (!doc) continue;
     const status = item.status as DocStatus;
-    if (!STATUSES[valid.doc.type].includes(status)) continue;
+    if (!STATUSES[doc.type].includes(status)) continue;
     if (typeof item.createdAt !== "string" || typeof item.updatedAt !== "string") continue;
-    const s: StoredDoc = { id: item.id, doc: valid.doc, status, createdAt: item.createdAt, updatedAt: item.updatedAt };
+    const s: StoredDoc = { id: item.id, doc, status, createdAt: item.createdAt, updatedAt: item.updatedAt };
     if (status === "paid" && isIsoDate(item.paidAt)) s.paidAt = item.paidAt;
     if (idOk(item.quoteId)) s.quoteId = item.quoteId;
     if (idOk(item.invoiceId)) s.invoiceId = item.invoiceId;
