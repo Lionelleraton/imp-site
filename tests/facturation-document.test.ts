@@ -9,9 +9,12 @@ import {
   lineTotal,
   nextNumber,
   pdfFileName,
+  RIGHTS_SUPPORT_GROUPS,
+  RIGHTS_SUPPORTS,
   rightsParagraphs,
   validateDoc,
   type FactDoc,
+  type RightsSupport,
 } from "../src/lib/facturation/document.ts";
 import { PRESETS, presetLine } from "../src/lib/facturation/presets.ts";
 import { FORMULES } from "../src/lib/devis-pricing.ts";
@@ -95,16 +98,29 @@ test("the file name follows the IMP model", () => {
 
 test("usage rights are written out in French", () => {
   const p = rightsParagraphs(
-    { enabled: true, supports: ["social", "web", "ads"], duration: "1y", zone: "world", exclusive: false, credit: true, notes: "Pas de retouche du logo." },
+    { enabled: true, supports: ["ads", "social", "web"], duration: "1y", zone: "world", exclusive: false, credit: true, notes: "Pas de retouche du logo." },
     "fr"
   );
   assert.deepEqual(p, [
-    "Cession des droits de reproduction et de représentation des images livrées, pour les usages suivants : réseaux sociaux, site internet, publicité, y compris sponsorisée.",
-    "Durée : 1 an à compter de la livraison. Zone : monde. Sans exclusivité.",
+    "Cession des droits de reproduction et de représentation des images livrées, pour les usages suivants : réseaux sociaux (publications), site internet et blog, publicité en ligne (posts sponsorisés, bannières, vidéos).",
+    "Durée : 1 an à compter de la livraison. Zone : monde.",
+    "Cession non exclusive : le photographe reste libre d'exploiter ces images, notamment pour sa propre promotion (portfolio, site internet, réseaux sociaux, concours).",
     "Crédit photo demandé lors de la diffusion.",
     "Pas de retouche du logo.",
     "Toute autre utilisation fera l'objet d'un accord écrit.",
   ]);
+});
+
+test("exclusivity and photo credit each change the French text", () => {
+  const base = { enabled: true, supports: ["social"] as RightsSupport[], duration: "1y" as const, zone: "world" as const, notes: "" };
+  const p = rightsParagraphs({ ...base, exclusive: true, credit: false }, "fr");
+  assert.deepEqual(p.slice(2, 4), [
+    "Cession exclusive : pendant toute la durée de la cession, le photographe s'interdit de céder ces images à un autre client. Il garde le droit de les montrer pour sa propre promotion (portfolio, site internet, réseaux sociaux) après leur première diffusion par le client.",
+    "Diffusion possible sans crédit photo.",
+  ]);
+  const q = rightsParagraphs({ ...base, exclusive: false, credit: true }, "fr");
+  assert.notEqual(p[2], q[2]);
+  assert.notEqual(p[3], q[3]);
 });
 
 test("usage rights are written out in English", () => {
@@ -113,10 +129,28 @@ test("usage rights are written out in English", () => {
     "en"
   );
   assert.deepEqual(p, [
-    "Assignment of reproduction and display rights for the delivered images, for the following uses: press and PR.",
-    "Duration: the full term of copyright protection. Territory: France. Exclusive.",
+    "Assignment of reproduction and display rights for the delivered images, for the following uses: press relations (press releases, press kits).",
+    "Duration: the full term of copyright protection. Territory: France.",
+    "Exclusive: for the whole duration of the assignment, the photographer will not license these images to any other client. The photographer keeps the right to show them for self-promotion (portfolio, website, social media) once the client has first published them.",
+    "No photo credit required.",
     "Any other use requires a written agreement.",
   ]);
+});
+
+test("every usage a client may need can be ticked, in both languages", () => {
+  const ids = Object.keys(RIGHTS_SUPPORTS);
+  for (const id of ["social", "web", "ecommerce", "newsletter", "ads", "press", "pressAds", "publishing", "print", "ooh", "pos", "packaging", "video", "merch", "internal", "sales", "partners"]) {
+    assert.ok(ids.includes(id), id);
+  }
+  for (const label of Object.values(RIGHTS_SUPPORTS)) assert.ok(label.fr && label.en);
+  // Chaque usage appartient à un seul groupe de l'écran de saisie.
+  const grouped = RIGHTS_SUPPORT_GROUPS.flatMap((g) => g.supports);
+  assert.deepEqual([...grouped].sort(), [...ids].sort());
+});
+
+test("older documents with the first six usages stay valid", () => {
+  const v = validateDoc({ ...sample(), rights: { ...sample().rights, supports: ["social", "web", "ads", "press", "print", "internal"] } });
+  assert.ok(v.ok);
 });
 
 test("no rights block when usage rights are switched off", () => {
@@ -190,7 +224,10 @@ test("no long dash or underscore in the texts printed on documents", () => {
   const texts = [
     ...PRESETS.flatMap((p) => [p.label.fr, p.label.en, p.detail.fr, p.detail.en]),
     ...(["devis", "facture"] as const).flatMap((t) => [...defaultTerms(t, "fr"), ...defaultTerms(t, "en")]),
-    ...rightsParagraphs({ enabled: true, supports: ["social", "web", "ads", "press", "print", "internal"], duration: "6m", zone: "europe", exclusive: false, credit: true, notes: "" }, "fr"),
+    ...(["fr", "en"] as const).flatMap((l) => [
+      ...rightsParagraphs({ enabled: true, supports: Object.keys(RIGHTS_SUPPORTS) as RightsSupport[], duration: "6m", zone: "europe", exclusive: false, credit: true, notes: "" }, l),
+      ...rightsParagraphs({ enabled: true, supports: ["social"], duration: "6m", zone: "europe", exclusive: true, credit: false, notes: "" }, l),
+    ]),
   ];
   for (const t of texts) assert.doesNotMatch(t, /—|_/, t);
 });

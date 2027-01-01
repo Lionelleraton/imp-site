@@ -5,7 +5,24 @@
 import { NUMBER_LOCALE, type Lang } from "../../i18n/config.ts";
 
 export type DocType = "devis" | "facture";
-export type RightsSupport = "social" | "web" | "ads" | "press" | "print" | "internal";
+export type RightsSupport =
+  | "social"
+  | "web"
+  | "ecommerce"
+  | "newsletter"
+  | "ads"
+  | "press"
+  | "pressAds"
+  | "publishing"
+  | "print"
+  | "ooh"
+  | "pos"
+  | "packaging"
+  | "video"
+  | "merch"
+  | "internal"
+  | "sales"
+  | "partners";
 export type RightsDuration = "6m" | "1y" | "2y" | "3y" | "5y" | "legal";
 export type RightsZone = "france" | "europe" | "world";
 
@@ -38,14 +55,34 @@ export const MAX_LINES = 60;
 export const MAX_TERMS_CHARS = 1500;
 
 // ── Libellés des droits d'utilisation (écran et PDF) ──
+// L'ordre ici est celui du texte sur le document.
 export const RIGHTS_SUPPORTS: Record<RightsSupport, Record<Lang, string>> = {
-  social: { fr: "réseaux sociaux", en: "social media" },
-  web: { fr: "site internet", en: "website" },
-  ads: { fr: "publicité, y compris sponsorisée", en: "advertising, including paid media" },
-  press: { fr: "presse et relations presse", en: "press and PR" },
-  print: { fr: "imprimés (catalogues, affiches, PLV)", en: "print (catalogues, posters, point of sale)" },
+  social: { fr: "réseaux sociaux (publications)", en: "social media (organic posts)" },
+  web: { fr: "site internet et blog", en: "website and blog" },
+  ecommerce: { fr: "e-commerce et places de marché", en: "e-commerce and marketplaces" },
+  newsletter: { fr: "newsletters et e-mailing", en: "newsletters and email marketing" },
+  ads: { fr: "publicité en ligne (posts sponsorisés, bannières, vidéos)", en: "online advertising (paid social, banners, videos)" },
+  press: { fr: "relations presse (communiqués, dossiers de presse)", en: "press relations (press releases, press kits)" },
+  pressAds: { fr: "publicité dans la presse (magazines, journaux)", en: "press advertising (magazines, newspapers)" },
+  publishing: { fr: "édition (livres, magazines, calendriers)", en: "publishing (books, magazines, calendars)" },
+  print: { fr: "imprimés (catalogues, brochures, flyers)", en: "print (catalogues, brochures, flyers)" },
+  ooh: { fr: "affichage (panneaux, abribus, affichage urbain)", en: "outdoor advertising (billboards, bus shelters, street posters)" },
+  pos: { fr: "PLV, vitrines, salons et événements", en: "point of sale, shop windows, trade shows and events" },
+  packaging: { fr: "packaging et étiquettes", en: "packaging and labels" },
+  video: { fr: "vidéo, télévision et cinéma", en: "video, television and cinema" },
+  merch: { fr: "produits dérivés", en: "merchandise" },
   internal: { fr: "communication interne", en: "internal communication" },
+  sales: { fr: "présentations et documents commerciaux", en: "sales presentations and documents" },
+  partners: { fr: "diffusion par les partenaires et distributeurs", en: "use by partners and distributors" },
 };
+
+/** Regroupement des usages sur l'écran de saisie. */
+export const RIGHTS_SUPPORT_GROUPS: { label: string; supports: RightsSupport[] }[] = [
+  { label: "En ligne", supports: ["social", "web", "ecommerce", "newsletter", "ads"] },
+  { label: "Presse et édition", supports: ["press", "pressAds", "publishing"] },
+  { label: "Imprimés et lieux de vente", supports: ["print", "ooh", "pos", "packaging"] },
+  { label: "Autres usages", supports: ["video", "merch", "internal", "sales", "partners"] },
+];
 
 export const RIGHTS_DURATIONS: Record<RightsDuration, Record<Lang, string>> = {
   "6m": { fr: "6 mois", en: "6 months" },
@@ -162,7 +199,11 @@ export function formatDocDate(iso: string): string {
 /** Texte du bloc « Droits d'utilisation » (vide si désactivé). */
 export function rightsParagraphs(rights: FactRights, lang: Lang): string[] {
   if (!rights.enabled) return [];
-  const uses = rights.supports.map((s) => RIGHTS_SUPPORTS[s][lang]).join(", ");
+  const order = Object.keys(RIGHTS_SUPPORTS) as RightsSupport[];
+  const uses = order
+    .filter((s) => rights.supports.includes(s))
+    .map((s) => RIGHTS_SUPPORTS[s][lang])
+    .join(", ");
   const zone = RIGHTS_ZONES[rights.zone][lang];
   const out: string[] = [];
   if (lang === "fr") {
@@ -171,8 +212,13 @@ export function rightsParagraphs(rights: FactRights, lang: Lang): string[] {
         ? "toute la durée de protection des droits d'auteur"
         : `${RIGHTS_DURATIONS[rights.duration].fr} à compter de la livraison`;
     out.push(`Cession des droits de reproduction et de représentation des images livrées, pour les usages suivants : ${uses}.`);
-    out.push(`Durée : ${duree}. Zone : ${zone}. ${rights.exclusive ? "Avec exclusivité." : "Sans exclusivité."}`);
-    if (rights.credit) out.push("Crédit photo demandé lors de la diffusion.");
+    out.push(`Durée : ${duree}. Zone : ${zone}.`);
+    out.push(
+      rights.exclusive
+        ? "Cession exclusive : pendant toute la durée de la cession, le photographe s'interdit de céder ces images à un autre client. Il garde le droit de les montrer pour sa propre promotion (portfolio, site internet, réseaux sociaux) après leur première diffusion par le client."
+        : "Cession non exclusive : le photographe reste libre d'exploiter ces images, notamment pour sa propre promotion (portfolio, site internet, réseaux sociaux, concours)."
+    );
+    out.push(rights.credit ? "Crédit photo demandé lors de la diffusion." : "Diffusion possible sans crédit photo.");
     if (rights.notes.trim()) out.push(rights.notes.trim());
     out.push("Toute autre utilisation fera l'objet d'un accord écrit.");
   } else {
@@ -181,8 +227,13 @@ export function rightsParagraphs(rights: FactRights, lang: Lang): string[] {
         ? "the full term of copyright protection"
         : `${RIGHTS_DURATIONS[rights.duration].en} from delivery`;
     out.push(`Assignment of reproduction and display rights for the delivered images, for the following uses: ${uses}.`);
-    out.push(`Duration: ${duration}. Territory: ${zone}. ${rights.exclusive ? "Exclusive." : "Non-exclusive."}`);
-    if (rights.credit) out.push("Photo credit requested when published.");
+    out.push(`Duration: ${duration}. Territory: ${zone}.`);
+    out.push(
+      rights.exclusive
+        ? "Exclusive: for the whole duration of the assignment, the photographer will not license these images to any other client. The photographer keeps the right to show them for self-promotion (portfolio, website, social media) once the client has first published them."
+        : "Non-exclusive: the photographer remains free to use these images, including for self-promotion (portfolio, website, social media, competitions)."
+    );
+    out.push(rights.credit ? "Photo credit requested when published." : "No photo credit required.");
     if (rights.notes.trim()) out.push(rights.notes.trim());
     out.push("Any other use requires a written agreement.");
   }

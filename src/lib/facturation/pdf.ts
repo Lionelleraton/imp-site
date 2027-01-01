@@ -227,17 +227,18 @@ export async function buildFactPdf(doc: FactDoc): Promise<Uint8Array> {
   // ── Droits d'utilisation ──
   const rights = rightsParagraphs(doc.rights, lang);
   if (rights.length) {
-    t += 40;
+    // Même style que les termes et conditions du bas : compact, pour qu'un devis court tienne sur une page.
+    t += 28;
     if (t + 40 > BOTTOM) addPage();
     text(L.rights, CM, t, 11, bold);
-    t += 20;
+    t += 18;
     for (const para of rights) {
-      for (const line of wrap(para, 9.5, CMR - CM)) {
+      for (const line of wrap(para, 8.5, CMR - CM)) {
         if (t > BOTTOM) addPage();
-        text(line, CM, t, 9.5, font, GREY);
-        t += 13;
+        text(line, CM, t, 8.5, font, GREY);
+        t += 11.5;
       }
-      t += 3;
+      t += 2;
     }
   }
 
@@ -253,7 +254,7 @@ export async function buildFactPdf(doc: FactDoc): Promise<Uint8Array> {
   const termsHeight = termLines.length ? 20 + termLines.reduce((h, ls) => h + ls.length * 11.5 + 4, 0) : 0;
   const footerHeight = Math.max(termsHeight, 22 + reglement.length * 14);
   let footTop = Math.min(FOOT_TOP, 800 - footerHeight);
-  if (t + 20 > footTop) {
+  if (t + 16 > footTop) {
     // Seuls sur leur page : en haut plutôt qu'au bas d'une page vide.
     addPage();
     footTop = TOP + 10;

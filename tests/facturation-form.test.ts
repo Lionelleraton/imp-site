@@ -39,11 +39,23 @@ test("amounts typed the French way are understood", () => {
   assert.equal(toInput(1800), "1800");
 });
 
-test("a fresh form proposes the number after the last one exported on this device", () => {
-  assert.equal(freshForm("devis", "fr", TODAY, { devis: "1202", facture: null }).number, "1203");
-  assert.equal(freshForm("facture", "fr", TODAY, { devis: null, facture: "2620" }).number, "2621");
-  assert.equal(freshForm("devis", "fr", TODAY, none).number, "");
-  assert.equal(suggestNumber(null), "");
+test("a fresh form proposes the number after the last one", () => {
+  assert.equal(freshForm("devis", "fr", TODAY, { devis: "1210", facture: null }).number, "1211");
+  assert.equal(freshForm("facture", "fr", TODAY, { devis: null, facture: "2630" }).number, "2631");
+});
+
+test("numbering carries on from the last IMP documents when nothing is known yet", () => {
+  // Dernier devis IMP : 1202, dernière facture IMP : 2620.
+  assert.equal(freshForm("devis", "fr", TODAY, none).number, "1203");
+  assert.equal(freshForm("facture", "fr", TODAY, none).number, "2621");
+  assert.equal(suggestNumber(null, "devis"), "1203");
+  assert.equal(suggestNumber(null, "facture"), "2621");
+});
+
+test("numbering never goes back below the last IMP documents", () => {
+  assert.equal(suggestNumber("1100", "devis"), "1203");
+  assert.equal(suggestNumber("12", "facture"), "2621");
+  assert.equal(suggestNumber("1203", "devis"), "1204");
 });
 
 test("the form becomes a document with numbers", () => {
@@ -95,7 +107,10 @@ test("turning a quote into an invoice keeps the client and the lines", () => {
 test("turning a quote into an invoice never reuses the quote number", () => {
   const f = filled();
   f.number = "1203";
-  assert.equal(toInvoice(f, none, TODAY).number, "");
+  const inv = toInvoice(f, none, TODAY);
+  assert.notEqual(inv.number, "1203");
+  assert.equal(inv.number, "2621");
+  assert.equal(toInvoice(f, { devis: "1203", facture: "2625" }, TODAY).number, "2626");
 });
 
 const preset = (id: string) => PRESETS.find((p) => p.id === id)!;

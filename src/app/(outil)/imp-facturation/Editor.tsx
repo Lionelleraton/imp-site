@@ -7,6 +7,7 @@ import {
   MAX_LINES,
   MAX_TERMS_CHARS,
   RIGHTS_DURATIONS,
+  RIGHTS_SUPPORT_GROUPS,
   RIGHTS_SUPPORTS,
   RIGHTS_ZONES,
   defaultTerms,
@@ -181,6 +182,7 @@ export default function Editor() {
 
   const groups = Object.keys(PRESET_GROUPS) as PresetGroup[];
   const rightsText = rightsParagraphs(form.rights, form.lang);
+  const allSupports = form.rights.supports.length === Object.keys(RIGHTS_SUPPORTS).length;
 
   return (
     <div className="fx-shell">
@@ -201,7 +203,7 @@ export default function Editor() {
             <Segmented label="Langue du document" options={LANGS} value={form.lang} onChange={(l) => setForm((f) => withLang(f, l))} />
           </div>
           <div className="fx-grid">
-            <Field label="Numéro" hint={last[form.type] ? `Dernier exporté sur cet appareil : ${last[form.type]}` : "Ex. 1203"}>
+            <Field label="Numéro" hint="Le numéro suivant est proposé tout seul">
               <input className="fx-input" value={form.number} onChange={(e) => update({ number: e.target.value })} />
             </Field>
             <Field label="Date">
@@ -324,26 +326,40 @@ export default function Editor() {
           {form.rights.enabled && (
             <>
               <fieldset className="fx-fieldset">
-                <legend className="fx-field-label">Usages</legend>
-                <div className="fx-chips">
-                  {(Object.keys(RIGHTS_SUPPORTS) as RightsSupport[]).map((id) => {
-                    const on = form.rights.supports.includes(id);
-                    return (
-                      <label key={id} className={`fx-toggle ${on ? "fx-toggle-on" : ""}`}>
-                        <input
-                          type="checkbox"
-                          checked={on}
-                          onChange={() =>
-                            setRights({
-                              supports: on ? form.rights.supports.filter((x) => x !== id) : [...form.rights.supports, id],
-                            })
-                          }
-                        />
-                        {capitalize(RIGHTS_SUPPORTS[id].fr)}
-                      </label>
-                    );
-                  })}
+                <div className="fx-legend-row">
+                  <legend className="fx-field-label">Usages</legend>
+                  <button
+                    type="button"
+                    className="fx-text-btn"
+                    onClick={() => setRights({ supports: allSupports ? [] : (Object.keys(RIGHTS_SUPPORTS) as RightsSupport[]) })}
+                  >
+                    {allSupports ? "Tout décocher" : "Tout cocher"}
+                  </button>
                 </div>
+                {RIGHTS_SUPPORT_GROUPS.map((g) => (
+                  <div key={g.label} className="fx-preset-group">
+                    <p className="fx-group-label">{g.label}</p>
+                    <div className="fx-chips">
+                      {g.supports.map((id) => {
+                        const on = form.rights.supports.includes(id);
+                        return (
+                          <label key={id} className={`fx-toggle ${on ? "fx-toggle-on" : ""}`}>
+                            <input
+                              type="checkbox"
+                              checked={on}
+                              onChange={() =>
+                                setRights({
+                                  supports: on ? form.rights.supports.filter((x) => x !== id) : [...form.rights.supports, id],
+                                })
+                              }
+                            />
+                            {capitalize(RIGHTS_SUPPORTS[id].fr)}
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
               </fieldset>
               <div className="fx-grid">
                 <Field label="Durée">

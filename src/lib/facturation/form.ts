@@ -39,12 +39,23 @@ export function formToDoc(f: FormState): FactDoc {
   };
 }
 
-export function suggestNumber(last: string | null): string {
-  return last ? nextNumber(last) : "";
+/** Derniers numéros faits avec l'app IMP Facturation : la numérotation continue à partir d'eux. */
+export const LAST_IMP_NUMBERS: Record<DocType, string> = { devis: "1202", facture: "2620" };
+
+function trailingNumber(s: string): number {
+  const m = /(\d+)\D*$/.exec(s);
+  return m ? Number(m[1]) : -1;
+}
+
+/** Numéro qui suit le dernier connu, sans jamais repartir en dessous des derniers numéros IMP. */
+export function suggestNumber(last: string | null, type: DocType): string {
+  const seed = LAST_IMP_NUMBERS[type];
+  const base = last && trailingNumber(last) >= trailingNumber(seed) ? last : seed;
+  return nextNumber(base);
 }
 
 export function freshForm(type: DocType, lang: Lang, today: string, last: LastNumbers): FormState {
-  return { ...emptyDoc(type, lang, today), number: suggestNumber(last[type]), lines: [] };
+  return { ...emptyDoc(type, lang, today), number: suggestNumber(last[type], type), lines: [] };
 }
 
 const same = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
@@ -53,7 +64,7 @@ const same = (a: string[], b: string[]) => a.length === b.length && a.every((x, 
 export function withType(f: FormState, type: DocType, last: LastNumbers): FormState {
   if (type === f.type) return f;
   const terms = same(f.terms, defaultTerms(f.type, f.lang)) ? defaultTerms(type, f.lang) : f.terms;
-  const number = f.number === "" || f.number === suggestNumber(last[f.type]) ? suggestNumber(last[type]) : f.number;
+  const number = f.number === "" || f.number === suggestNumber(last[f.type], f.type) ? suggestNumber(last[type], type) : f.number;
   return { ...f, type, terms, number };
 }
 
@@ -68,7 +79,7 @@ export function withLang(f: FormState, lang: Lang): FormState {
 /** Le devis accepté devient une facture : même client, mêmes lignes, nouveau numéro, date du jour. */
 export function toInvoice(f: FormState, last: LastNumbers, today: string): FormState {
   const terms = same(f.terms, defaultTerms(f.type, f.lang)) ? defaultTerms("facture", f.lang) : f.terms;
-  return { ...f, type: "facture", number: suggestNumber(last.facture), date: today, due: defaultDue(f.lang), terms };
+  return { ...f, type: "facture", number: suggestNumber(last.facture, "facture"), date: today, due: defaultDue(f.lang), terms };
 }
 
 /** Ajoute une ligne toute prête. Les droits publicitaires cochent aussi l'usage « Publicité ». */

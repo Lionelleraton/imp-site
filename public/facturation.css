@@ -512,3 +512,17 @@ select.fx-input {
     transition: none;
   }
 }
+
+.fx-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.fx-legend-row legend {
+  float: left; /* une légende ne se place pas dans un flex sans ça */
+  padding: 0;
+}
+.fx-fieldset .fx-preset-group {
+  margin-top: 6px;
+}
