@@ -12,8 +12,12 @@ import {
   sessionCookie,
   verifySessionToken,
 } from "./auth.ts";
+import { getVercelOidcToken } from "@vercel/oidc";
+
 import { pdfFileName, validateDoc } from "./document.ts";
+import { deleteDoc, lastNumbers, saveDoc, setStatus, type DocStatus } from "./history.ts";
 import { buildFactPdf } from "./pdf.ts";
+import { StoreConflict, StoreUnavailable, mutate, storeFromEnv, type DocStore } from "./store.ts";
 
 export type HandlerEnv = {
   password: () => string | null;
@@ -21,6 +25,9 @@ export type HandlerEnv = {
   delay: (ms: number) => Promise<void>;
   secure: boolean;
   limiter: AttemptLimiter;
+  /** Stockage de l'historique, ou null s'il n'est pas relié. */
+  store: () => DocStore | null;
+  newId: () => string;
 };
 
 const MAX_BODY = 200_000;
@@ -48,6 +55,8 @@ export function facturationHandlers(overrides: Partial<HandlerEnv> = {}) {
     delay: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
     secure: process.env.NODE_ENV === "production",
     limiter: new AttemptLimiter(),
+    store: () => storeFromEnv(process.env, () => getVercelOidcToken()),
+    newId: () => crypto.randomUUID(),
     ...overrides,
   };
 
@@ -108,5 +117,80 @@ export function facturationHandlers(overrides: Partial<HandlerEnv> = {}) {
     });
   }
 
-  return { isAuthenticated, login, logout, pdf };
+  async function readJson(req: Request): Promise<{ ok: true; body: Record<string, unknown> } | { ok: false; res: Response }> {
+    const raw = await req.text();
+    if (raw.length > MAX_BODY) return { ok: false, res: json(413, { error: "Document trop volumineux." }) };
+    try {
+      const body: unknown = JSON.parse(raw);
+      if (typeof body !== "object" || body === null || Array.isArray(body)) throw new Error("not an object");
+      return { ok: true, body: body as Record<string, unknown> };
+    } catch {
+      return { ok: false, res: json(400, { error: "Requête illisible." }) };
+    }
+  }
+
+  const STATUS_VALUES: DocStatus[] = ["draft", "sent", "accepted", "refused", "paid"];
+  const optionalId = (v: unknown) => (typeof v === "string" && v.length <= 64 ? v : undefined);
+
+  /** Historique : GET liste, POST enregistre, PATCH change le statut, DELETE ?id= supprime. */
+  async function documents(req: Request): Promise<Response> {
+    if (!isAuthenticated(req.headers.get("cookie"))) return json(401, { error: "unauthorized" });
+    const store = env.store();
+    if (!store) return json(503, { error: "not-enabled" });
+    const nowIso = new Date(env.now()).toISOString();
+
+    try {
+      if (req.method === "GET") {
+        const { docs } = await store.read();
+        return json(200, { documents: docs, lastNumbers: lastNumbers(docs) });
+      }
+
+      if (req.method === "DELETE") {
+        const id = new URL(req.url).searchParams.get("id") ?? "";
+        const out = await mutate(store, (docs) => {
+          const r = deleteDoc(docs, id);
+          return "error" in r ? r : { docs: r.docs, result: null };
+        });
+        if ("error" in out) return json(409, { error: out.error });
+        return json(200, { ok: true, lastNumbers: lastNumbers(out.docs) });
+      }
+
+      const parsed = await readJson(req);
+      if (!parsed.ok) return parsed.res;
+      const body = parsed.body;
+
+      if (req.method === "POST") {
+        const valid = validateDoc(body.doc);
+        if (!valid.ok) return json(400, { error: valid.error });
+        const newId = env.newId();
+        const out = await mutate(store, (docs) => {
+          const r = saveDoc(docs, { id: optionalId(body.id), doc: valid.doc, markSent: body.markSent === true, quoteId: optionalId(body.quoteId) }, newId, nowIso);
+          return "error" in r ? r : { docs: r.docs, result: r.saved };
+        });
+        if ("error" in out) return json(409, { error: out.error });
+        return json(200, { document: out.result, lastNumbers: lastNumbers(out.docs) });
+      }
+
+      if (req.method === "PATCH") {
+        const status = body.status as DocStatus;
+        if (!STATUS_VALUES.includes(status)) return json(400, { error: "Statut inconnu." });
+        const paidAt = typeof body.paidAt === "string" ? body.paidAt : undefined;
+        const out = await mutate(store, (docs) => {
+          const r = setStatus(docs, String(body.id ?? ""), status, paidAt, nowIso);
+          return "error" in r ? r : { docs: r.docs, result: r.saved };
+        });
+        if ("error" in out) return json(409, { error: out.error });
+        return json(200, { document: out.result });
+      }
+
+      return json(405, { error: "method-not-allowed" });
+    } catch (err) {
+      if (err instanceof StoreUnavailable) return json(503, { error: "not-enabled" });
+      if (err instanceof StoreConflict) return json(409, { error: "Le suivi a changé pendant l'enregistrement. Réessaie." });
+      console.error("[facturation] stockage", err);
+      return json(502, { error: "Le stockage ne répond pas. Réessaie dans un instant." });
+    }
+  }
+
+  return { isAuthenticated, login, logout, pdf, documents };
 }
