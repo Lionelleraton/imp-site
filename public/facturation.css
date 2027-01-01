@@ -526,3 +526,346 @@ select.fx-input {
 .fx-fieldset .fx-preset-group {
   margin-top: 6px;
 }
+
+/* ── Onglets Créer / Suivi ── */
+.fx-tabs-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 var(--gut);
+  display: flex;
+  gap: 26px;
+}
+.fx-tab {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 10px 0 11px;
+  min-height: 44px;
+  color: var(--mute);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.fx-tab:hover {
+  color: var(--ink);
+}
+.fx-tab-on {
+  color: var(--ink);
+  border-bottom-color: var(--signal);
+}
+.fx-tab-count {
+  font-size: 11.5px;
+  font-weight: 600;
+  min-width: 22px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+/* État du document en cours (dans le suivi ou nouveau) */
+.fx-doc-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  font-size: 13.5px;
+  color: var(--mute);
+}
+
+/* Pastilles de statut : le texte dit le statut, la couleur ne fait qu'aider */
+.fx-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  background: #fff;
+}
+.fx-pill::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.55;
+}
+.fx-pill-info {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.fx-pill-success {
+  background: #e3f1e6;
+  border-color: #b9dcc1;
+  color: #1d5c2e;
+}
+.fx-pill-danger {
+  background: #fde7e3;
+  border-color: #f3b8ad;
+  color: #9a2114;
+}
+.fx-pill-muted {
+  color: var(--mute);
+}
+
+/* Barre du bas : deux boutons */
+.fx-bar-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fx-btn-ghost {
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid var(--line-light);
+}
+.fx-btn-ghost:hover {
+  border-color: var(--paper);
+}
+@media (max-width: 420px) {
+  .fx-bar-row {
+    flex-wrap: wrap;
+  }
+  .fx-bar-buttons {
+    flex: 1 1 100%;
+  }
+  .fx-bar-buttons .btn {
+    flex: 1;
+    padding: 0 12px;
+  }
+}
+
+/* ── Suivi ── */
+.fx-main-suivi {
+  padding-bottom: calc(48px + env(safe-area-inset-bottom));
+}
+.fx-suivi {
+  display: grid;
+  gap: 22px;
+  padding-top: 26px;
+  animation: fx-fade 0.35s var(--ease) both;
+}
+@keyframes fx-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.fx-notice {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  padding: 18px 20px;
+  background: #fff;
+  border-left: 3px solid var(--signal);
+  line-height: 1.5;
+}
+
+.fx-period {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+.fx-period-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.fx-period-label {
+  min-width: 150px;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 600;
+  font-variation-settings: "wdth" 85;
+}
+
+.fx-kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+@media (min-width: 760px) {
+  .fx-kpis {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.fx-kpi {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 16px 14px 15px;
+  background: #fff;
+  min-width: 0;
+}
+.fx-kpi strong {
+  font-size: clamp(21px, 5.4vw, 26px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.fx-kpi-accent {
+  box-shadow: inset 0 3px 0 var(--signal);
+}
+.fx-hint-danger {
+  color: #9a2114;
+  font-weight: 600;
+}
+
+.fx-filters {
+  display: grid;
+  gap: 12px;
+}
+.fx-filter {
+  font: inherit;
+  cursor: pointer;
+}
+.fx-list-count {
+  margin-bottom: -10px;
+}
+
+.fx-docs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.fx-doc {
+  border-bottom: 1px solid var(--line);
+}
+.fx-doc-row {
+  font: inherit;
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 14px 4px;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.2s var(--ease);
+}
+.fx-doc-row:hover,
+.fx-doc-open .fx-doc-row {
+  background: color-mix(in srgb, #fff 70%, transparent);
+}
+.fx-doc-row:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: -2px;
+}
+.fx-doc-main {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.fx-doc-kind {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.fx-doc-client {
+  font-size: 16.5px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fx-doc-meta {
+  font-size: 13px;
+  color: var(--mute);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fx-doc-side {
+  display: grid;
+  justify-items: end;
+  gap: 7px;
+  flex: none;
+}
+.fx-doc-amount {
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.fx-doc-panel {
+  display: grid;
+  gap: 14px;
+  padding: 4px 4px 18px;
+  animation: fx-fade 0.25s var(--ease) both;
+}
+.fx-doc-facts {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.fx-doc-facts:empty {
+  display: none;
+}
+.fx-doc-panel .fx-seg-wrap {
+  justify-items: start;
+}
+.fx-doc-panel .fx-seg {
+  flex-wrap: wrap;
+  border-radius: 24px;
+}
+.fx-pay-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 12px;
+}
+.fx-pay-row .fx-field {
+  flex: 1 1 180px;
+}
+.fx-doc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fx-danger {
+  color: #9a2114;
+}
+.fx-danger:hover {
+  color: #b3261e;
+}
+.fx-backup {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding-top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-suivi,
+  .fx-doc-panel,
+  .fx-tab,
+  .fx-doc-row {
+    animation: none;
+    transition: none;
+  }
+}

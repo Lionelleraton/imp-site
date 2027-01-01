@@ -2,10 +2,15 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { defaultTerms, docTotal } from "../src/lib/facturation/document.ts";
 import { PRESETS } from "../src/lib/facturation/presets.ts";
+import type { StoredDoc } from "../src/lib/facturation/history.ts";
 import {
+  duplicateOf,
   formToDoc,
   freshForm,
+  fromStored,
+  mergeLast,
   parseAmount,
+  refreshSuggested,
   suggestNumber,
   toInput,
   toInvoice,
@@ -133,4 +138,61 @@ test("other ready-made lines leave the usage rights alone", () => {
   const f1 = withPreset(f0, preset("film"), "a");
   assert.deepEqual(f1.rights, f0.rights);
   assert.equal(f1.lines[0].id, "a");
+});
+
+function storedQuote(): StoredDoc {
+  const d = formToDoc(filled());
+  return { id: "q1", doc: { ...d, number: "1203" }, status: "sent", createdAt: "2027-01-01T00:00:00.000Z", updatedAt: "2027-01-01T00:00:00.000Z" };
+}
+
+let n = 0;
+const ids = () => `x${++n}`;
+
+test("a saved document opens in the form, linked to its history entry", () => {
+  const f = fromStored({ ...storedQuote(), quoteId: undefined }, ids);
+  assert.equal(f.docId, "q1");
+  assert.equal(f.number, "1203");
+  assert.equal(f.lines.length, 2);
+  assert.equal(f.lines[1].unitPrice, "-150,5");
+  assert.deepEqual(formToDoc(f), storedQuote().doc, "the history link never goes into the document itself");
+});
+
+test("a duplicate is a new document with the next number and today's date", () => {
+  const f = duplicateOf(storedQuote(), { devis: "1210", facture: null }, "2027-02-01", ids);
+  assert.equal(f.docId, undefined);
+  assert.equal(f.number, "1211");
+  assert.equal(f.date, "2027-02-01");
+  assert.equal(f.client.name, "Client");
+});
+
+test("an invoice made from a saved quote remembers the quote and is a new document", () => {
+  const f = toInvoice(fromStored(storedQuote(), ids), { devis: "1203", facture: "2625" }, "2027-02-01");
+  assert.equal(f.docId, undefined);
+  assert.equal(f.quoteId, "q1");
+  assert.equal(f.number, "2626");
+});
+
+test("changing the type of a saved document starts a new one", () => {
+  const f = withType(fromStored(storedQuote(), ids), "facture", none);
+  assert.equal(f.docId, undefined);
+  assert.equal(f.type, "facture");
+});
+
+test("numbers known on this device and in the history are merged", () => {
+  assert.deepEqual(mergeLast({ devis: "1205", facture: null }, { devis: "1203", facture: "2621" }), { devis: "1205", facture: "2621" });
+  assert.deepEqual(mergeLast(none, none), none);
+});
+
+test("a suggested number is updated when the history knows a later one, a typed one is kept", () => {
+  const f = freshForm("devis", "fr", TODAY, none);
+  assert.equal(f.number, "1203");
+  assert.equal(refreshSuggested(f, none, { devis: "1207", facture: null }).number, "1208");
+  assert.equal(refreshSuggested({ ...f, number: "1300" }, none, { devis: "1207", facture: null }).number, "1300");
+  assert.equal(refreshSuggested({ ...f, docId: "q1" }, none, { devis: "1207", facture: null }).number, "1203");
+});
+
+test("a draft kept on the device before the history existed still works", () => {
+  const old = JSON.parse(JSON.stringify(filled())) as FormState;
+  assert.equal(old.docId, undefined);
+  assert.equal(formToDoc(old).lines.length, 2);
 });
